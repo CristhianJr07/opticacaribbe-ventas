@@ -118,7 +118,7 @@
 
   <!-- VISTA 3: PANEL ADMINISTRADOR (SOLO LOS 3 USUARIOS AUTORIZADOS) -->
   <section id="adminDashboardView" class="max-w-7xl mx-auto px-4 py-8 hidden">
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
       <div>
         <span class="text-xs uppercase font-bold text-indigo-600">Panel de Administración</span>
         <h2 class="text-2xl font-bold text-slate-900">Gestión de Ventas, Cristales y Comisiones</h2>
@@ -133,508 +133,622 @@
       </div>
     </div>
 
-    <!-- MÓDULO: CAJA Y CIERRE DIARIO + CAJA CHICA APARTE -->
-    <div class="bg-slate-50 rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
-        <div>
-          <h3 class="text-2xl font-bold text-slate-900">Caja y cierre diario</h3>
-          <p class="text-sm text-slate-500">Control independiente por sucursal · Desglose por medio de pago · Caja Chica aparte</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
-          <select id="cajaSucursal" onchange="renderCajaDiaria()" class="border border-slate-300 rounded-xl px-4 py-2 text-sm font-medium bg-white shadow-sm flex-1 md:w-44">
-            <option value="Sucursal 1">Sucursal 1</option>
-            <option value="Sucursal 2">Sucursal 2</option>
-          </select>
-          <div class="flex flex-col flex-1 md:w-48">
-            <input type="date" id="cajaDate" onchange="renderCajaDiaria()" class="border border-slate-300 rounded-xl px-4 py-2 text-sm font-medium bg-white shadow-sm" />
-            <span id="cajaDayNameLabel" class="text-[11px] font-semibold text-indigo-600 text-right mt-0.5 pr-1"></span>
-          </div>
-        </div>
-      </div>
+    <!-- NAVEGACIÓN POR PESTAÑAS DEL ADMIN -->
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-3">
+      <button id="tabBtnVentas" onclick="switchAdminTab('ventas')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white shadow-sm transition">
+        📊 Ventas, Caja y Comisiones
+      </button>
+      <button id="tabBtnWhatsapp" onclick="switchAdminTab('whatsapp')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 hover:border-emerald-400 transition flex items-center gap-2">
+        <span>💬 Mensajes WhatsApp Clientes</span>
+        <span class="text-[10px] uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">Rápido</span>
+      </button>
+    </div>
 
-      <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl px-4 py-2.5 text-xs text-slate-600 mb-6">
-        Selecciona la sucursal y la fecha para revisar sus movimientos. El <strong>Efectivo esperado</strong> considera únicamente efectivo recibido, el fondo inicial configurado para esa fecha y egresos de caja diaria. <strong>Transferencias</strong> y <strong>Transbank</strong> se muestran aparte. La <strong>Caja Chica</strong> se lleva de forma independiente abajo.
-      </div>
-
-      <!-- Fila 1 de Tarjetas de Caja (4 columnas) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-        <!-- Fondo base de hoy -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+    <!-- ======================================================================= -->
+    <!-- PESTAÑA B: MENSAJES WHATSAPP CLIENTES (APARTE)                          -->
+    <!-- ======================================================================= -->
+    <div id="adminTabWhatsapp" class="hidden">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pb-4 mb-6 border-b border-slate-100">
           <div>
-            <p class="text-xs font-semibold text-slate-500">Fondo base de hoy</p>
-            <p id="cajaFondoDisplay" class="text-3xl font-bold text-slate-900 mt-1">$50.000</p>
-            <p class="text-xs text-slate-400 mt-0.5">Fondo habitual</p>
+            <span class="text-xs font-bold uppercase text-emerald-600">Atención Rápida por WhatsApp</span>
+            <h3 class="text-xl font-bold text-slate-900">Envío Directo a Clientes (Sin Agendar Número)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Cuenta empresa configurada: <strong class="text-slate-700">+56 9 9850 0292</strong> · Escribe el número del cliente o cárgalo desde una venta y elige qué mensaje enviar.</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Modificar fondo diario ($)</label>
-            <input type="number" id="cajaFondoInput" min="0" value="50000" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-slate-50 mb-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-400" />
-            <button type="button" onclick="saveFondoDiario()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs py-2 rounded-lg transition">
-              Guardar fondo de hoy
+          <button type="button" onclick="clearWaForm()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-lg">
+            Limpiar campos
+          </button>
+        </div>
+
+        <!-- Selector rápido desde ventas guardadas -->
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 mb-6">
+          <label class="block text-xs font-bold uppercase text-emerald-900 mb-1.5">⚡ Cargar datos desde una venta ya registrada (Opcional)</label>
+          <select id="waSelectFromSale" onchange="fillWaFromSale()" class="w-full border border-emerald-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="">-- Selecciona una venta reciente para rellenar cliente, monto y fecha automáticamente --</option>
+          </select>
+        </div>
+
+        <!-- Formulario de datos del cliente y compra -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Número WhatsApp Cliente *</label>
+            <div class="flex">
+              <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-slate-300 bg-slate-100 text-slate-600 text-sm font-bold">+56</span>
+              <input type="tel" id="waPhone" oninput="updateWaPreviews()" placeholder="912345678" class="w-full border border-slate-300 rounded-r-lg px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nombre del Cliente</label>
+            <input type="text" id="waClientName" oninput="updateWaPreviews()" placeholder="Ej. María Rojas" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha de la Compra</label>
+            <input type="date" id="waSaleDate" onchange="updateWaPreviews()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Monto Total Compra (CLP)</label>
+            <input type="number" id="waTotalAmount" min="0" oninput="updateWaPreviews()" placeholder="Ej. 85000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Abono (Solo si dejó abono)</label>
+            <input type="number" id="waAbonoAmount" min="0" oninput="updateWaPreviews()" placeholder="Opcional" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <!-- Dos tarjetas lado a lado con vista previa y botón de envío independiente -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- MENSAJE 1: PERSONALIZADO DE BIENVENIDA, LOCAL Y REDES -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full">Mensaje 1 · Bienvenida, Local y Redes</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-3">Envía tu saludo oficial con la aclaración de local 0106 B y tus enlaces de Instagram y TikTok.</p>
+              <textarea id="waPreviewMsg1" rows="11" class="w-full border border-slate-300 rounded-xl p-3 text-xs bg-white text-slate-700 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </div>
+            <button type="button" onclick="sendWhatsAppMsg(1)" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-sm shadow transition flex items-center justify-center gap-2">
+              <span>📲 Enviar Mensaje 1 (Bienvenida y Redes)</span>
+            </button>
+          </div>
+
+          <!-- MENSAJE 2: CORTO Y PRECISO (MONTO Y FECHA) -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Mensaje 2 · Monto de Venta y Fecha</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-3">Mensaje corto y directo solo con el monto de la venta y la fecha.</p>
+              <textarea id="waPreviewMsg2" rows="11" class="w-full border border-slate-300 rounded-xl p-3 text-sm bg-white text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </div>
+            <button type="button" onclick="sendWhatsAppMsg(2)" class="mt-4 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-sm shadow transition flex items-center justify-center gap-2">
+              <span>🧾 Enviar Mensaje 2 (Monto y Fecha)</span>
             </button>
           </div>
         </div>
-
-        <!-- Reposiciones de caja -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500">Reposiciones de caja</p>
-          <p id="cajaReposicionesDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-          <p class="text-xs text-slate-400 mt-1">Dinero adicional recibido hoy</p>
-        </div>
-
-        <!-- Ingresos en efectivo -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500">Ingresos en efectivo</p>
-          <p id="cajaEfectivoIngresosDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-          <p class="text-xs text-slate-400 mt-1">Solo ventas y abonos en efectivo</p>
-        </div>
-
-        <!-- Egresos de caja -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500">Egresos de caja diaria</p>
-          <p id="cajaEgresosDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-          <p class="text-xs text-slate-400 mt-1">Compras y gastos desde caja diaria</p>
-        </div>
-      </div>
-
-      <!-- Fila 2 de Tarjetas de Caja (4 columnas: Efectivo esperado + Transferencias + Transbank + Total Ventas Día) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <!-- Efectivo esperado -->
-        <div class="bg-white p-5 rounded-2xl border-2 border-emerald-500/40 shadow-sm">
-          <p class="text-xs font-semibold text-emerald-700">Efectivo esperado</p>
-          <p id="cajaEfectivoEsperadoDisplay" class="text-3xl font-bold text-slate-900 mt-1">$50.000</p>
-          <p class="text-xs text-slate-400 mt-1">Antes del retiro del dueño</p>
-        </div>
-
-        <!-- Transferencias -->
-        <div class="bg-white p-5 rounded-2xl border border-blue-200 shadow-sm">
-          <p class="text-xs font-semibold text-blue-700">Transferencias (Aparte)</p>
-          <p id="cajaTransferenciasDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-          <p class="text-xs text-slate-400 mt-1">Solo ingresos por transferencia</p>
-        </div>
-
-        <!-- Transbank -->
-        <div class="bg-white p-5 rounded-2xl border border-purple-200 shadow-sm">
-          <p class="text-xs font-semibold text-purple-700">Transbank (Aparte)</p>
-          <p id="cajaTransbankDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-          <p class="text-xs text-slate-400 mt-1">Solo Débito y Tarjeta de Crédito</p>
-        </div>
-
-        <!-- Total ingresado por ventas del día -->
-        <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-sm">
-          <p class="text-xs font-semibold text-emerald-400 uppercase">Total Ingresos Ventas Día</p>
-          <p id="cajaTotalVentasDiaDisplay" class="text-3xl font-bold mt-1">$0</p>
-          <p class="text-xs text-slate-400 mt-1">Efectivo + Transferencia + Transbank</p>
-        </div>
-      </div>
-
-      <!-- Formularios de Caja Diaria: Agregar dinero / Registrar egreso -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <!-- Agregar dinero a caja -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <h4 class="font-bold text-base text-slate-900">Agregar dinero a caja diaria</h4>
-          <p class="text-xs text-slate-500 mt-0.5 mb-4">Registra cualquier monto adicional al fondo base. Queda guardado con fecha, sucursal y motivo.</p>
-          <form onsubmit="addCajaMovimiento(event, 'REPOSICION')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Monto adicional ($)</label>
-              <input type="number" id="repoMonto" min="1" required placeholder="Ej. 20000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Motivo / Origen</label>
-              <input type="text" id="repoMotivo" required placeholder="Ej. Sencillo / Cambio" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            </div>
-            <div class="flex items-end">
-              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
-                + Agregar dinero
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Registrar egreso de caja -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <h4 class="font-bold text-base text-slate-900">Registrar egreso de caja diaria</h4>
-          <p class="text-xs text-slate-500 mt-0.5 mb-4">Descuenta compras o gastos pagados desde el efectivo de la caja del día.</p>
-          <form onsubmit="addCajaMovimiento(event, 'EGRESO')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Concepto de la compra o gasto</label>
-              <input type="text" id="egresoMotivo" required placeholder="Ej. artículos de limpieza" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Monto egreso ($)</label>
-              <input type="number" id="egresoMonto" min="1" required placeholder="Ej. 4000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            </div>
-            <div class="flex items-end">
-              <button type="submit" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
-                Registrar egreso
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-
-      <!-- Detalle de movimientos manuales de caja diaria -->
-      <div id="cajaMovimientosListWrapper" class="mb-6 hidden">
-        <p class="text-xs font-semibold uppercase text-slate-500 mb-2">Detalle de reposiciones y egresos de caja diaria (este día)</p>
-        <div id="cajaMovimientosList" class="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 text-sm"></div>
-      </div>
-
-      <!-- SECCIÓN APARTE: CAJA CHICA (DINERO DEL JEFE / COMPRA DE CRISTALES EN ESSER, ETC.) -->
-      <div class="bg-amber-50/60 rounded-2xl border-2 border-amber-300/70 p-5 mb-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-200 text-amber-900 px-2.5 py-0.5 rounded-full">Fondo Independiente · No se mezcla con ventas</span>
-            <h4 class="text-lg font-bold text-slate-900 mt-1">Caja Chica (Dinero entregado por el Jefe)</h4>
-            <p class="text-xs text-slate-600">Registra el dinero que entrega el jefe y descuenta compras de cristales (ej. Esser) u otros gastos de taller.</p>
-          </div>
-          <div class="flex gap-2 items-center">
-            <select id="cajaChicaFiltroVista" onchange="renderCajaChica()" class="border border-amber-300 rounded-lg px-3 py-1.5 text-xs font-semibold bg-white text-slate-700">
-              <option value="ACUMULADO">Saldo Acumulado Total</option>
-              <option value="DIA">Solo movimientos de la fecha seleccionada</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 3 Tarjetas de Caja Chica -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-          <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm">
-            <p class="text-xs font-semibold text-emerald-700 uppercase">Total Ingreso Caja Chica</p>
-            <p id="ccTotalIngresoDisplay" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
-            <p class="text-[11px] text-slate-400">Dinero entregado por el jefe</p>
-          </div>
-          <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm">
-            <p class="text-xs font-semibold text-red-600 uppercase">Egresos / Gastos Caja Chica</p>
-            <p id="ccTotalEgresoDisplay" class="text-2xl font-bold text-red-600 mt-1">$0</p>
-            <p class="text-[11px] text-slate-400">Cristales (Esser), insumos, etc.</p>
-          </div>
-          <div class="bg-white p-4 rounded-xl border-2 border-amber-400 shadow-sm">
-            <p class="text-xs font-semibold text-amber-800 uppercase">Saldo Disponible Caja Chica</p>
-            <p id="ccSaldoDisplay" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
-            <p class="text-[11px] text-slate-400">Total ingreso menos gastos</p>
-          </div>
-        </div>
-
-        <!-- Formularios Ingreso y Gasto de Caja Chica -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-          <form onsubmit="addCajaChicaMovimiento(event, 'INGRESO')" class="bg-white p-4 rounded-xl border border-amber-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Dinero entregado ($)</label>
-              <input type="number" id="ccIngresoMonto" min="1" required placeholder="Ej. 100000" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Detalle / Entrega</label>
-              <input type="text" id="ccIngresoMotivo" required placeholder="Ej. Entrega jefe semana" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
-            </div>
-            <div class="flex items-end">
-              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition">
-                + Ingreso Jefe
-              </button>
-            </div>
-          </form>
-
-          <form onsubmit="addCajaChicaMovimiento(event, 'GASTO')" class="bg-white p-4 rounded-xl border border-amber-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Compra / Gasto (ej. Esser)</label>
-              <input type="text" id="ccGastoMotivo" required placeholder="Ej. Cristales en Esser" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Monto gastado ($)</label>
-              <input type="number" id="ccGastoMonto" min="1" required placeholder="Ej. 25000" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
-            </div>
-            <div class="flex items-end">
-              <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition">
-                - Descontar Gasto
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Historial de Caja Chica -->
-        <div id="ccMovimientosListWrapper" class="hidden">
-          <p class="text-[11px] font-bold uppercase text-amber-900 mb-1.5">Movimientos de Caja Chica</p>
-          <div id="ccMovimientosList" class="bg-white rounded-xl border border-amber-200 divide-y divide-slate-100 text-xs max-h-52 overflow-y-auto"></div>
-        </div>
-      </div>
-
-      <!-- Resumen Operativo del Día: Conteo Diario de Lentes y Recetas por Origen -->
-      <div class="bg-white p-5 rounded-2xl border border-indigo-200/80 shadow-sm">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 mb-3 border-b border-slate-100">
-          <div>
-            <p class="text-xs font-bold uppercase text-indigo-600">Resumen Operativo del Día (Según fecha y sucursal)</p>
-            <p class="text-xs text-slate-500">Conteo real considerando multiplicadores x2 / x3 en lentes y recetas</p>
-          </div>
-          <div class="flex gap-4">
-            <div class="bg-indigo-50 px-3 py-1.5 rounded-lg text-center">
-              <span class="block text-[10px] font-bold uppercase text-indigo-600">Total Lentes</span>
-              <span id="diaTotalLentes" class="text-lg font-bold text-slate-900">0</span>
-            </div>
-            <div class="bg-emerald-50 px-3 py-1.5 rounded-lg text-center">
-              <span class="block text-[10px] font-bold uppercase text-emerald-700">Total Recetas</span>
-              <span id="diaTotalRecetas" class="text-lg font-bold text-slate-900">0</span>
-            </div>
-          </div>
-        </div>
-        <div id="diaRecetasDesglose" class="flex flex-wrap gap-2 text-xs"></div>
       </div>
     </div>
 
-    <!-- Formulario Registrar Venta -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-8">
-      <h3 class="font-bold text-lg text-slate-800 mb-4" id="formTitle">Registrar Nueva Venta</h3>
-      <form onsubmit="saveSale(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <input type="hidden" id="editSaleId" />
-        
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Sucursal *</label>
-          <select id="saleSucursal" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+    <!-- ======================================================================= -->
+    <!-- PESTAÑA A: VENTAS, CAJA Y COMISIONES (SISTEMA COMPLETO)                 -->
+    <!-- ======================================================================= -->
+    <div id="adminTabVentas">
+
+      <!-- MÓDULO: CAJA Y CIERRE DIARIO + CAJA CHICA APARTE -->
+      <div class="bg-slate-50 rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
+          <div>
+            <h3 class="text-2xl font-bold text-slate-900">Caja y cierre diario</h3>
+            <p class="text-sm text-slate-500">Control independiente por sucursal · Desglose por medio de pago · Caja Chica aparte</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+            <select id="cajaSucursal" onchange="renderCajaDiaria()" class="border border-slate-300 rounded-xl px-4 py-2 text-sm font-medium bg-white shadow-sm flex-1 md:w-44">
+              <option value="Sucursal 1">Sucursal 1</option>
+              <option value="Sucursal 2">Sucursal 2</option>
+            </select>
+            <div class="flex flex-col flex-1 md:w-48">
+              <input type="date" id="cajaDate" onchange="renderCajaDiaria()" class="border border-slate-300 rounded-xl px-4 py-2 text-sm font-medium bg-white shadow-sm" />
+              <span id="cajaDayNameLabel" class="text-[11px] font-semibold text-indigo-600 text-right mt-0.5 pr-1"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl px-4 py-2.5 text-xs text-slate-600 mb-6">
+          Selecciona la sucursal y la fecha para revisar sus movimientos. El <strong>Efectivo esperado</strong> considera únicamente efectivo recibido, el fondo inicial configurado para esa fecha y egresos de caja diaria. <strong>Transferencias</strong> y <strong>Transbank</strong> se muestran aparte. La <strong>Caja Chica</strong> se lleva de forma independiente abajo.
+        </div>
+
+        <!-- Fila 1 de Tarjetas de Caja (4 columnas) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+          <!-- Fondo base de hoy -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold text-slate-500">Fondo base de hoy</p>
+              <p id="cajaFondoDisplay" class="text-3xl font-bold text-slate-900 mt-1">$50.000</p>
+              <p class="text-xs text-slate-400 mt-0.5">Fondo habitual</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Modificar fondo diario ($)</label>
+              <input type="number" id="cajaFondoInput" min="0" value="50000" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-slate-50 mb-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-400" />
+              <button type="button" onclick="saveFondoDiario()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs py-2 rounded-lg transition">
+                Guardar fondo de hoy
+              </button>
+            </div>
+          </div>
+
+          <!-- Reposiciones de caja -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500">Reposiciones de caja</p>
+            <p id="cajaReposicionesDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
+            <p class="text-xs text-slate-400 mt-1">Dinero adicional recibido hoy</p>
+          </div>
+
+          <!-- Ingresos en efectivo -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500">Ingresos en efectivo</p>
+            <p id="cajaEfectivoIngresosDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
+            <p class="text-xs text-slate-400 mt-1">Solo ventas y abonos en efectivo</p>
+          </div>
+
+          <!-- Egresos de caja -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500">Egresos de caja diaria</p>
+            <p id="cajaEgresosDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
+            <p class="text-xs text-slate-400 mt-1">Compras y gastos desde caja diaria</p>
+          </div>
+        </div>
+
+        <!-- Fila 2 de Tarjetas de Caja (4 columnas: Efectivo esperado + Transferencias + Transbank + Total Ventas Día) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <!-- Efectivo esperado -->
+          <div class="bg-white p-5 rounded-2xl border-2 border-emerald-500/40 shadow-sm">
+            <p class="text-xs font-semibold text-emerald-700">Efectivo esperado</p>
+            <p id="cajaEfectivoEsperadoDisplay" class="text-3xl font-bold text-slate-900 mt-1">$50.000</p>
+            <p class="text-xs text-slate-400 mt-1">Antes del retiro del dueño</p>
+          </div>
+
+          <!-- Transferencias -->
+          <div class="bg-white p-5 rounded-2xl border border-blue-200 shadow-sm">
+            <p class="text-xs font-semibold text-blue-700">Transferencias (Aparte)</p>
+            <p id="cajaTransferenciasDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
+            <p class="text-xs text-slate-400 mt-1">Solo ingresos por transferencia</p>
+          </div>
+
+          <!-- Transbank -->
+          <div class="bg-white p-5 rounded-2xl border border-purple-200 shadow-sm">
+            <p class="text-xs font-semibold text-purple-700">Transbank (Aparte)</p>
+            <p id="cajaTransbankDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
+            <p class="text-xs text-slate-400 mt-1">Solo Débito y Tarjeta de Crédito</p>
+          </div>
+
+          <!-- Total ingresado por ventas del día -->
+          <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-sm">
+            <p class="text-xs font-semibold text-emerald-400 uppercase">Total Ingresos Ventas Día</p>
+            <p id="cajaTotalVentasDiaDisplay" class="text-3xl font-bold mt-1">$0</p>
+            <p class="text-xs text-slate-400 mt-1">Efectivo + Transferencia + Transbank</p>
+          </div>
+        </div>
+
+        <!-- Formularios de Caja Diaria: Agregar dinero / Registrar egreso -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <!-- Agregar dinero a caja -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+            <h4 class="font-bold text-base text-slate-900">Agregar dinero a caja diaria</h4>
+            <p class="text-xs text-slate-500 mt-0.5 mb-4">Registra cualquier monto adicional al fondo base. Queda guardado con fecha, sucursal y motivo.</p>
+            <form onsubmit="addCajaMovimiento(event, 'REPOSICION')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Monto adicional ($)</label>
+                <input type="number" id="repoMonto" min="1" required placeholder="Ej. 20000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Motivo / Origen</label>
+                <input type="text" id="repoMotivo" required placeholder="Ej. Sencillo / Cambio" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
+                  + Agregar dinero
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Registrar egreso de caja -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+            <h4 class="font-bold text-base text-slate-900">Registrar egreso de caja diaria</h4>
+            <p class="text-xs text-slate-500 mt-0.5 mb-4">Descuenta compras o gastos pagados desde el efectivo de la caja del día.</p>
+            <form onsubmit="addCajaMovimiento(event, 'EGRESO')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Concepto de la compra o gasto</label>
+                <input type="text" id="egresoMotivo" required placeholder="Ej. artículos de limpieza" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Monto egreso ($)</label>
+                <input type="number" id="egresoMonto" min="1" required placeholder="Ej. 4000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
+                  Registrar egreso
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Detalle de movimientos manuales de caja diaria -->
+        <div id="cajaMovimientosListWrapper" class="mb-6 hidden">
+          <p class="text-xs font-semibold uppercase text-slate-500 mb-2">Detalle de reposiciones y egresos de caja diaria (este día)</p>
+          <div id="cajaMovimientosList" class="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 text-sm"></div>
+        </div>
+
+        <!-- SECCIÓN APARTE: CAJA CHICA (DINERO DEL JEFE / COMPRA DE CRISTALES EN ESSER, ETC.) -->
+        <div class="bg-amber-50/60 rounded-2xl border-2 border-amber-300/70 p-5 mb-6">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-200 text-amber-900 px-2.5 py-0.5 rounded-full">Fondo Independiente · No se mezcla con ventas</span>
+              <h4 class="text-lg font-bold text-slate-900 mt-1">Caja Chica (Dinero entregado por el Jefe)</h4>
+              <p class="text-xs text-slate-600">Registra el dinero que entrega el jefe y descuenta compras de cristales (ej. Esser) u otros gastos de taller.</p>
+            </div>
+            <div class="flex gap-2 items-center">
+              <select id="cajaChicaFiltroVista" onchange="renderCajaChica()" class="border border-amber-300 rounded-lg px-3 py-1.5 text-xs font-semibold bg-white text-slate-700">
+                <option value="ACUMULADO">Saldo Acumulado Total</option>
+                <option value="DIA">Solo movimientos de la fecha seleccionada</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 3 Tarjetas de Caja Chica -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+            <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm">
+              <p class="text-xs font-semibold text-emerald-700 uppercase">Total Ingreso Caja Chica</p>
+              <p id="ccTotalIngresoDisplay" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
+              <p class="text-[11px] text-slate-400">Dinero entregado por el jefe</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm">
+              <p class="text-xs font-semibold text-red-600 uppercase">Egresos / Gastos Caja Chica</p>
+              <p id="ccTotalEgresoDisplay" class="text-2xl font-bold text-red-600 mt-1">$0</p>
+              <p class="text-[11px] text-slate-400">Cristales (Esser), insumos, etc.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border-2 border-amber-400 shadow-sm">
+              <p class="text-xs font-semibold text-amber-800 uppercase">Saldo Disponible Caja Chica</p>
+              <p id="ccSaldoDisplay" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
+              <p class="text-[11px] text-slate-400">Total ingreso menos gastos</p>
+            </div>
+          </div>
+
+          <!-- Formularios Ingreso y Gasto de Caja Chica -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+            <form onsubmit="addCajaChicaMovimiento(event, 'INGRESO')" class="bg-white p-4 rounded-xl border border-amber-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Dinero entregado ($)</label>
+                <input type="number" id="ccIngresoMonto" min="1" required placeholder="Ej. 100000" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Detalle / Entrega</label>
+                <input type="text" id="ccIngresoMotivo" required placeholder="Ej. Entrega jefe semana" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition">
+                  + Ingreso Jefe
+                </button>
+              </div>
+            </form>
+
+            <form onsubmit="addCajaChicaMovimiento(event, 'GASTO')" class="bg-white p-4 rounded-xl border border-amber-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Compra / Gasto (ej. Esser)</label>
+                <input type="text" id="ccGastoMotivo" required placeholder="Ej. Cristales en Esser" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Monto gastado ($)</label>
+                <input type="number" id="ccGastoMonto" min="1" required placeholder="Ej. 25000" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition">
+                  - Descontar Gasto
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Historial de Caja Chica -->
+          <div id="ccMovimientosListWrapper" class="hidden">
+            <p class="text-[11px] font-bold uppercase text-amber-900 mb-1.5">Movimientos de Caja Chica</p>
+            <div id="ccMovimientosList" class="bg-white rounded-xl border border-amber-200 divide-y divide-slate-100 text-xs max-h-52 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- Resumen Operativo del Día: Conteo Diario de Lentes y Recetas por Origen -->
+        <div class="bg-white p-5 rounded-2xl border border-indigo-200/80 shadow-sm">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 mb-3 border-b border-slate-100">
+            <div>
+              <p class="text-xs font-bold uppercase text-indigo-600">Resumen Operativo del Día (Según fecha y sucursal)</p>
+              <p class="text-xs text-slate-500">Conteo real considerando multiplicadores x2 / x3 en lentes y recetas</p>
+            </div>
+            <div class="flex gap-4">
+              <div class="bg-indigo-50 px-3 py-1.5 rounded-lg text-center">
+                <span class="block text-[10px] font-bold uppercase text-indigo-600">Total Lentes</span>
+                <span id="diaTotalLentes" class="text-lg font-bold text-slate-900">0</span>
+              </div>
+              <div class="bg-emerald-50 px-3 py-1.5 rounded-lg text-center">
+                <span class="block text-[10px] font-bold uppercase text-emerald-700">Total Recetas</span>
+                <span id="diaTotalRecetas" class="text-lg font-bold text-slate-900">0</span>
+              </div>
+            </div>
+          </div>
+          <div id="diaRecetasDesglose" class="flex flex-wrap gap-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Formulario Registrar Venta -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-8">
+        <h3 class="font-bold text-lg text-slate-800 mb-4" id="formTitle">Registrar Nueva Venta</h3>
+        <form onsubmit="saveSale(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <input type="hidden" id="editSaleId" />
+          
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Sucursal *</label>
+            <select id="saleSucursal" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="Sucursal 1">Sucursal 1</option>
+              <option value="Sucursal 2">Sucursal 2</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha *</label>
+            <input type="date" id="saleDate" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Captador *</label>
+            <select id="saleCaptador" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Cliente (Opcional)</label>
+            <input type="text" id="saleClient" placeholder="Ej. María Rojas" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp Cliente (Opcional)</label>
+            <div class="flex">
+              <span class="inline-flex items-center px-2.5 rounded-l-lg border border-r-0 border-slate-300 bg-slate-50 text-slate-500 text-xs font-bold">+56</span>
+              <input type="tel" id="salePhone" placeholder="912345678" class="w-full border border-slate-300 rounded-r-lg px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Categoría *</label>
+            <select id="saleCategory" onchange="updateLivePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="optico">Lentes Ópticos (40% Efec./Transf. · 35% Tarj.)</option>
+              <option value="contacto">Lentes de Contacto (25% Efec. · 20% Otros)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Medio de Pago *</label>
+            <select id="salePayment" onchange="updateLivePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="efectivo">Efectivo</option>
+              <option value="transferencia">Transferencia (40%)</option>
+              <option value="debito">Débito (Transbank)</option>
+              <option value="credito">Tarjeta de Crédito (Transbank)</option>
+            </select>
+          </div>
+
+          <!-- Tipo de Cristal + Cantidad Lentes (x1 / x2 / x3) -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Cristal y Cant. Lentes</label>
+            <div class="flex gap-1.5">
+              <select id="saleCristalType" class="flex-1 min-w-0 border border-slate-300 rounded-lg px-2.5 py-2 text-sm bg-white">
+                <option value="N/A">Sin Cristal / No Aplica</option>
+                <optgroup label="Cristales Base y Tratamientos">
+                  <option value="Blanco">Blanco</option>
+                  <option value="Capa (AR)">Capa (AR)</option>
+                  <option value="Blue">Blue</option>
+                  <option value="Policarbonato">Policarbonato</option>
+                  <option value="Policarbonato AR">Policarbonato AR</option>
+                  <option value="Policarbonato Blue">Policarbonato Blue</option>
+                  <option value="Adelgazado">Adelgazado</option>
+                  <option value="Adelgazado AR / Blue">Adelgazado AR / Blue</option>
+                  <option value="Mineral">Mineral</option>
+                </optgroup>
+                <optgroup label="Fotocromáticos y Transitions">
+                  <option value="Fotocromático">Fotocromático</option>
+                  <option value="FotoBlue">FotoBlue</option>
+                  <option value="Policarbonato Fotocromático">Policarbonato Fotocromático</option>
+                  <option value="Policarbonato FotoBlue">Policarbonato FotoBlue</option>
+                  <option value="Transitions">Transitions</option>
+                </optgroup>
+                <optgroup label="Diseño Óptico">
+                  <option value="Monofocal">Monofocal</option>
+                  <option value="Bifocal">Bifocal</option>
+                  <option value="Bifocal AR / Blue">Bifocal AR / Blue</option>
+                  <option value="Bifocal Fotocromático">Bifocal Fotocromático</option>
+                  <option value="Multifocal">Multifocal</option>
+                  <option value="Multifocal AR / Blue">Multifocal AR / Blue</option>
+                  <option value="Multifocal Fotocromático / Transitions">Multifocal Fotocromático / Transitions</option>
+                </optgroup>
+                <optgroup label="Sol y Contacto">
+                  <option value="Sol Óptico">Sol Óptico</option>
+                  <option value="Sol Óptico Polarizado">Sol Óptico Polarizado</option>
+                  <option value="Sol">Sol</option>
+                  <option value="Polarizado">Polarizado</option>
+                  <option value="Lente de Contacto">Lente de Contacto</option>
+                </optgroup>
+              </select>
+              <div class="flex items-center border border-slate-300 rounded-lg bg-slate-50 px-1.5" title="Cantidad de lentes (ej. x2 para promo 2x1)">
+                <span class="text-xs font-bold text-slate-500 mr-0.5">x</span>
+                <input type="number" id="saleLentesQty" min="1" max="20" value="1" class="w-9 text-center text-sm font-bold bg-transparent focus:outline-none" />
+              </div>
+            </div>
+            <div class="flex gap-1 mt-1">
+              <button type="button" onclick="setQty('saleLentesQty', 1)" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">x1</button>
+              <button type="button" onclick="setQty('saleLentesQty', 2)" class="text-[11px] px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 font-semibold text-indigo-700">x2 Lentes</button>
+              <button type="button" onclick="setQty('saleLentesQty', 3)" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">x3</button>
+            </div>
+          </div>
+
+          <!-- Origen de Receta + Cantidad Recetas (x1 / x2 / x3) -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Origen Receta y Cant. Recetas</label>
+            <div class="flex gap-1.5">
+              <select id="saleRecetaOrigen" class="flex-1 min-w-0 border border-slate-300 rounded-lg px-2.5 py-2 text-sm bg-white">
+                <option value="Sin Receta">Sin Receta</option>
+                <option value="Vitras">Vitras</option>
+                <option value="AyM">AyM</option>
+                <option value="Saba">Saba</option>
+                <option value="Jash">Jash</option>
+                <option value="Externa / Propia">Externa / Propia</option>
+              </select>
+              <div class="flex items-center border border-slate-300 rounded-lg bg-slate-50 px-1.5" title="Cantidad de recetas en esta venta">
+                <span class="text-xs font-bold text-slate-500 mr-0.5">x</span>
+                <input type="number" id="saleRecetasQty" min="0" max="20" value="1" class="w-9 text-center text-sm font-bold bg-transparent focus:outline-none" />
+              </div>
+            </div>
+            <div class="flex gap-1 mt-1">
+              <button type="button" onclick="setQty('saleRecetasQty', 1)" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">x1</button>
+              <button type="button" onclick="setQty('saleRecetasQty', 2)" class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 font-semibold text-emerald-700">x2 Recetas</button>
+              <button type="button" onclick="setQty('saleRecetasQty', 3)" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">x3</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Costo Cristal Total a Descontar (CLP)</label>
+            <input type="number" id="saleCristal" min="0" value="0" oninput="updateLivePreview()" placeholder="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <span class="text-[11px] text-slate-400">Costo total de cristales de esta venta.</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Monto Total Venta (CLP) *</label>
+            <input type="number" id="saleTotal" min="0" required oninput="syncAbonoAndPreview()" placeholder="100000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Monto Abonado por Cliente (CLP) *</label>
+            <input type="number" id="saleAbono" min="0" required oninput="updateLivePreview()" placeholder="100000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <span class="text-[11px] text-slate-400">Si pagó todo, deja el mismo monto total.</span>
+          </div>
+
+          <!-- Previsualización en tiempo real -->
+          <div class="sm:col-span-2 lg:col-span-4 bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-wrap justify-between items-center gap-4">
+            <div class="text-sm">
+              <span class="text-slate-500">Cálculo automático de comisión:</span>
+              <strong id="liveCalcText" class="ml-2 text-slate-900">$0</strong>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="cancelEditBtn" onclick="resetSaleForm()" class="hidden px-4 py-2 text-sm bg-slate-200 rounded-lg">Cancelar edición</button>
+              <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2 rounded-lg text-sm shadow">
+                Guardar Venta
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tarjetas de Resumen Admin (Según filtros activos) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Total General Filtrado</p>
+          <p id="adminGrandTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+          <p class="text-xs font-semibold text-indigo-600 uppercase">Ventas Lentes Ópticos</p>
+          <p id="adminOpticoTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+          <p class="text-xs font-semibold text-cyan-600 uppercase">Ventas Lentes Contacto</p>
+          <p id="adminContactoTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+          <p class="text-xs font-semibold text-amber-600 uppercase">Comisiones Pendientes</p>
+          <p id="adminPendingCommSum" class="text-2xl font-bold text-amber-600 mt-1">$0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+          <p class="text-xs font-semibold text-emerald-600 uppercase">Comisiones Ya Pagadas</p>
+          <p id="adminPaidCommSum" class="text-2xl font-bold text-emerald-600 mt-1">$0</p>
+        </div>
+      </div>
+
+      <!-- Filtros Admin (Por Sucursal, Captador, Mes, Día de Semana, Fecha Exacta, Medio de Pago y Estado) -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-4">
+        <div class="flex flex-wrap gap-2.5 items-center">
+          <select id="adminFilterSucursal" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="ALL">Todas las sucursales</option>
             <option value="Sucursal 1">Sucursal 1</option>
             <option value="Sucursal 2">Sucursal 2</option>
           </select>
-        </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha *</label>
-          <input type="date" id="saleDate" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Captador *</label>
-          <select id="saleCaptador" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Cliente (Opcional)</label>
-          <input type="text" id="saleClient" placeholder="Ej. María Rojas" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Categoría *</label>
-          <select id="saleCategory" onchange="updateLivePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-            <option value="optico">Lentes Ópticos (40% Efec./Transf. · 35% Tarj.)</option>
-            <option value="contacto">Lentes de Contacto (25% Efec. · 20% Otros)</option>
+          <select id="adminFilterCaptador" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="ALL">Todos los captadores</option>
           </select>
-        </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Medio de Pago *</label>
-          <select id="salePayment" onchange="updateLivePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-            <option value="efectivo">Efectivo</option>
-            <option value="transferencia">Transferencia (40%)</option>
-            <option value="debito">Débito (Transbank)</option>
-            <option value="credito">Tarjeta de Crédito (Transbank)</option>
+          <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1">
+            <span class="text-xs font-semibold text-slate-500">Mes:</span>
+            <input type="month" id="adminFilterMonth" onchange="onMonthFilterChange()" class="text-sm bg-transparent focus:outline-none" />
+          </div>
+
+          <select id="adminFilterDayOfWeek" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white font-medium text-indigo-700">
+            <option value="ALL">Todos los días (Lun-Dom)</option>
+            <option value="Lunes">Lunes</option>
+            <option value="Martes">Martes</option>
+            <option value="Miércoles">Miércoles</option>
+            <option value="Jueves">Jueves</option>
+            <option value="Viernes">Viernes</option>
+            <option value="Sábado">Sábado</option>
+            <option value="Domingo">Domingo</option>
           </select>
-        </div>
 
-        <!-- Tipo de Cristal + Cantidad Lentes (x1 / x2 / x3) -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Cristal y Cant. Lentes</label>
-          <div class="flex gap-1.5">
-            <select id="saleCristalType" class="flex-1 min-w-0 border border-slate-300 rounded-lg px-2.5 py-2 text-sm bg-white">
-              <option value="N/A">Sin Cristal / No Aplica</option>
-              <optgroup label="Cristales Base y Tratamientos">
-                <option value="Blanco">Blanco</option>
-                <option value="Capa (AR)">Capa (AR)</option>
-                <option value="Blue">Blue</option>
-                <option value="Policarbonato">Policarbonato</option>
-                <option value="Policarbonato AR">Policarbonato AR</option>
-                <option value="Policarbonato Blue">Policarbonato Blue</option>
-                <option value="Adelgazado">Adelgazado</option>
-                <option value="Adelgazado AR / Blue">Adelgazado AR / Blue</option>
-                <option value="Mineral">Mineral</option>
-              </optgroup>
-              <optgroup label="Fotocromáticos y Transitions">
-                <option value="Fotocromático">Fotocromático</option>
-                <option value="FotoBlue">FotoBlue</option>
-                <option value="Policarbonato Fotocromático">Policarbonato Fotocromático</option>
-                <option value="Policarbonato FotoBlue">Policarbonato FotoBlue</option>
-                <option value="Transitions">Transitions</option>
-              </optgroup>
-              <optgroup label="Diseño Óptico">
-                <option value="Monofocal">Monofocal</option>
-                <option value="Bifocal">Bifocal</option>
-                <option value="Bifocal AR / Blue">Bifocal AR / Blue</option>
-                <option value="Bifocal Fotocromático">Bifocal Fotocromático</option>
-                <option value="Multifocal">Multifocal</option>
-                <option value="Multifocal AR / Blue">Multifocal AR / Blue</option>
-                <option value="Multifocal Fotocromático / Transitions">Multifocal Fotocromático / Transitions</option>
-              </optgroup>
-              <optgroup label="Sol y Contacto">
-                <option value="Sol Óptico">Sol Óptico</option>
-                <option value="Sol Óptico Polarizado">Sol Óptico Polarizado</option>
-                <option value="Sol">Sol</option>
-                <option value="Polarizado">Polarizado</option>
-                <option value="Lente de Contacto">Lente de Contacto</option>
-              </optgroup>
-            </select>
-            <div class="flex items-center border border-slate-300 rounded-lg bg-slate-50 px-1.5" title="Cantidad de lentes (ej. x2 para promo 2x1)">
-              <span class="text-xs font-bold text-slate-500 mr-0.5">x</span>
-              <input type="number" id="saleLentesQty" min="1" max="20" value="1" class="w-9 text-center text-sm font-bold bg-transparent focus:outline-none" />
-            </div>
+          <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1">
+            <span class="text-xs font-semibold text-slate-500">Fecha exacta:</span>
+            <input type="date" id="adminFilterExactDate" onchange="onExactDateFilterChange()" class="text-sm bg-transparent focus:outline-none" />
+            <span id="adminFilterExactDayLabel" class="text-xs font-bold text-indigo-600"></span>
           </div>
-          <div class="flex gap-1 mt-1">
-            <button type="button" onclick="setQty('saleLentesQty', 1)" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">x1</button>
-            <button type="button" onclick="setQty('saleLentesQty', 2)" class="text-[11px] px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 font-semibold text-indigo-700">x2 Lentes</button>
-            <button type="button" onclick="setQty('saleLentesQty', 3)" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">x3</button>
-          </div>
-        </div>
 
-        <!-- Origen de Receta + Cantidad Recetas (x1 / x2 / x3) -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Origen Receta y Cant. Recetas</label>
-          <div class="flex gap-1.5">
-            <select id="saleRecetaOrigen" class="flex-1 min-w-0 border border-slate-300 rounded-lg px-2.5 py-2 text-sm bg-white">
-              <option value="Sin Receta">Sin Receta</option>
-              <option value="Vitras">Vitras</option>
-              <option value="AyM">AyM</option>
-              <option value="Saba">Saba</option>
-              <option value="Jash">Jash</option>
-              <option value="Externa / Propia">Externa / Propia</option>
-            </select>
-            <div class="flex items-center border border-slate-300 rounded-lg bg-slate-50 px-1.5" title="Cantidad de recetas en esta venta">
-              <span class="text-xs font-bold text-slate-500 mr-0.5">x</span>
-              <input type="number" id="saleRecetasQty" min="0" max="20" value="1" class="w-9 text-center text-sm font-bold bg-transparent focus:outline-none" />
-            </div>
-          </div>
-          <div class="flex gap-1 mt-1">
-            <button type="button" onclick="setQty('saleRecetasQty', 1)" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">x1</button>
-            <button type="button" onclick="setQty('saleRecetasQty', 2)" class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 font-semibold text-emerald-700">x2 Recetas</button>
-            <button type="button" onclick="setQty('saleRecetasQty', 3)" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">x3</button>
-          </div>
-        </div>
+          <select id="adminFilterPayment" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="ALL">Todos los medios de pago</option>
+            <option value="efectivo">Solo Efectivo</option>
+            <option value="transferencia">Solo Transferencia</option>
+            <option value="debito">Solo Débito</option>
+            <option value="credito">Solo Crédito</option>
+          </select>
 
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Costo Cristal Total a Descontar (CLP)</label>
-          <input type="number" id="saleCristal" min="0" value="0" oninput="updateLivePreview()" placeholder="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-          <span class="text-[11px] text-slate-400">Ingresa el costo total de cristales de esta venta.</span>
-        </div>
+          <select id="adminFilterStatus" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="ALL">Todos los estados</option>
+            <option value="PENDIENTE">Comisión Pendiente</option>
+            <option value="PAGADA">Comisión Pagada</option>
+            <option value="ABONO">Cliente con Abono (Sin liberar)</option>
+          </select>
 
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Monto Total Venta (CLP) *</label>
-          <input type="number" id="saleTotal" min="0" required oninput="syncAbonoAndPreview()" placeholder="100000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <button type="button" onclick="clearAdminFilters()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-3 py-2 rounded-lg">
+            Limpiar filtros
+          </button>
         </div>
-
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Monto Abonado por Cliente (CLP) *</label>
-          <input type="number" id="saleAbono" min="0" required oninput="updateLivePreview()" placeholder="100000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-          <span class="text-[11px] text-slate-400">Si pagó todo, deja el mismo monto total.</span>
-        </div>
-
-        <!-- Previsualización en tiempo real -->
-        <div class="sm:col-span-2 lg:col-span-4 bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-wrap justify-between items-center gap-4">
-          <div class="text-sm">
-            <span class="text-slate-500">Cálculo automático de comisión:</span>
-            <strong id="liveCalcText" class="ml-2 text-slate-900">$0</strong>
-          </div>
-          <div class="flex gap-2">
-            <button type="button" id="cancelEditBtn" onclick="resetSaleForm()" class="hidden px-4 py-2 text-sm bg-slate-200 rounded-lg">Cancelar edición</button>
-            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2 rounded-lg text-sm shadow">
-              Guardar Venta
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-
-    <!-- Tarjetas de Resumen Admin (Según filtros activos) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs font-semibold text-slate-500 uppercase">Total General Filtrado</p>
-        <p id="adminGrandTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
       </div>
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs font-semibold text-indigo-600 uppercase">Ventas Lentes Ópticos</p>
-        <p id="adminOpticoTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
-      </div>
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs font-semibold text-cyan-600 uppercase">Ventas Lentes Contacto</p>
-        <p id="adminContactoTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
-      </div>
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs font-semibold text-amber-600 uppercase">Comisiones Pendientes</p>
-        <p id="adminPendingCommSum" class="text-2xl font-bold text-amber-600 mt-1">$0</p>
-      </div>
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs font-semibold text-emerald-600 uppercase">Comisiones Ya Pagadas</p>
-        <p id="adminPaidCommSum" class="text-2xl font-bold text-emerald-600 mt-1">$0</p>
-      </div>
-    </div>
 
-    <!-- Filtros Admin (Por Sucursal, Captador, Mes, Día de Semana, Día Exacto, Medio de Pago y Estado) -->
-    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-4">
-      <div class="flex flex-wrap gap-2.5 items-center">
-        <select id="adminFilterSucursal" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-          <option value="ALL">Todas las sucursales</option>
-          <option value="Sucursal 1">Sucursal 1</option>
-          <option value="Sucursal 2">Sucursal 2</option>
-        </select>
-
-        <select id="adminFilterCaptador" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-          <option value="ALL">Todos los captadores</option>
-        </select>
-
-        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1">
-          <span class="text-xs font-semibold text-slate-500">Mes:</span>
-          <input type="month" id="adminFilterMonth" onchange="onMonthFilterChange()" class="text-sm bg-transparent focus:outline-none" />
+      <!-- Tabla General Admin -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <th class="py-3 px-4">Fecha / Día / Suc.</th>
+                <th class="py-3 px-4">Captador</th>
+                <th class="py-3 px-4">Cliente</th>
+                <th class="py-3 px-4">Categoría / Pago</th>
+                <th class="py-3 px-4">Cristal / Receta</th>
+                <th class="py-3 px-4">Desc. Cristal</th>
+                <th class="py-3 px-4">Total / Abono</th>
+                <th class="py-3 px-4">Comisión</th>
+                <th class="py-3 px-4">Pago al Captador</th>
+                <th class="py-3 px-4 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="adminSalesTable" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
         </div>
-
-        <select id="adminFilterDayOfWeek" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white font-medium text-indigo-700">
-          <option value="ALL">Todos los días (Lun-Dom)</option>
-          <option value="Lunes">Lunes</option>
-          <option value="Martes">Martes</option>
-          <option value="Miércoles">Miércoles</option>
-          <option value="Jueves">Jueves</option>
-          <option value="Viernes">Viernes</option>
-          <option value="Sábado">Sábado</option>
-          <option value="Domingo">Domingo</option>
-        </select>
-
-        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1">
-          <span class="text-xs font-semibold text-slate-500">Fecha exacta:</span>
-          <input type="date" id="adminFilterExactDate" onchange="onExactDateFilterChange()" class="text-sm bg-transparent focus:outline-none" />
-          <span id="adminFilterExactDayLabel" class="text-xs font-bold text-indigo-600"></span>
-        </div>
-
-        <select id="adminFilterPayment" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-          <option value="ALL">Todos los medios de pago</option>
-          <option value="efectivo">Solo Efectivo</option>
-          <option value="transferencia">Solo Transferencia</option>
-          <option value="debito">Solo Débito</option>
-          <option value="credito">Solo Crédito</option>
-        </select>
-
-        <select id="adminFilterStatus" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-          <option value="ALL">Todos los estados</option>
-          <option value="PENDIENTE">Comisión Pendiente</option>
-          <option value="PAGADA">Comisión Pagada</option>
-          <option value="ABONO">Cliente con Abono (Sin liberar)</option>
-        </select>
-
-        <button type="button" onclick="clearAdminFilters()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-3 py-2 rounded-lg">
-          Limpiar filtros
-        </button>
       </div>
-    </div>
 
-    <!-- Tabla General Admin -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
-              <th class="py-3 px-4">Fecha / Día / Suc.</th>
-              <th class="py-3 px-4">Captador</th>
-              <th class="py-3 px-4">Cliente</th>
-              <th class="py-3 px-4">Categoría / Pago</th>
-              <th class="py-3 px-4">Cristal / Receta</th>
-              <th class="py-3 px-4">Desc. Cristal</th>
-              <th class="py-3 px-4">Total / Abono</th>
-              <th class="py-3 px-4">Comisión</th>
-              <th class="py-3 px-4">Pago al Captador</th>
-              <th class="py-3 px-4 text-right">Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="adminSalesTable" class="divide-y divide-slate-100 text-sm"></tbody>
-        </table>
-      </div>
     </div>
   </section>
 
@@ -724,8 +838,150 @@
       return dias[d.getDay()] || '';
     }
 
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    }
+
     window.setQty = (inputId, val) => {
       document.getElementById(inputId).value = val;
+    };
+
+    // Cambio de pestaña en Panel Admin
+    window.switchAdminTab = (tabName) => {
+      const ventasDiv = document.getElementById('adminTabVentas');
+      const waDiv = document.getElementById('adminTabWhatsapp');
+      const btnVentas = document.getElementById('tabBtnVentas');
+      const btnWa = document.getElementById('tabBtnWhatsapp');
+
+      if (tabName === 'whatsapp') {
+        ventasDiv.classList.add('hidden');
+        waDiv.classList.remove('hidden');
+        btnWa.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow-sm transition flex items-center gap-2";
+        btnVentas.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition";
+        populateWaSalesDropdown();
+        updateWaPreviews();
+      } else {
+        waDiv.classList.add('hidden');
+        ventasDiv.classList.remove('hidden');
+        btnVentas.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white shadow-sm transition";
+        btnWa.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 hover:border-emerald-400 transition flex items-center gap-2";
+      }
+    };
+
+    // =========================================================================
+    // MÓDULO MENSAJES WHATSAPP CLIENTES
+    // =========================================================================
+    const MENSAJE_BIENVENIDA_OFICIAL = `Buenas tardes. Este es el número de la óptica *CARIBBE* Guárdelo para cualquier duda, consulta o garantía de su lente.
+Gracias por su compra
+*local 0106 B*✅️ (CERO UNO CERO SEIS B )
+
+*Local 106B❌️* (UNO SEIS B)
+
+Estas son nuestras redes sociales para que nos sigas y veas todo nuestro contenido🤓
+
+Instagram: https://www.instagram.com/opticacaribbe?psln=MnN1ZjN5NWU2Z2Vq
+
+Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
+
+    function buildPurchaseMessage() {
+      const clientName = document.getElementById('waClientName').value.trim();
+      const rawDate = document.getElementById('waSaleDate').value;
+      const total = Number(document.getElementById('waTotalAmount').value) || 0;
+      const abonoRaw = document.getElementById('waAbonoAmount').value;
+      const hasAbono = abonoRaw !== '' && Number(abonoRaw) > 0 && Number(abonoRaw) < total;
+      const abono = hasAbono ? Number(abonoRaw) : total;
+      const saldoPendiente = Math.max(0, total - abono);
+
+      const fechaTexto = rawDate ? `${getSpanishDayName(rawDate)} ${formatDisplayDate(rawDate)}` : 'Hoy';
+      const encabezado = clientName ? `Hola *${clientName}*, gracias por su compra en *Óptica Caribbe*:` : `Gracias por su compra en *Óptica Caribbe*:`;
+
+      const lineas = [
+        encabezado,
+        `💵 *Monto de la venta:* ${formatCLP(total)}`,
+        `📅 *Fecha:* ${fechaTexto}`
+      ];
+
+      if (hasAbono) {
+        lineas.push(`✅ *Abono:* ${formatCLP(abono)} (Saldo pendiente: ${formatCLP(saldoPendiente)})`);
+      }
+
+      return lineas.join('\n');
+    }
+
+    window.updateWaPreviews = () => {
+      const msg1Box = document.getElementById('waPreviewMsg1');
+      if (msg1Box && !msg1Box.value) {
+        msg1Box.value = MENSAJE_BIENVENIDA_OFICIAL;
+      }
+      const msg2Box = document.getElementById('waPreviewMsg2');
+      if (msg2Box) {
+        msg2Box.value = buildPurchaseMessage();
+      }
+    };
+
+    window.clearWaForm = () => {
+      document.getElementById('waSelectFromSale').value = '';
+      document.getElementById('waPhone').value = '';
+      document.getElementById('waClientName').value = '';
+      document.getElementById('waSaleDate').value = getTodayLocalISO();
+      document.getElementById('waTotalAmount').value = '';
+      document.getElementById('waAbonoAmount').value = '';
+      document.getElementById('waPreviewMsg1').value = MENSAJE_BIENVENIDA_OFICIAL;
+      updateWaPreviews();
+    };
+
+    function populateWaSalesDropdown() {
+      const sel = document.getElementById('waSelectFromSale');
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">-- Selecciona una venta reciente para rellenar cliente, monto y fecha automáticamente --</option>';
+      sales.slice(0, 60).forEach(s => {
+        const cName = s.client || 'Cliente sin nombre';
+        const phoneTag = s.phone ? ` · +56${s.phone}` : '';
+        sel.innerHTML += `<option value="${s.id}">${s.date} (${getSpanishDayName(s.date)}) - ${cName} - ${formatCLP(s.total)}${phoneTag}</option>`;
+      });
+      sel.value = prev;
+    }
+
+    window.fillWaFromSale = () => {
+      const saleId = document.getElementById('waSelectFromSale').value;
+      if (!saleId) return;
+      const s = sales.find(item => item.id === saleId);
+      if (!s) return;
+
+      document.getElementById('waPhone').value = s.phone || '';
+      document.getElementById('waClientName').value = s.client || '';
+      document.getElementById('waSaleDate').value = s.date || getTodayLocalISO();
+      document.getElementById('waTotalAmount').value = s.total || '';
+      document.getElementById('waAbonoAmount').value = (Number(s.abono) < Number(s.total)) ? s.abono : '';
+      updateWaPreviews();
+    };
+
+    window.openWaForSale = (saleId) => {
+      switchAdminTab('whatsapp');
+      document.getElementById('waSelectFromSale').value = saleId;
+      fillWaFromSale();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.sendWhatsAppMsg = (msgNumber) => {
+      const rawPhone = document.getElementById('waPhone').value.replace(/\D/g, '');
+      if (!rawPhone || rawPhone.length < 8) {
+        alert("Por favor ingresa un número de teléfono válido (ej. 912345678).");
+        document.getElementById('waPhone').focus();
+        return;
+      }
+
+      const fullPhone = rawPhone.startsWith('56') ? rawPhone : `56${rawPhone}`;
+      const textToSend = msgNumber === 1
+        ? document.getElementById('waPreviewMsg1').value
+        : document.getElementById('waPreviewMsg2').value;
+
+      const waUrl = `https://wa.me/${fullPhone}?text=${encodeURIComponent(textToSend)}`;
+      window.open(waUrl, '_blank');
     };
 
     // Cálculo de comisión: Efectivo y Transferencia pagan 40% en Lentes Ópticos
@@ -763,6 +1019,7 @@
       if (currentCaptador) renderCaptadorData();
       renderAdminTable();
       renderCajaDiaria();
+      populateWaSalesDropdown();
     });
 
     onSnapshot(collection(db, "caja_fondos"), (snapshot) => {
@@ -796,6 +1053,11 @@
         if (!document.getElementById('cajaDate').value) {
           document.getElementById('cajaDate').value = today;
         }
+        if (!document.getElementById('waSaleDate').value) {
+          document.getElementById('waSaleDate').value = today;
+        }
+        document.getElementById('waPreviewMsg1').value = MENSAJE_BIENVENIDA_OFICIAL;
+        updateWaPreviews();
         renderCajaDiaria();
         renderCajaChica();
       } else {
@@ -897,7 +1159,6 @@
 
       document.getElementById('cajaDayNameLabel').textContent = `Día: ${getSpanishDayName(date)}`;
 
-      // 1. Fondo base del día
       const docId = `${date}_${sucursal.replace(/\s+/g, '_')}`;
       const fondoGuardado = cajaFondos[docId];
       const fondoBase = fondoGuardado !== undefined ? Number(fondoGuardado.amount) : 50000;
@@ -905,7 +1166,6 @@
       document.getElementById('cajaFondoDisplay').textContent = formatCLP(fondoBase);
       document.getElementById('cajaFondoInput').value = fondoBase;
 
-      // 2. Ingresos separados por medio de pago + Conteo diario de Lentes y Recetas
       let efectivoIngresos = 0;
       let transferenciasSum = 0;
       let transbankSum = 0;
@@ -953,7 +1213,6 @@
         </span>
       `).join('');
 
-      // 3. Reposiciones y egresos de caja diaria
       let reposicionesSum = 0;
       let egresosSum = 0;
       const movsDelDia = cajaMovimientos.filter(m => m.date === date && (m.sucursal || 'Sucursal 1') === sucursal);
@@ -994,7 +1253,6 @@
         movsWrapper.classList.add('hidden');
       }
 
-      // 4. Totales finales
       const efectivoEsperado = fondoBase + reposicionesSum + efectivoIngresos - egresosSum;
       const totalVentasDia = efectivoIngresos + transferenciasSum + transbankSum;
 
@@ -1010,7 +1268,7 @@
     };
 
     // =========================================================================
-    // LÓGICA DE CAJA CHICA APARTE (DINERO DEL JEFE / COMPRA CRISTALES ESSER, ETC.)
+    // LÓGICA DE CAJA CHICA APARTE
     // =========================================================================
     window.addCajaChicaMovimiento = async (e, tipo) => {
       e.preventDefault();
@@ -1316,11 +1574,13 @@
     window.saveSale = async (e) => {
       e.preventDefault();
       const editId = document.getElementById('editSaleId').value;
+      const cleanPhone = document.getElementById('salePhone').value.replace(/\D/g, '');
       const payload = {
         sucursal: document.getElementById('saleSucursal').value,
         date: document.getElementById('saleDate').value,
         captadorId: document.getElementById('saleCaptador').value,
         client: document.getElementById('saleClient').value.trim(),
+        phone: cleanPhone,
         category: document.getElementById('saleCategory').value,
         payment: document.getElementById('salePayment').value,
         cristalType: document.getElementById('saleCristalType').value,
@@ -1344,6 +1604,7 @@
     window.resetSaleForm = () => {
       document.getElementById('editSaleId').value = '';
       document.getElementById('saleClient').value = '';
+      document.getElementById('salePhone').value = '';
       document.getElementById('saleCristalType').value = 'N/A';
       document.getElementById('saleLentesQty').value = '1';
       document.getElementById('saleRecetaOrigen').value = 'Sin Receta';
@@ -1365,6 +1626,7 @@
       document.getElementById('saleDate').value = s.date;
       document.getElementById('saleCaptador').value = s.captadorId;
       document.getElementById('saleClient').value = s.client || '';
+      document.getElementById('salePhone').value = s.phone || '';
       document.getElementById('saleCategory').value = s.category;
       document.getElementById('salePayment').value = s.payment;
       document.getElementById('saleCristalType').value = s.cristalType || 'N/A';
@@ -1489,6 +1751,7 @@
         const recetaTag = (s.recetaOrigen && s.recetaOrigen !== 'Sin Receta')
           ? `<div class="text-[11px] text-emerald-700 font-medium">Receta: ${s.recetaOrigen}${(s.recetasQty && Number(s.recetasQty) > 1) ? ` (x${s.recetasQty})` : ''}</div>`
           : '';
+        const phoneSub = s.phone ? `<div class="text-[11px] text-emerald-700 font-medium">+56 ${s.phone}</div>` : '';
 
         let payActionBtn = '';
         if (!calc.isPaidFull) {
@@ -1506,7 +1769,10 @@
               <div class="text-[11px] text-slate-400">${sSucursal}</div>
             </td>
             <td class="py-3 px-4 font-semibold text-slate-800">${cap ? cap.name : 'Eliminado'}</td>
-            <td class="py-3 px-4 text-slate-600">${s.client || '-'}</td>
+            <td class="py-3 px-4 text-slate-600">
+              <div>${s.client || '-'}</div>
+              ${phoneSub}
+            </td>
             <td class="py-3 px-4">${catLabel} · <span class="text-xs font-medium text-slate-600">${payLabel}</span></td>
             <td class="py-3 px-4 text-slate-600">
               <div>${s.cristalType || 'N/A'}${lQtyTag}</div>
@@ -1522,6 +1788,7 @@
             </td>
             <td class="py-3 px-4">${payActionBtn}</td>
             <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+              <button onclick="openWaForSale('${s.id}')" title="Enviar WhatsApp al cliente" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded text-xs font-bold">WA</button>
               <button onclick="editSale('${s.id}')" class="text-indigo-600 hover:underline text-xs font-medium">Editar</button>
               <button onclick="deleteSale('${s.id}')" class="text-red-500 hover:underline text-xs font-medium">Borrar</button>
             </td>
