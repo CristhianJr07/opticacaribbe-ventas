@@ -90,7 +90,7 @@
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
-              <th class="py-3 px-4">Fecha</th>
+              <th class="py-3 px-4">Fecha / Día</th>
               <th class="py-3 px-4">Cliente</th>
               <th class="py-3 px-4">Categoría / Pago</th>
               <th class="py-3 px-4">Cristal / Receta</th>
@@ -123,24 +123,27 @@
       </div>
     </div>
 
-    <!-- MÓDULO: CAJA Y CIERRE DIARIO + PRODUCCIÓN DEL DÍA -->
+    <!-- MÓDULO: CAJA Y CIERRE DIARIO + CAJA CHICA APARTE -->
     <div class="bg-slate-50 rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
         <div>
           <h3 class="text-2xl font-bold text-slate-900">Caja y cierre diario</h3>
-          <p class="text-sm text-slate-500">Control independiente por sucursal · Fondo inicial diario editable · Resumen de lentes y recetas</p>
+          <p class="text-sm text-slate-500">Control independiente por sucursal · Desglose por medio de pago · Caja Chica aparte</p>
         </div>
-        <div class="flex flex-wrap gap-3 w-full md:w-auto">
+        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
           <select id="cajaSucursal" onchange="renderCajaDiaria()" class="border border-slate-300 rounded-xl px-4 py-2 text-sm font-medium bg-white shadow-sm flex-1 md:w-44">
             <option value="Sucursal 1">Sucursal 1</option>
             <option value="Sucursal 2">Sucursal 2</option>
           </select>
-          <input type="date" id="cajaDate" onchange="renderCajaDiaria()" class="border border-slate-300 rounded-xl px-4 py-2 text-sm font-medium bg-white shadow-sm flex-1 md:w-44" />
+          <div class="flex flex-col flex-1 md:w-48">
+            <input type="date" id="cajaDate" onchange="renderCajaDiaria()" class="border border-slate-300 rounded-xl px-4 py-2 text-sm font-medium bg-white shadow-sm" />
+            <span id="cajaDayNameLabel" class="text-[11px] font-semibold text-indigo-600 text-right mt-0.5 pr-1"></span>
+          </div>
         </div>
       </div>
 
       <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl px-4 py-2.5 text-xs text-slate-600 mb-6">
-        Selecciona la sucursal y la fecha para revisar sus movimientos. El efectivo esperado considera únicamente efectivo recibido, el fondo inicial configurado para esa fecha y egresos pagados en efectivo. Transferencias y Transbank se muestran por separado.
+        Selecciona la sucursal y la fecha para revisar sus movimientos. El <strong>Efectivo esperado</strong> considera únicamente efectivo recibido, el fondo inicial configurado para esa fecha y egresos de caja diaria. <strong>Transferencias</strong> y <strong>Transbank</strong> se muestran aparte. La <strong>Caja Chica</strong> se lleva de forma independiente abajo.
       </div>
 
       <!-- Fila 1 de Tarjetas de Caja (4 columnas) -->
@@ -172,68 +175,54 @@
         <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
           <p class="text-xs font-semibold text-slate-500">Ingresos en efectivo</p>
           <p id="cajaEfectivoIngresosDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-          <p class="text-xs text-slate-400 mt-1">Ventas y abonos en efectivo</p>
+          <p class="text-xs text-slate-400 mt-1">Solo ventas y abonos en efectivo</p>
         </div>
 
         <!-- Egresos de caja -->
         <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500">Egresos de caja</p>
+          <p class="text-xs font-semibold text-slate-500">Egresos de caja diaria</p>
           <p id="cajaEgresosDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-          <p class="text-xs text-slate-400 mt-1">Compras y otros gastos</p>
+          <p class="text-xs text-slate-400 mt-1">Compras y gastos desde caja diaria</p>
         </div>
       </div>
 
-      <!-- Fila 2 de Tarjetas de Caja (3 columnas) -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+      <!-- Fila 2 de Tarjetas de Caja (4 columnas: Efectivo esperado + Transferencias + Transbank + Total Ventas Día) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <!-- Efectivo esperado -->
-        <div class="bg-white p-5 rounded-2xl border-2 border-emerald-500/30 shadow-sm">
+        <div class="bg-white p-5 rounded-2xl border-2 border-emerald-500/40 shadow-sm">
           <p class="text-xs font-semibold text-emerald-700">Efectivo esperado</p>
           <p id="cajaEfectivoEsperadoDisplay" class="text-3xl font-bold text-slate-900 mt-1">$50.000</p>
           <p class="text-xs text-slate-400 mt-1">Antes del retiro del dueño</p>
         </div>
 
         <!-- Transferencias -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500">Transferencias</p>
+        <div class="bg-white p-5 rounded-2xl border border-blue-200 shadow-sm">
+          <p class="text-xs font-semibold text-blue-700">Transferencias (Aparte)</p>
           <p id="cajaTransferenciasDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-          <p class="text-xs text-slate-400 mt-1">Ingresos no físicos</p>
+          <p class="text-xs text-slate-400 mt-1">Solo ingresos por transferencia</p>
         </div>
 
         <!-- Transbank -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500">Transbank</p>
+        <div class="bg-white p-5 rounded-2xl border border-purple-200 shadow-sm">
+          <p class="text-xs font-semibold text-purple-700">Transbank (Aparte)</p>
           <p id="cajaTransbankDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-          <p class="text-xs text-slate-400 mt-1">Monto bruto registrado (Débito/Crédito)</p>
+          <p class="text-xs text-slate-400 mt-1">Solo Débito y Tarjeta de Crédito</p>
+        </div>
+
+        <!-- Total ingresado por ventas del día -->
+        <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-sm">
+          <p class="text-xs font-semibold text-emerald-400 uppercase">Total Ingresos Ventas Día</p>
+          <p id="cajaTotalVentasDiaDisplay" class="text-3xl font-bold mt-1">$0</p>
+          <p class="text-xs text-slate-400 mt-1">Efectivo + Transferencia + Transbank</p>
         </div>
       </div>
 
-      <!-- Fila 3: Conteo Diario de Lentes y Recetas por Origen -->
-      <div class="bg-white p-5 rounded-2xl border border-indigo-200/80 shadow-sm mb-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 mb-3 border-b border-slate-100">
-          <div>
-            <p class="text-xs font-bold uppercase text-indigo-600">Resumen Operativo del Día (Según fecha y sucursal)</p>
-            <p class="text-xs text-slate-500">Conteo real considerando multiplicadores x2 / x3 en lentes y recetas</p>
-          </div>
-          <div class="flex gap-4">
-            <div class="bg-indigo-50 px-3 py-1.5 rounded-lg text-center">
-              <span class="block text-[10px] font-bold uppercase text-indigo-600">Total Lentes</span>
-              <span id="diaTotalLentes" class="text-lg font-bold text-slate-900">0</span>
-            </div>
-            <div class="bg-emerald-50 px-3 py-1.5 rounded-lg text-center">
-              <span class="block text-[10px] font-bold uppercase text-emerald-700">Total Recetas</span>
-              <span id="diaTotalRecetas" class="text-lg font-bold text-slate-900">0</span>
-            </div>
-          </div>
-        </div>
-        <div id="diaRecetasDesglose" class="flex flex-wrap gap-2 text-xs"></div>
-      </div>
-
-      <!-- Formularios inferiores: Agregar dinero / Registrar egreso -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Formularios de Caja Diaria: Agregar dinero / Registrar egreso -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <!-- Agregar dinero a caja -->
         <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <h4 class="font-bold text-base text-slate-900">Agregar dinero a caja</h4>
-          <p class="text-xs text-slate-500 mt-0.5 mb-4">Registra cualquier monto adicional al fondo base. Cada reposición queda guardada con fecha, sucursal y motivo.</p>
+          <h4 class="font-bold text-base text-slate-900">Agregar dinero a caja diaria</h4>
+          <p class="text-xs text-slate-500 mt-0.5 mb-4">Registra cualquier monto adicional al fondo base. Queda guardado con fecha, sucursal y motivo.</p>
           <form onsubmit="addCajaMovimiento(event, 'REPOSICION')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Monto adicional ($)</label>
@@ -253,8 +242,8 @@
 
         <!-- Registrar egreso de caja -->
         <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <h4 class="font-bold text-base text-slate-900">Registrar egreso de caja</h4>
-          <p class="text-xs text-slate-500 mt-0.5 mb-4">Descuenta compras o gastos pagados con efectivo de la caja del día.</p>
+          <h4 class="font-bold text-base text-slate-900">Registrar egreso de caja diaria</h4>
+          <p class="text-xs text-slate-500 mt-0.5 mb-4">Descuenta compras o gastos pagados desde el efectivo de la caja del día.</p>
           <form onsubmit="addCajaMovimiento(event, 'EGRESO')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Concepto de la compra o gasto</label>
@@ -273,10 +262,108 @@
         </div>
       </div>
 
-      <!-- Detalle de movimientos manuales de caja del día -->
-      <div id="cajaMovimientosListWrapper" class="mt-4 hidden">
-        <p class="text-xs font-semibold uppercase text-slate-500 mb-2">Detalle de reposiciones y egresos de este día</p>
+      <!-- Detalle de movimientos manuales de caja diaria -->
+      <div id="cajaMovimientosListWrapper" class="mb-6 hidden">
+        <p class="text-xs font-semibold uppercase text-slate-500 mb-2">Detalle de reposiciones y egresos de caja diaria (este día)</p>
         <div id="cajaMovimientosList" class="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 text-sm"></div>
+      </div>
+
+      <!-- SECCIÓN APARTE: CAJA CHICA (DINERO DEL JEFE / COMPRA DE CRISTALES EN ESSER, ETC.) -->
+      <div class="bg-amber-50/60 rounded-2xl border-2 border-amber-300/70 p-5 mb-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-200 text-amber-900 px-2.5 py-0.5 rounded-full">Fondo Independiente · No se mezcla con ventas</span>
+            <h4 class="text-lg font-bold text-slate-900 mt-1">Caja Chica (Dinero entregado por el Jefe)</h4>
+            <p class="text-xs text-slate-600">Registra el dinero que entrega el jefe y descuenta compras de cristales (ej. Esser) u otros gastos de taller.</p>
+          </div>
+          <div class="flex gap-2 items-center">
+            <select id="cajaChicaFiltroVista" onchange="renderCajaChica()" class="border border-amber-300 rounded-lg px-3 py-1.5 text-xs font-semibold bg-white text-slate-700">
+              <option value="ACUMULADO">Saldo Acumulado Total</option>
+              <option value="DIA">Solo movimientos de la fecha seleccionada</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 3 Tarjetas de Caja Chica -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+          <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm">
+            <p class="text-xs font-semibold text-emerald-700 uppercase">Total Ingreso Caja Chica</p>
+            <p id="ccTotalIngresoDisplay" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
+            <p class="text-[11px] text-slate-400">Dinero entregado por el jefe</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm">
+            <p class="text-xs font-semibold text-red-600 uppercase">Egresos / Gastos Caja Chica</p>
+            <p id="ccTotalEgresoDisplay" class="text-2xl font-bold text-red-600 mt-1">$0</p>
+            <p class="text-[11px] text-slate-400">Cristales (Esser), insumos, etc.</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border-2 border-amber-400 shadow-sm">
+            <p class="text-xs font-semibold text-amber-800 uppercase">Saldo Disponible Caja Chica</p>
+            <p id="ccSaldoDisplay" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
+            <p class="text-[11px] text-slate-400">Total ingreso menos gastos</p>
+          </div>
+        </div>
+
+        <!-- Formularios Ingreso y Gasto de Caja Chica -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+          <form onsubmit="addCajaChicaMovimiento(event, 'INGRESO')" class="bg-white p-4 rounded-xl border border-amber-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Dinero entregado ($)</label>
+              <input type="number" id="ccIngresoMonto" min="1" required placeholder="Ej. 100000" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Detalle / Entrega</label>
+              <input type="text" id="ccIngresoMotivo" required placeholder="Ej. Entrega jefe semana" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition">
+                + Ingreso Jefe
+              </button>
+            </div>
+          </form>
+
+          <form onsubmit="addCajaChicaMovimiento(event, 'GASTO')" class="bg-white p-4 rounded-xl border border-amber-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Compra / Gasto (ej. Esser)</label>
+              <input type="text" id="ccGastoMotivo" required placeholder="Ej. Cristales en Esser" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Monto gastado ($)</label>
+              <input type="number" id="ccGastoMonto" min="1" required placeholder="Ej. 25000" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition">
+                - Descontar Gasto
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Historial de Caja Chica -->
+        <div id="ccMovimientosListWrapper" class="hidden">
+          <p class="text-[11px] font-bold uppercase text-amber-900 mb-1.5">Movimientos de Caja Chica</p>
+          <div id="ccMovimientosList" class="bg-white rounded-xl border border-amber-200 divide-y divide-slate-100 text-xs max-h-52 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- Resumen Operativo del Día: Conteo Diario de Lentes y Recetas por Origen -->
+      <div class="bg-white p-5 rounded-2xl border border-indigo-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 mb-3 border-b border-slate-100">
+          <div>
+            <p class="text-xs font-bold uppercase text-indigo-600">Resumen Operativo del Día (Según fecha y sucursal)</p>
+            <p class="text-xs text-slate-500">Conteo real considerando multiplicadores x2 / x3 en lentes y recetas</p>
+          </div>
+          <div class="flex gap-4">
+            <div class="bg-indigo-50 px-3 py-1.5 rounded-lg text-center">
+              <span class="block text-[10px] font-bold uppercase text-indigo-600">Total Lentes</span>
+              <span id="diaTotalLentes" class="text-lg font-bold text-slate-900">0</span>
+            </div>
+            <div class="bg-emerald-50 px-3 py-1.5 rounded-lg text-center">
+              <span class="block text-[10px] font-bold uppercase text-emerald-700">Total Recetas</span>
+              <span id="diaTotalRecetas" class="text-lg font-bold text-slate-900">0</span>
+            </div>
+          </div>
+        </div>
+        <div id="diaRecetasDesglose" class="flex flex-wrap gap-2 text-xs"></div>
       </div>
     </div>
 
@@ -312,8 +399,8 @@
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Categoría *</label>
           <select id="saleCategory" onchange="updateLivePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-            <option value="optico">Lentes Ópticos (35% / 40%)</option>
-            <option value="contacto">Lentes de Contacto (20% / 25%)</option>
+            <option value="optico">Lentes Ópticos (40% Efec./Transf. · 35% Tarj.)</option>
+            <option value="contacto">Lentes de Contacto (25% Efec. · 20% Otros)</option>
           </select>
         </div>
 
@@ -321,9 +408,9 @@
           <label class="block text-xs font-semibold text-slate-600 mb-1">Medio de Pago *</label>
           <select id="salePayment" onchange="updateLivePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
             <option value="efectivo">Efectivo</option>
-            <option value="debito">Débito</option>
-            <option value="credito">Tarjeta de Crédito</option>
-            <option value="transferencia">Transferencia</option>
+            <option value="transferencia">Transferencia (40%)</option>
+            <option value="debito">Débito (Transbank)</option>
+            <option value="credito">Tarjeta de Crédito (Transbank)</option>
           </select>
         </div>
 
@@ -438,13 +525,17 @@
     </div>
 
     <!-- Tarjetas de Resumen Admin (Según filtros activos) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold text-slate-500 uppercase">Total General Filtrado</p>
+        <p id="adminGrandTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
+      </div>
       <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
         <p class="text-xs font-semibold text-indigo-600 uppercase">Ventas Lentes Ópticos</p>
         <p id="adminOpticoTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
       </div>
       <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs font-semibold text-cyan-600 uppercase">Ventas Lentes Contacto (Aparte)</p>
+        <p class="text-xs font-semibold text-cyan-600 uppercase">Ventas Lentes Contacto</p>
         <p id="adminContactoTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
       </div>
       <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
@@ -457,24 +548,48 @@
       </div>
     </div>
 
-    <!-- Filtros Admin -->
-    <div class="flex flex-wrap gap-3 mb-4 items-center justify-between">
-      <div class="flex flex-wrap gap-2">
+    <!-- Filtros Admin (Por Sucursal, Captador, Mes, Día Exacto, Medio de Pago y Estado) -->
+    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-4">
+      <div class="flex flex-wrap gap-2.5 items-center">
         <select id="adminFilterSucursal" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
           <option value="ALL">Todas las sucursales</option>
           <option value="Sucursal 1">Sucursal 1</option>
           <option value="Sucursal 2">Sucursal 2</option>
         </select>
+
         <select id="adminFilterCaptador" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
           <option value="ALL">Todos los captadores</option>
         </select>
-        <input type="month" id="adminFilterMonth" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+
+        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1">
+          <span class="text-xs font-semibold text-slate-500">Mes:</span>
+          <input type="month" id="adminFilterMonth" onchange="onMonthFilterChange()" class="text-sm bg-transparent focus:outline-none" />
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1">
+          <span class="text-xs font-semibold text-slate-500">Día exacto:</span>
+          <input type="date" id="adminFilterExactDate" onchange="onExactDateFilterChange()" class="text-sm bg-transparent focus:outline-none" />
+          <span id="adminFilterExactDayLabel" class="text-xs font-bold text-indigo-600"></span>
+        </div>
+
+        <select id="adminFilterPayment" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+          <option value="ALL">Todos los medios de pago</option>
+          <option value="efectivo">Solo Efectivo</option>
+          <option value="transferencia">Solo Transferencia</option>
+          <option value="debito">Solo Débito</option>
+          <option value="credito">Solo Crédito</option>
+        </select>
+
         <select id="adminFilterStatus" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
           <option value="ALL">Todos los estados</option>
           <option value="PENDIENTE">Comisión Pendiente</option>
           <option value="PAGADA">Comisión Pagada</option>
           <option value="ABONO">Cliente con Abono (Sin liberar)</option>
         </select>
+
+        <button type="button" onclick="clearAdminFilters()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-3 py-2 rounded-lg">
+          Limpiar filtros
+        </button>
       </div>
     </div>
 
@@ -484,7 +599,7 @@
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
-              <th class="py-3 px-4">Fecha / Suc.</th>
+              <th class="py-3 px-4">Fecha / Día / Suc.</th>
               <th class="py-3 px-4">Captador</th>
               <th class="py-3 px-4">Cliente</th>
               <th class="py-3 px-4">Categoría / Pago</th>
@@ -567,6 +682,7 @@
     let sales = [];
     let cajaFondos = {};
     let cajaMovimientos = [];
+    let cajaChicaMovimientos = [];
     let currentCaptador = null;
     let manualAbonoEdited = false;
 
@@ -578,10 +694,20 @@
       return new Date(now.getTime() - offset).toISOString().split('T')[0];
     }
 
+    function getSpanishDayName(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return '';
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      return dias[d.getDay()] || '';
+    }
+
     window.setQty = (inputId, val) => {
       document.getElementById(inputId).value = val;
     };
 
+    // Cálculo de comisión: Efectivo y Transferencia pagan 40% en Lentes Ópticos
     function calculateCommission(sale) {
       const total = Number(sale.total) || 0;
       const abono = Number(sale.abono) || 0;
@@ -593,7 +719,7 @@
 
       let rate = 0;
       if (sale.category === 'optico') {
-        rate = sale.payment === 'efectivo' ? 0.40 : 0.35;
+        rate = (sale.payment === 'efectivo' || sale.payment === 'transferencia') ? 0.40 : 0.35;
       } else {
         rate = sale.payment === 'efectivo' ? 0.25 : 0.20;
       }
@@ -631,6 +757,11 @@
       renderCajaDiaria();
     });
 
+    onSnapshot(collection(db, "caja_chica"), (snapshot) => {
+      cajaChicaMovimientos = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderCajaChica();
+    });
+
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.getElementById('captadorLoginView').classList.add('hidden');
@@ -645,6 +776,7 @@
           document.getElementById('cajaDate').value = today;
         }
         renderCajaDiaria();
+        renderCajaChica();
       } else {
         document.getElementById('adminDashboardView').classList.add('hidden');
         document.getElementById('navActions').innerHTML = `
@@ -682,7 +814,7 @@
     window.adminLogout = () => signOut(auth);
 
     // =========================================================================
-    // LÓGICA DE CAJA Y CIERRE DIARIO + PRODUCCIÓN DE LENTES Y RECETAS
+    // LÓGICA DE CAJA Y CIERRE DIARIO
     // =========================================================================
     window.saveFondoDiario = async () => {
       const sucursal = document.getElementById('cajaSucursal').value;
@@ -728,7 +860,7 @@
     };
 
     window.deleteCajaMovimiento = async (id) => {
-      if (confirm("¿Eliminar este movimiento de caja?")) {
+      if (confirm("¿Eliminar este movimiento de caja diaria?")) {
         await deleteDoc(doc(db, "caja_movimientos", id));
       }
     };
@@ -742,6 +874,8 @@
       const date = dateEl.value;
       if (!date) return;
 
+      document.getElementById('cajaDayNameLabel').textContent = `Día: ${getSpanishDayName(date)}`;
+
       // 1. Fondo base del día
       const docId = `${date}_${sucursal.replace(/\s+/g, '_')}`;
       const fondoGuardado = cajaFondos[docId];
@@ -750,7 +884,7 @@
       document.getElementById('cajaFondoDisplay').textContent = formatCLP(fondoBase);
       document.getElementById('cajaFondoInput').value = fondoBase;
 
-      // 2. Ingresos + Conteo diario de Lentes y Recetas
+      // 2. Ingresos separados por medio de pago + Conteo diario de Lentes y Recetas
       let efectivoIngresos = 0;
       let transferenciasSum = 0;
       let transbankSum = 0;
@@ -776,11 +910,9 @@
             transbankSum += montoRecibido;
           }
 
-          // Conteo de lentes (si es venta antigua sin lentesQty, cuenta 1)
           const lQty = s.lentesQty !== undefined ? Number(s.lentesQty) : 1;
           totalLentesDia += lQty;
 
-          // Conteo de recetas por origen
           const origen = s.recetaOrigen || 'Sin Receta';
           const rQty = s.recetasQty !== undefined ? Number(s.recetasQty) : (origen !== 'Sin Receta' ? 1 : 0);
           if (origen !== 'Sin Receta' && rQty > 0) {
@@ -800,7 +932,7 @@
         </span>
       `).join('');
 
-      // 3. Reposiciones y egresos de caja
+      // 3. Reposiciones y egresos de caja diaria
       let reposicionesSum = 0;
       let egresosSum = 0;
       const movsDelDia = cajaMovimientos.filter(m => m.date === date && (m.sucursal || 'Sucursal 1') === sucursal);
@@ -841,8 +973,9 @@
         movsWrapper.classList.add('hidden');
       }
 
-      // 4. Efectivo esperado
+      // 4. Totales finales
       const efectivoEsperado = fondoBase + reposicionesSum + efectivoIngresos - egresosSum;
+      const totalVentasDia = efectivoIngresos + transferenciasSum + transbankSum;
 
       document.getElementById('cajaReposicionesDisplay').textContent = formatCLP(reposicionesSum);
       document.getElementById('cajaEfectivoIngresosDisplay').textContent = formatCLP(efectivoIngresos);
@@ -850,6 +983,114 @@
       document.getElementById('cajaEfectivoEsperadoDisplay').textContent = formatCLP(efectivoEsperado);
       document.getElementById('cajaTransferenciasDisplay').textContent = formatCLP(transferenciasSum);
       document.getElementById('cajaTransbankDisplay').textContent = formatCLP(transbankSum);
+      document.getElementById('cajaTotalVentasDiaDisplay').textContent = formatCLP(totalVentasDia);
+
+      renderCajaChica();
+    };
+
+    // =========================================================================
+    // LÓGICA DE CAJA CHICA APARTE (DINERO DEL JEFE / COMPRA CRISTALES ESSER, ETC.)
+    // =========================================================================
+    window.addCajaChicaMovimiento = async (e, tipo) => {
+      e.preventDefault();
+      const sucursal = document.getElementById('cajaSucursal').value;
+      const date = document.getElementById('cajaDate').value || getTodayLocalISO();
+
+      let amount = 0;
+      let motivo = '';
+
+      if (tipo === 'INGRESO') {
+        amount = Number(document.getElementById('ccIngresoMonto').value) || 0;
+        motivo = document.getElementById('ccIngresoMotivo').value.trim();
+        document.getElementById('ccIngresoMonto').value = '';
+        document.getElementById('ccIngresoMotivo').value = '';
+      } else {
+        amount = Number(document.getElementById('ccGastoMonto').value) || 0;
+        motivo = document.getElementById('ccGastoMotivo').value.trim();
+        document.getElementById('ccGastoMonto').value = '';
+        document.getElementById('ccGastoMotivo').value = '';
+      }
+
+      if (amount <= 0) return;
+
+      await addDoc(collection(db, "caja_chica"), {
+        date,
+        sucursal,
+        tipo,
+        amount,
+        motivo,
+        createdAt: new Date().toISOString()
+      });
+    };
+
+    window.deleteCajaChicaMovimiento = async (id) => {
+      if (confirm("¿Eliminar este movimiento de Caja Chica?")) {
+        await deleteDoc(doc(db, "caja_chica", id));
+      }
+    };
+
+    window.renderCajaChica = () => {
+      const sucursalEl = document.getElementById('cajaSucursal');
+      const dateEl = document.getElementById('cajaDate');
+      const vistaEl = document.getElementById('cajaChicaFiltroVista');
+      if (!sucursalEl || !dateEl || !vistaEl) return;
+
+      const sucursal = sucursalEl.value;
+      const date = dateEl.value;
+      const modoVista = vistaEl.value;
+
+      let movs = cajaChicaMovimientos.filter(m => (m.sucursal || 'Sucursal 1') === sucursal);
+      if (modoVista === 'DIA' && date) {
+        movs = movs.filter(m => m.date === date);
+      }
+
+      movs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      let totalIngreso = 0;
+      let totalGasto = 0;
+
+      const listEl = document.getElementById('ccMovimientosList');
+      const wrapperEl = document.getElementById('ccMovimientosListWrapper');
+      listEl.innerHTML = '';
+
+      movs.forEach(m => {
+        const isIngreso = m.tipo === 'INGRESO';
+        if (isIngreso) {
+          totalIngreso += Number(m.amount) || 0;
+        } else {
+          totalGasto += Number(m.amount) || 0;
+        }
+
+        const dayTag = getSpanishDayName(m.date);
+        listEl.innerHTML += `
+          <div class="flex justify-between items-center px-3 py-2">
+            <div>
+              <span class="text-slate-400 font-medium mr-2">${m.date} (${dayTag})</span>
+              <span class="font-bold px-2 py-0.5 rounded mr-1.5 ${isIngreso ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                ${isIngreso ? 'Ingreso Jefe' : 'Gasto'}
+              </span>
+              <span class="font-medium text-slate-800">${m.motivo}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-bold ${isIngreso ? 'text-emerald-700' : 'text-red-600'}">
+                ${isIngreso ? '+' : '-'}${formatCLP(m.amount)}
+              </span>
+              <button onclick="deleteCajaChicaMovimiento('${m.id}')" class="text-slate-400 hover:text-red-600">Borrar</button>
+            </div>
+          </div>
+        `;
+      });
+
+      if (movs.length > 0) {
+        wrapperEl.classList.remove('hidden');
+      } else {
+        wrapperEl.classList.add('hidden');
+      }
+
+      const saldo = totalIngreso - totalGasto;
+      document.getElementById('ccTotalIngresoDisplay').textContent = formatCLP(totalIngreso);
+      document.getElementById('ccTotalEgresoDisplay').textContent = formatCLP(totalGasto);
+      document.getElementById('ccSaldoDisplay').textContent = formatCLP(saldo);
     };
 
     // =========================================================================
@@ -918,6 +1159,7 @@
         const recetaTag = (s.recetaOrigen && s.recetaOrigen !== 'Sin Receta')
           ? `<div class="text-[11px] text-slate-400">Receta: ${s.recetaOrigen}${(s.recetasQty && Number(s.recetasQty) > 1) ? ` (x${s.recetasQty})` : ''}</div>`
           : '';
+        const dayName = getSpanishDayName(s.date);
 
         let statusBadge = '';
         if (!calc.isPaidFull) {
@@ -930,7 +1172,10 @@
 
         tbody.innerHTML += `
           <tr class="hover:bg-slate-50">
-            <td class="py-3 px-4 font-medium whitespace-nowrap">${s.date}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="font-medium">${s.date}</div>
+              <div class="text-[11px] text-indigo-600 font-medium">${dayName}</div>
+            </td>
             <td class="py-3 px-4 text-slate-600">${s.client || '-'}</td>
             <td class="py-3 px-4">${catLabel} <span class="text-xs text-slate-400">(${payLabel})</span></td>
             <td class="py-3 px-4 text-slate-600">
@@ -1034,7 +1279,9 @@
       const calc = calculateCommission(sample);
       const label = document.getElementById('liveCalcText');
       if (!calc.isPaidFull) {
-        const futureRate = sample.category === 'optico' ? (sample.payment === 'efectivo' ? 0.4 : 0.35) : (sample.payment === 'efectivo' ? 0.25 : 0.2);
+        const futureRate = sample.category === 'optico'
+          ? ((sample.payment === 'efectivo' || sample.payment === 'transferencia') ? 0.4 : 0.35)
+          : (sample.payment === 'efectivo' ? 0.25 : 0.2);
         label.innerHTML = `<span class="text-amber-600">$0 (Abono parcial: se liberará ${formatCLP(Math.round(calc.netBase * futureRate))} al completar el pago)</span>`;
       } else {
         label.innerHTML = `<span class="text-emerald-700">${formatCLP(calc.commission)}</span> <span class="text-xs text-slate-500">(Base neta ${formatCLP(calc.netBase)} × ${calc.rate * 100}%)</span>`;
@@ -1120,11 +1367,44 @@
       }
     };
 
+    // Control de filtros de fecha (Mes vs Día Exacto)
+    window.onMonthFilterChange = () => {
+      if (document.getElementById('adminFilterMonth').value) {
+        document.getElementById('adminFilterExactDate').value = '';
+        document.getElementById('adminFilterExactDayLabel').textContent = '';
+      }
+      renderAdminTable();
+    };
+
+    window.onExactDateFilterChange = () => {
+      const exactVal = document.getElementById('adminFilterExactDate').value;
+      if (exactVal) {
+        document.getElementById('adminFilterMonth').value = '';
+        document.getElementById('adminFilterExactDayLabel').textContent = getSpanishDayName(exactVal);
+      } else {
+        document.getElementById('adminFilterExactDayLabel').textContent = '';
+      }
+      renderAdminTable();
+    };
+
+    window.clearAdminFilters = () => {
+      document.getElementById('adminFilterSucursal').value = 'ALL';
+      document.getElementById('adminFilterCaptador').value = 'ALL';
+      document.getElementById('adminFilterMonth').value = '';
+      document.getElementById('adminFilterExactDate').value = '';
+      document.getElementById('adminFilterExactDayLabel').textContent = '';
+      document.getElementById('adminFilterPayment').value = 'ALL';
+      document.getElementById('adminFilterStatus').value = 'ALL';
+      renderAdminTable();
+    };
+
     // Renderizar Tabla General Admin
     window.renderAdminTable = () => {
       const sucFilter = document.getElementById('adminFilterSucursal').value;
       const capFilter = document.getElementById('adminFilterCaptador').value;
       const monthFilter = document.getElementById('adminFilterMonth').value;
+      const exactDateFilter = document.getElementById('adminFilterExactDate').value;
+      const paymentFilter = document.getElementById('adminFilterPayment').value;
       const statusFilter = document.getElementById('adminFilterStatus').value;
 
       let filtered = sales.filter(s => {
@@ -1132,13 +1412,16 @@
         const sSucursal = s.sucursal || 'Sucursal 1';
         if (sucFilter !== 'ALL' && sSucursal !== sucFilter) return false;
         if (capFilter !== 'ALL' && s.captadorId !== capFilter) return false;
-        if (monthFilter && !s.date.startsWith(monthFilter)) return false;
+        if (exactDateFilter && s.date !== exactDateFilter) return false;
+        if (!exactDateFilter && monthFilter && !s.date.startsWith(monthFilter)) return false;
+        if (paymentFilter !== 'ALL' && s.payment !== paymentFilter) return false;
         if (statusFilter === 'ABONO' && calc.isPaidFull) return false;
         if (statusFilter === 'PENDIENTE' && (!calc.isPaidFull || s.commissionStatus === 'PAGADA')) return false;
         if (statusFilter === 'PAGADA' && (!calc.isPaidFull || s.commissionStatus !== 'PAGADA')) return false;
         return true;
       });
 
+      let grandTotalSum = 0;
       let opticoTotalSum = 0;
       let contactoTotalSum = 0;
       let pendingCommSum = 0;
@@ -1152,7 +1435,9 @@
         const calc = calculateCommission(s);
         const totalVenta = Number(s.total) || 0;
         const sSucursal = s.sucursal || 'Sucursal 1';
+        const dayName = getSpanishDayName(s.date);
 
+        grandTotalSum += totalVenta;
         if (s.category === 'optico') {
           opticoTotalSum += totalVenta;
         } else {
@@ -1188,12 +1473,12 @@
         tbody.innerHTML += `
           <tr class="hover:bg-slate-50">
             <td class="py-3 px-4 whitespace-nowrap">
-              <div class="font-medium">${s.date}</div>
+              <div class="font-medium">${s.date} <span class="text-xs font-semibold text-indigo-600">(${dayName})</span></div>
               <div class="text-[11px] text-slate-400">${sSucursal}</div>
             </td>
             <td class="py-3 px-4 font-semibold text-slate-800">${cap ? cap.name : 'Eliminado'}</td>
             <td class="py-3 px-4 text-slate-600">${s.client || '-'}</td>
-            <td class="py-3 px-4">${catLabel} · <span class="text-xs text-slate-500">${payLabel}</span></td>
+            <td class="py-3 px-4">${catLabel} · <span class="text-xs font-medium text-slate-600">${payLabel}</span></td>
             <td class="py-3 px-4 text-slate-600">
               <div>${s.cristalType || 'N/A'}${lQtyTag}</div>
               ${recetaTag}
@@ -1215,6 +1500,7 @@
         `;
       });
 
+      document.getElementById('adminGrandTotal').textContent = formatCLP(grandTotalSum);
       document.getElementById('adminOpticoTotal').textContent = formatCLP(opticoTotalSum);
       document.getElementById('adminContactoTotal').textContent = formatCLP(contactoTotalSum);
       document.getElementById('adminPendingCommSum').textContent = formatCLP(pendingCommSum);
