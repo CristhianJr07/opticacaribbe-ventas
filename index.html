@@ -31,7 +31,7 @@
   <main id="captadorLoginView" class="max-w-md mx-auto mt-16 px-4">
     <div class="bg-white rounded-2xl shadow-lg p-8 border border-slate-100">
       <h2 class="text-2xl font-bold text-center text-slate-900 mb-2">Consulta tus Ventas y Comisiones</h2>
-      <p class="text-sm text-slate-500 text-center mb-6">Ingresa tu código PIN personal para ver tu resumen de ventas y comisiones acumuladas.</p>
+      <p class="text-sm text-slate-500 text-center mb-6">Ingresa tu código PIN personal para ver tu resumen de ventas, bonos y comisiones acumuladas.</p>
       
       <form onsubmit="loginCaptador(event)" class="space-y-4">
         <div>
@@ -70,27 +70,32 @@
       </div>
     </div>
 
-    <!-- 4 Tarjetas de Resumen Captador -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <!-- 5 Tarjetas de Resumen Captador (Incluye Bonos Colación + Meta $500k) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
         <p class="text-xs font-semibold text-indigo-600 uppercase">Ventas Lentes Ópticos</p>
-        <p id="capOpticoSalesTotal" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-        <p class="text-xs text-slate-400 mt-1">Acumulado total (incluye con abono)</p>
+        <p id="capOpticoSalesTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
+        <p class="text-xs text-slate-400 mt-1">Acumulado total</p>
       </div>
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs font-semibold text-cyan-600 uppercase">Ventas Lentes de Contacto (Aparte)</p>
-        <p id="capContactoSalesTotal" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
+        <p class="text-xs font-semibold text-cyan-600 uppercase">Lentes de Contacto</p>
+        <p id="capContactoSalesTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
         <p class="text-xs text-slate-400 mt-1">Acumulado independiente</p>
       </div>
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs font-semibold text-amber-600 uppercase">Comisión Pendiente de Pago</p>
-        <p id="capPendingTotal" class="text-3xl font-bold text-amber-600 mt-1">$0</p>
-        <p class="text-xs text-slate-400 mt-1">Ventas 100% pagadas por cliente</p>
+        <p class="text-xs font-semibold text-amber-600 uppercase">Comisión Pendiente</p>
+        <p id="capPendingTotal" class="text-2xl font-bold text-amber-600 mt-1">$0</p>
+        <p class="text-xs text-slate-400 mt-1">Ventas 100% pagadas</p>
       </div>
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
         <p class="text-xs font-semibold text-emerald-600 uppercase">Comisión Ya Pagada</p>
-        <p id="capPaidTotal" class="text-3xl font-bold text-emerald-600 mt-1">$0</p>
+        <p id="capPaidTotal" class="text-2xl font-bold text-emerald-600 mt-1">$0</p>
         <p class="text-xs text-slate-400 mt-1">Liquidaciones entregadas</p>
+      </div>
+      <div class="bg-purple-50 p-5 rounded-xl shadow-sm border border-purple-200">
+        <p class="text-xs font-semibold text-purple-700 uppercase">Bonos Colación + Metas</p>
+        <p id="capBonosTotal" class="text-2xl font-bold text-purple-800 mt-1">$0</p>
+        <p id="capBonosDetail" class="text-[11px] text-purple-600 mt-1">0 días colación · 0 tramos $500k</p>
       </div>
     </div>
 
@@ -116,7 +121,7 @@
     </div>
   </section>
 
-  <!-- VISTA 3: PANEL ADMINISTRADOR (SOLO LOS 3 USUARIOS AUTORIZADOS) -->
+  <!-- VISTA 3: PANEL ADMINISTRADOR -->
   <section id="adminDashboardView" class="max-w-7xl mx-auto px-4 py-8 hidden">
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
       <div>
@@ -135,17 +140,172 @@
 
     <!-- NAVEGACIÓN POR PESTAÑAS DEL ADMIN -->
     <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-3">
-      <button id="tabBtnVentas" onclick="switchAdminTab('ventas')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white shadow-sm transition">
+      <button id="tabBtnVentas" onclick="switchAdminTab('ventas')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white shadow-sm transition">
         📊 Ventas, Caja y Comisiones
       </button>
-      <button id="tabBtnWhatsapp" onclick="switchAdminTab('whatsapp')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 hover:border-emerald-400 transition flex items-center gap-2">
-        <span>💬 Mensajes WhatsApp Clientes</span>
-        <span class="text-[10px] uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">Rápido</span>
+      <button id="tabBtnSaldos" onclick="switchAdminTab('saldos')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-amber-50 hover:border-amber-400 transition flex items-center gap-2">
+        <span>⏳ Saldos Clientes</span>
+        <span id="badgeSaldosPendientes" class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold">0</span>
+      </button>
+      <button id="tabBtnBonos" onclick="switchAdminTab('bonos')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-purple-50 hover:border-purple-400 transition flex items-center gap-2">
+        <span>🏆 Bonos Captadores</span>
+      </button>
+      <button id="tabBtnWhatsapp" onclick="switchAdminTab('whatsapp')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 hover:border-emerald-400 transition flex items-center gap-2">
+        <span>💬 Mensajes WhatsApp</span>
       </button>
     </div>
 
     <!-- ======================================================================= -->
-    <!-- PESTAÑA B: MENSAJES WHATSAPP CLIENTES (UN SOLO MENSAJE UNIFICADO)       -->
+    <!-- PESTAÑA 2: SALDOS PENDIENTES DE CLIENTES                                 -->
+    <!-- ======================================================================= -->
+    <div id="adminTabSaldos" class="hidden">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 mb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase text-amber-600">Cuentas por Cobrar</span>
+            <h3 class="text-xl font-bold text-slate-900">Clientes con Saldo Pendiente</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Al saldar una deuda antigua aquí, el dinero entra en <strong>Efectivo / Transferencia / Transbank</strong> de la fecha de cobro como <em>Ingreso por Saldo Viejo</em>, <strong>sin sumarse como venta nueva del día</strong>.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 items-center">
+            <select id="saldosFilterSucursal" onchange="renderSaldosTab()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="ALL">Todas las sucursales</option>
+              <option value="Sucursal 1">Sucursal 1</option>
+              <option value="Sucursal 2">Sucursal 2</option>
+            </select>
+            <div class="bg-amber-50 border border-amber-200 px-4 py-2 rounded-xl text-right">
+              <span class="block text-[10px] font-bold uppercase text-amber-700">Total Por Cobrar</span>
+              <span id="saldosTotalPorCobrar" class="text-lg font-bold text-amber-900">$0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <th class="py-3 px-4">Fecha Venta Original</th>
+                <th class="py-3 px-4">Sucursal / Captador</th>
+                <th class="py-3 px-4">Cliente / WhatsApp</th>
+                <th class="py-3 px-4">Detalle Lente</th>
+                <th class="py-3 px-4">Total Venta</th>
+                <th class="py-3 px-4">Ya Abonado</th>
+                <th class="py-3 px-4">Saldo que Debe</th>
+                <th class="py-3 px-4 text-right">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="saldosTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Historial de Saldos Viejos Cobrados -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+        <h4 class="text-base font-bold text-slate-900 mb-1">Historial de Saldos Viejos Cobrados</h4>
+        <p class="text-xs text-slate-500 mb-4">Estos pagos impactan la caja (Efectivo / Transferencia / Transbank) de la fecha en que se cobraron, sin sumarse a las ventas nuevas.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <th class="py-2.5 px-4">Fecha Cobro Saldo</th>
+                <th class="py-2.5 px-4">Venta Original</th>
+                <th class="py-2.5 px-4">Cliente</th>
+                <th class="py-2.5 px-4">Medio de Pago del Saldo</th>
+                <th class="py-2.5 px-4">Monto Cobrado</th>
+                <th class="py-2.5 px-4 text-right">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="saldosCobradosHistoryBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- PESTAÑA 3: BONOS CAPTADORES (COLACIÓN $5K DIARIO + $60K CADA $500K)      -->
+    <!-- ======================================================================= -->
+    <div id="adminTabBonos" class="hidden">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 mb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase text-purple-600">Incentivos y Colación</span>
+            <h3 class="text-xl font-bold text-slate-900">Bonos de Captadores (Colación y Metas)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              • <strong>Bono Colación:</strong> $5.000 por cada día distinto en que el captador venda <strong>$100.000 o más</strong> (máx. 1 bono de $5.000 por día).<br/>
+              • <strong>Bono Meta $500.000:</strong> $60.000 por cada tramo de <strong>$500.000</strong> acumulado, más bonos extra asignados manualmente.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="text-xs font-bold text-slate-600">Mes de cálculo:</label>
+            <input type="month" id="bonosMonthFilter" onchange="renderBonosTab()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white font-semibold" />
+            <select id="bonosSucursalFilter" onchange="renderBonosTab()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="ALL">Todas las sucursales</option>
+              <option value="Sucursal 1">Sucursal 1</option>
+              <option value="Sucursal 2">Sucursal 2</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Formulario para agregar bono manual a un captador -->
+        <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 mb-6">
+          <h4 class="text-xs font-bold uppercase text-purple-900 mb-3">+ Agregar Bono Manual / Meta a Captador</h4>
+          <form onsubmit="addManualBono(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Captador *</label>
+              <select id="bonoCapSelect" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha *</label>
+              <input type="date" id="bonoDateInput" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Bono</label>
+              <select id="bonoTipoSelect" onchange="onBonoTipoChange()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                <option value="Meta $500.000 ($60.000)">Meta $500.000 ($60.000)</option>
+                <option value="Colación ($5.000)">Colación ($5.000)</option>
+                <option value="Bono Especial">Bono Especial (Monto libre)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Monto (CLP) *</label>
+              <input type="number" id="bonoMontoInput" min="1" required value="60000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-2 px-4 rounded-lg text-sm shadow transition">
+                + Asignar Bono
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tabla Resumen Automático + Manual por Captador -->
+        <div class="overflow-x-auto mb-8">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <th class="py-3 px-4">Captador</th>
+                <th class="py-3 px-4">Venta Total Mes</th>
+                <th class="py-3 px-4">Días ≥ $100k (Colación)</th>
+                <th class="py-3 px-4">Total Colación ($5k/día)</th>
+                <th class="py-3 px-4">Tramos $500k (Auto)</th>
+                <th class="py-3 px-4">Bono $60k Auto</th>
+                <th class="py-3 px-4">Bonos Manuales</th>
+                <th class="py-3 px-4">Total Bonos Mes</th>
+              </tr>
+            </thead>
+            <tbody id="bonosSummaryTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- Detalle de Bonos Manuales Registrados -->
+        <div>
+          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Bonos Manuales Registrados en este Mes</h4>
+          <div id="bonosManualList" class="bg-slate-50 rounded-xl border border-slate-200 divide-y divide-slate-200 text-sm"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- PESTAÑA 4: MENSAJES WHATSAPP CLIENTES (UN SOLO MENSAJE UNIFICADO)       -->
     <!-- ======================================================================= -->
     <div id="adminTabWhatsapp" class="hidden">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8 max-w-4xl mx-auto">
@@ -215,7 +375,7 @@
     </div>
 
     <!-- ======================================================================= -->
-    <!-- PESTAÑA A: VENTAS, CAJA Y COMISIONES (SISTEMA COMPLETO)                 -->
+    <!-- PESTAÑA 1: VENTAS, CAJA Y COMISIONES (SISTEMA COMPLETO)                 -->
     <!-- ======================================================================= -->
     <div id="adminTabVentas">
 
@@ -224,7 +384,7 @@
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
           <div>
             <h3 class="text-2xl font-bold text-slate-900">Caja y cierre diario</h3>
-            <p class="text-sm text-slate-500">Control independiente por sucursal · Desglose por medio de pago · Caja Chica aparte</p>
+            <p class="text-sm text-slate-500">Control independiente por sucursal · Desglose por medio de pago · Saldos viejos separados de ventas del día</p>
           </div>
           <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
             <select id="cajaSucursal" onchange="renderCajaDiaria()" class="border border-slate-300 rounded-xl px-4 py-2 text-sm font-medium bg-white shadow-sm flex-1 md:w-44">
@@ -239,7 +399,7 @@
         </div>
 
         <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl px-4 py-2.5 text-xs text-slate-600 mb-6">
-          Selecciona la sucursal y la fecha para revisar sus movimientos. El <strong>Efectivo esperado</strong> considera únicamente efectivo recibido, el fondo inicial configurado para esa fecha y egresos de caja diaria. <strong>Transferencias</strong> y <strong>Transbank</strong> se muestran aparte. La <strong>Caja Chica</strong> se lleva de forma independiente abajo.
+          <strong>Importante:</strong> Cuando un cliente paga un <strong>saldo viejo</strong> en esta fecha, su monto entra en <strong>Efectivo, Transferencia o Transbank</strong> (según cómo pagó), pero <strong>NO se suma como venta nueva del día</strong> en la tarjeta negra de abajo.
         </div>
 
         <!-- Fila 1 de Tarjetas de Caja (4 columnas) -->
@@ -271,7 +431,7 @@
           <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
             <p class="text-xs font-semibold text-slate-500">Ingresos en efectivo</p>
             <p id="cajaEfectivoIngresosDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-            <p class="text-xs text-slate-400 mt-1">Solo ventas y abonos en efectivo</p>
+            <p id="cajaEfectivoSubLabel" class="text-xs text-slate-400 mt-1">Ventas hoy + saldos cobrados en efectivo</p>
           </div>
 
           <!-- Egresos de caja -->
@@ -295,21 +455,21 @@
           <div class="bg-white p-5 rounded-2xl border border-blue-200 shadow-sm">
             <p class="text-xs font-semibold text-blue-700">Transferencias (Aparte)</p>
             <p id="cajaTransferenciasDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-            <p class="text-xs text-slate-400 mt-1">Solo ingresos por transferencia</p>
+            <p id="cajaTransfSubLabel" class="text-xs text-slate-400 mt-1">Ventas hoy + saldos por transferencia</p>
           </div>
 
           <!-- Transbank -->
           <div class="bg-white p-5 rounded-2xl border border-purple-200 shadow-sm">
             <p class="text-xs font-semibold text-purple-700">Transbank (Aparte)</p>
             <p id="cajaTransbankDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
-            <p class="text-xs text-slate-400 mt-1">Solo Débito y Tarjeta de Crédito</p>
+            <p id="cajaTbkSubLabel" class="text-xs text-slate-400 mt-1">Débito/Crédito hoy + saldos cobrados</p>
           </div>
 
-          <!-- Total ingresado por ventas del día -->
+          <!-- Total ingresado por ventas NUEVAS del día (NO incluye saldos viejos) -->
           <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-sm">
-            <p class="text-xs font-semibold text-emerald-400 uppercase">Total Ingresos Ventas Día</p>
+            <p class="text-xs font-semibold text-emerald-400 uppercase">Ventas Nuevas del Día</p>
             <p id="cajaTotalVentasDiaDisplay" class="text-3xl font-bold mt-1">$0</p>
-            <p class="text-xs text-slate-400 mt-1">Efectivo + Transferencia + Transbank</p>
+            <p id="cajaSaldosViejosInfo" class="text-xs text-slate-400 mt-1">Solo ventas de hoy (sin saldos viejos)</p>
           </div>
         </div>
 
@@ -364,7 +524,7 @@
           <div id="cajaMovimientosList" class="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 text-sm"></div>
         </div>
 
-        <!-- SECCIÓN APARTE: CAJA CHICA (DINERO DEL JEFE / COMPRA DE CRISTALES EN ESSER, ETC.) -->
+        <!-- SECCIÓN APARTE: CAJA CHICA -->
         <div class="bg-amber-50/60 rounded-2xl border-2 border-amber-300/70 p-5 mb-6">
           <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
             <div>
@@ -380,7 +540,6 @@
             </div>
           </div>
 
-          <!-- 3 Tarjetas de Caja Chica -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
             <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm">
               <p class="text-xs font-semibold text-emerald-700 uppercase">Total Ingreso Caja Chica</p>
@@ -399,7 +558,6 @@
             </div>
           </div>
 
-          <!-- Formularios Ingreso y Gasto de Caja Chica -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
             <form onsubmit="addCajaChicaMovimiento(event, 'INGRESO')" class="bg-white p-4 rounded-xl border border-amber-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
@@ -434,14 +592,13 @@
             </form>
           </div>
 
-          <!-- Historial de Caja Chica -->
           <div id="ccMovimientosListWrapper" class="hidden">
             <p class="text-[11px] font-bold uppercase text-amber-900 mb-1.5">Movimientos de Caja Chica</p>
             <div id="ccMovimientosList" class="bg-white rounded-xl border border-amber-200 divide-y divide-slate-100 text-xs max-h-52 overflow-y-auto"></div>
           </div>
         </div>
 
-        <!-- Resumen Operativo del Día: Conteo Diario de Lentes y Recetas por Origen -->
+        <!-- Resumen Operativo del Día -->
         <div class="bg-white p-5 rounded-2xl border border-indigo-200/80 shadow-sm">
           <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 mb-3 border-b border-slate-100">
             <div>
@@ -463,9 +620,16 @@
         </div>
       </div>
 
-      <!-- Formulario Registrar Venta -->
+      <!-- Formulario Registrar Venta (Con Soporte para 2 Medios de Pago) -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-8">
-        <h3 class="font-bold text-lg text-slate-800 mb-4" id="formTitle">Registrar Nueva Venta</h3>
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+          <h3 class="font-bold text-lg text-slate-800" id="formTitle">Registrar Nueva Venta</h3>
+          <label class="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-lg cursor-pointer select-none">
+            <input type="checkbox" id="saleIsSplit" onchange="toggleSplitPaymentUI()" class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span class="text-xs font-bold text-indigo-900">💳 Pago en 2 medios (ej. Efectivo + Débito)</span>
+          </label>
+        </div>
+
         <form onsubmit="saveSale(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <input type="hidden" id="editSaleId" />
           
@@ -508,8 +672,9 @@
             </select>
           </div>
 
+          <!-- Medio de Pago 1 -->
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Medio de Pago *</label>
+            <label id="salePaymentLabel1" class="block text-xs font-semibold text-slate-600 mb-1">Medio de Pago *</label>
             <select id="salePayment" onchange="updateLivePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
               <option value="efectivo">Efectivo</option>
               <option value="transferencia">Transferencia (40%)</option>
@@ -518,7 +683,7 @@
             </select>
           </div>
 
-          <!-- Tipo de Cristal + Cantidad Lentes (x1 / x2 / x3) -->
+          <!-- Tipo de Cristal + Cantidad Lentes -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Cristal y Cant. Lentes</label>
             <div class="flex gap-1.5">
@@ -559,7 +724,7 @@
                   <option value="Lente de Contacto">Lente de Contacto</option>
                 </optgroup>
               </select>
-              <div class="flex items-center border border-slate-300 rounded-lg bg-slate-50 px-1.5" title="Cantidad de lentes (ej. x2 para promo 2x1)">
+              <div class="flex items-center border border-slate-300 rounded-lg bg-slate-50 px-1.5">
                 <span class="text-xs font-bold text-slate-500 mr-0.5">x</span>
                 <input type="number" id="saleLentesQty" min="1" max="20" value="1" class="w-9 text-center text-sm font-bold bg-transparent focus:outline-none" />
               </div>
@@ -571,7 +736,7 @@
             </div>
           </div>
 
-          <!-- Origen de Receta + Cantidad Recetas (x1 / x2 / x3) -->
+          <!-- Origen de Receta + Cantidad Recetas -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Origen Receta y Cant. Recetas</label>
             <div class="flex gap-1.5">
@@ -583,7 +748,7 @@
                 <option value="Jash">Jash</option>
                 <option value="Externa / Propia">Externa / Propia</option>
               </select>
-              <div class="flex items-center border border-slate-300 rounded-lg bg-slate-50 px-1.5" title="Cantidad de recetas en esta venta">
+              <div class="flex items-center border border-slate-300 rounded-lg bg-slate-50 px-1.5">
                 <span class="text-xs font-bold text-slate-500 mr-0.5">x</span>
                 <input type="number" id="saleRecetasQty" min="0" max="20" value="1" class="w-9 text-center text-sm font-bold bg-transparent focus:outline-none" />
               </div>
@@ -598,18 +763,44 @@
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Costo Cristal Total a Descontar (CLP)</label>
             <input type="number" id="saleCristal" min="0" value="0" oninput="updateLivePreview()" placeholder="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <span class="text-[11px] text-slate-400">Costo total de cristales de esta venta.</span>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Monto Total Venta (CLP) *</label>
-            <input type="number" id="saleTotal" min="0" required oninput="syncAbonoAndPreview()" placeholder="100000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input type="number" id="saleTotal" min="0" required oninput="syncAbonoAndPreview()" placeholder="100000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold" />
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Monto Abonado por Cliente (CLP) *</label>
-            <input type="number" id="saleAbono" min="0" required oninput="updateLivePreview()" placeholder="100000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input type="number" id="saleAbono" min="0" required oninput="onAbonoInputChange()" placeholder="100000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold" />
             <span class="text-[11px] text-slate-400">Si pagó todo, deja el mismo monto total.</span>
+          </div>
+
+          <!-- BLOQUE DESGLOSE PAGO EN 2 MEDIOS (OCULTO POR DEFECTO) -->
+          <div id="splitPaymentBox" class="sm:col-span-2 lg:col-span-4 bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 hidden">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+              <span class="text-xs font-bold uppercase text-indigo-900">Desglose de Pago Mixto (Suma debe coincidir con el Monto Abonado)</span>
+              <span id="splitBalanceHint" class="text-xs font-semibold text-indigo-700"></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label id="splitAmount1Label" class="block text-xs font-semibold text-slate-700 mb-1">Monto en Medio 1 (CLP)</label>
+                <input type="number" id="saleSplitAmount1" min="0" oninput="onSplitAmount1Change()" placeholder="Ej. 50000" class="w-full border border-indigo-300 rounded-lg px-3 py-2 text-sm bg-white font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Segundo Medio de Pago</label>
+                <select id="salePayment2" onchange="updateLivePreview()" class="w-full border border-indigo-300 rounded-lg px-3 py-2 text-sm bg-white">
+                  <option value="debito">Débito (Transbank)</option>
+                  <option value="credito">Tarjeta de Crédito (Transbank)</option>
+                  <option value="transferencia">Transferencia</option>
+                  <option value="efectivo">Efectivo</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Monto en Segundo Medio (CLP)</label>
+                <input type="number" id="saleSplitAmount2" min="0" oninput="updateLivePreview()" placeholder="Ej. 50000" class="w-full border border-indigo-300 rounded-lg px-3 py-2 text-sm bg-white font-semibold" />
+              </div>
+            </div>
           </div>
 
           <!-- Previsualización en tiempo real -->
@@ -628,7 +819,7 @@
         </form>
       </div>
 
-      <!-- Tarjetas de Resumen Admin (Según filtros activos) -->
+      <!-- Tarjetas de Resumen Admin -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
           <p class="text-xs font-semibold text-slate-500 uppercase">Total General Filtrado</p>
@@ -652,7 +843,7 @@
         </div>
       </div>
 
-      <!-- Filtros Admin (Por Sucursal, Captador, Mes, Día de Semana, Fecha Exacta, Medio de Pago y Estado) -->
+      <!-- Filtros Admin -->
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-4">
         <div class="flex flex-wrap gap-2.5 items-center">
           <select id="adminFilterSucursal" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
@@ -689,10 +880,11 @@
 
           <select id="adminFilterPayment" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
             <option value="ALL">Todos los medios de pago</option>
-            <option value="efectivo">Solo Efectivo</option>
-            <option value="transferencia">Solo Transferencia</option>
-            <option value="debito">Solo Débito</option>
-            <option value="credito">Solo Crédito</option>
+            <option value="efectivo">Efectivo</option>
+            <option value="transferencia">Transferencia</option>
+            <option value="debito">Débito</option>
+            <option value="credito">Crédito</option>
+            <option value="MIXTO">Pago Mixto (2 medios)</option>
           </select>
 
           <select id="adminFilterStatus" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
@@ -733,6 +925,71 @@
 
     </div>
   </section>
+
+  <!-- MODAL COBRAR SALDO PENDIENTE DE CLIENTE -->
+  <div id="settleSaldoModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <h3 class="text-lg font-bold text-slate-900 mb-1">Saldar Deuda de Cliente</h3>
+      <p id="settleSaldoSubtitle" class="text-xs text-slate-500 mb-4"></p>
+
+      <form onsubmit="confirmSettleSaldo(event)" class="space-y-3">
+        <input type="hidden" id="settleSaleId" />
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha en que paga el saldo *</label>
+          <input type="date" id="settleDate" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <span class="text-[11px] text-slate-400">Entrará en caja de esta fecha sin sumarse como venta nueva.</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Monto que paga hoy (CLP) *</label>
+          <input type="number" id="settleAmount" min="1" required oninput="onSettleAmountChange()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold" />
+        </div>
+
+        <label class="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-lg cursor-pointer w-full">
+          <input type="checkbox" id="settleIsSplit" onchange="toggleSettleSplitUI()" class="rounded text-indigo-600" />
+          <span class="text-xs font-bold text-indigo-900">Paga este saldo en 2 medios de pago</span>
+        </label>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Medio de Pago 1 *</label>
+          <select id="settlePayment1" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="debito">Débito (Transbank)</option>
+            <option value="efectivo">Efectivo</option>
+            <option value="transferencia">Transferencia</option>
+            <option value="credito">Tarjeta de Crédito (Transbank)</option>
+          </select>
+        </div>
+
+        <div id="settleSplitFields" class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200 hidden">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Monto Medio 1</label>
+            <input type="number" id="settleSplitAmt1" min="0" oninput="onSettleSplitAmt1Change()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Medio de Pago 2</label>
+            <select id="settlePayment2" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm bg-white">
+              <option value="efectivo">Efectivo</option>
+              <option value="debito">Débito (Transbank)</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="credito">Crédito (Transbank)</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Monto Medio 2</label>
+            <input type="number" id="settleSplitAmt2" min="0" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm bg-white" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeSettleModal()" class="px-4 py-2 text-sm text-slate-600">Cancelar</button>
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow">
+            Confirmar Cobro Saldo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- MODAL LOGIN ADMIN -->
   <div id="adminLoginModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
@@ -800,6 +1057,8 @@
     let cajaFondos = {};
     let cajaMovimientos = [];
     let cajaChicaMovimientos = [];
+    let saldoCobros = [];
+    let bonosManuales = [];
     let currentCaptador = null;
     let manualAbonoEdited = false;
 
@@ -809,6 +1068,10 @@
       const now = new Date();
       const offset = now.getTimezoneOffset() * 60000;
       return new Date(now.getTime() - offset).toISOString().split('T')[0];
+    }
+
+    function getCurrentMonthISO() {
+      return getTodayLocalISO().slice(0, 7);
     }
 
     function getSpanishDayName(isoDate) {
@@ -827,29 +1090,143 @@
       return `${parts[2]}-${parts[1]}-${parts[0]}`;
     }
 
+    function payMethodLabel(code) {
+      const map = { efectivo: 'Efectivo', transferencia: 'Transferencia', debito: 'Débito', credito: 'Crédito' };
+      return map[code] || code;
+    }
+
     window.setQty = (inputId, val) => {
       document.getElementById(inputId).value = val;
     };
 
-    // Cambio de pestaña en Panel Admin
+    // =========================================================================
+    // NAVEGACIÓN ENTRE PESTAÑAS DEL ADMIN
+    // =========================================================================
     window.switchAdminTab = (tabName) => {
-      const ventasDiv = document.getElementById('adminTabVentas');
-      const waDiv = document.getElementById('adminTabWhatsapp');
-      const btnVentas = document.getElementById('tabBtnVentas');
-      const btnWa = document.getElementById('tabBtnWhatsapp');
+      const tabs = {
+        ventas: { panel: 'adminTabVentas', btn: 'tabBtnVentas', activeClass: 'bg-slate-900 text-white' },
+        saldos: { panel: 'adminTabSaldos', btn: 'tabBtnSaldos', activeClass: 'bg-amber-600 text-white' },
+        bonos: { panel: 'adminTabBonos', btn: 'tabBtnBonos', activeClass: 'bg-purple-700 text-white' },
+        whatsapp: { panel: 'adminTabWhatsapp', btn: 'tabBtnWhatsapp', activeClass: 'bg-emerald-600 text-white' }
+      };
 
+      Object.entries(tabs).forEach(([key, cfg]) => {
+        const panelEl = document.getElementById(cfg.panel);
+        const btnEl = document.getElementById(cfg.btn);
+        if (key === tabName) {
+          panelEl.classList.remove('hidden');
+          btnEl.className = `px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition flex items-center gap-2 ${cfg.activeClass}`;
+        } else {
+          panelEl.classList.add('hidden');
+          btnEl.className = "px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition flex items-center gap-2";
+        }
+      });
+
+      if (tabName === 'saldos') renderSaldosTab();
+      if (tabName === 'bonos') renderBonosTab();
       if (tabName === 'whatsapp') {
-        ventasDiv.classList.add('hidden');
-        waDiv.classList.remove('hidden');
-        btnWa.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow-sm transition flex items-center gap-2";
-        btnVentas.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition";
         populateWaSalesDropdown();
         updateWaPreview();
+      }
+    };
+
+    // =========================================================================
+    // CÁLCULO DE COMISIÓN (SOPORTA 1 MEDIO O 2 MEDIOS MIXTOS CON DOBLE %)
+    // =========================================================================
+    function getRateForMethod(category, method) {
+      if (category === 'optico') {
+        return (method === 'efectivo' || method === 'transferencia') ? 0.40 : 0.35;
+      }
+      return method === 'efectivo' ? 0.25 : 0.20;
+    }
+
+    function calculateCommission(sale) {
+      const total = Number(sale.total) || 0;
+      const abono = Number(sale.abono) || 0;
+      const cristal = Number(sale.cristal) || 0;
+      const netBase = Math.max(0, total - cristal);
+
+      if (abono < total) {
+        return { isPaidFull: false, rate: 0, netBase, commission: 0, detailText: 'Pendiente saldo' };
+      }
+
+      // Si tiene desglose en 2 medios de pago (ej. parte efectivo 40% y parte débito 35%)
+      if (sale.isSplit && sale.payment2 && (Number(sale.splitAmount1) > 0 || Number(sale.splitAmount2) > 0)) {
+        const amt1 = Number(sale.splitAmount1) || 0;
+        const amt2 = Number(sale.splitAmount2) || 0;
+        const sumPaid = amt1 + amt2;
+
+        if (sumPaid > 0 && netBase > 0) {
+          const share1 = amt1 / sumPaid;
+          const share2 = amt2 / sumPaid;
+          const net1 = netBase * share1;
+          const net2 = netBase * share2;
+          const rate1 = getRateForMethod(sale.category, sale.payment);
+          const rate2 = getRateForMethod(sale.category, sale.payment2);
+          const comm1 = Math.round(net1 * rate1);
+          const comm2 = Math.round(net2 * rate2);
+
+          return {
+            isPaidFull: true,
+            isSplit: true,
+            rate1,
+            rate2,
+            netBase,
+            commission: comm1 + comm2,
+            detailText: `${payMethodLabel(sale.payment)} ${rate1 * 100}% (${formatCLP(comm1)}) + ${payMethodLabel(sale.payment2)} ${rate2 * 100}% (${formatCLP(comm2)})`
+          };
+        }
+      }
+
+      const rate = getRateForMethod(sale.category, sale.payment);
+      const commission = Math.round(netBase * rate);
+      return {
+        isPaidFull: true,
+        isSplit: false,
+        rate,
+        netBase,
+        commission,
+        detailText: `${rate * 100}%`
+      };
+    }
+
+    // =========================================================================
+    // UI PAGO EN 2 MEDIOS (VENTAS)
+    // =========================================================================
+    window.toggleSplitPaymentUI = () => {
+      const isSplit = document.getElementById('saleIsSplit').checked;
+      const box = document.getElementById('splitPaymentBox');
+      const lbl1 = document.getElementById('salePaymentLabel1');
+      if (isSplit) {
+        box.classList.remove('hidden');
+        lbl1.textContent = 'Medio de Pago 1 *';
+        const abono = Number(document.getElementById('saleAbono').value) || 0;
+        if (abono > 0 && !document.getElementById('saleSplitAmount1').value) {
+          const half = Math.floor(abono / 2);
+          document.getElementById('saleSplitAmount1').value = half;
+          document.getElementById('saleSplitAmount2').value = abono - half;
+        }
       } else {
-        waDiv.classList.add('hidden');
-        ventasDiv.classList.remove('hidden');
-        btnVentas.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white shadow-sm transition";
-        btnWa.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 hover:border-emerald-400 transition flex items-center gap-2";
+        box.classList.add('hidden');
+        lbl1.textContent = 'Medio de Pago *';
+      }
+      updateLivePreview();
+    };
+
+    window.onSplitAmount1Change = () => {
+      const abono = Number(document.getElementById('saleAbono').value) || 0;
+      const amt1 = Number(document.getElementById('saleSplitAmount1').value) || 0;
+      const rest = Math.max(0, abono - amt1);
+      document.getElementById('saleSplitAmount2').value = rest;
+      updateLivePreview();
+    };
+
+    window.onAbonoInputChange = () => {
+      manualAbonoEdited = true;
+      if (document.getElementById('saleIsSplit').checked) {
+        onSplitAmount1Change();
+      } else {
+        updateLivePreview();
       }
     };
 
@@ -958,34 +1335,16 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       window.open(waUrl, '_blank');
     };
 
-    // Cálculo de comisión: Efectivo y Transferencia pagan 40% en Lentes Ópticos
-    function calculateCommission(sale) {
-      const total = Number(sale.total) || 0;
-      const abono = Number(sale.abono) || 0;
-      const cristal = Number(sale.cristal) || 0;
-
-      if (abono < total) {
-        return { isPaidFull: false, rate: 0, netBase: Math.max(0, total - cristal), commission: 0 };
-      }
-
-      let rate = 0;
-      if (sale.category === 'optico') {
-        rate = (sale.payment === 'efectivo' || sale.payment === 'transferencia') ? 0.40 : 0.35;
-      } else {
-        rate = sale.payment === 'efectivo' ? 0.25 : 0.20;
-      }
-
-      const netBase = Math.max(0, total - cristal);
-      const commission = Math.round(netBase * rate);
-      return { isPaidFull: true, rate, netBase, commission };
-    }
-
-    // Listeners en tiempo real
+    // =========================================================================
+    // LISTENERS FIRESTORE EN TIEMPO REAL
+    // =========================================================================
     onSnapshot(collection(db, "captadores"), (snapshot) => {
       captadores = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       updateCaptadoresUI();
       if (currentCaptador) renderCaptadorData();
       renderAdminTable();
+      renderSaldosTab();
+      renderBonosTab();
     });
 
     onSnapshot(query(collection(db, "ventas"), orderBy("date", "desc")), (snapshot) => {
@@ -993,6 +1352,8 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       if (currentCaptador) renderCaptadorData();
       renderAdminTable();
       renderCajaDiaria();
+      renderSaldosTab();
+      renderBonosTab();
       populateWaSalesDropdown();
     });
 
@@ -1014,6 +1375,18 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       renderCajaChica();
     });
 
+    onSnapshot(collection(db, "saldo_cobros"), (snapshot) => {
+      saldoCobros = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderCajaDiaria();
+      renderSaldosTab();
+    });
+
+    onSnapshot(collection(db, "bonos_captadores"), (snapshot) => {
+      bonosManuales = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (currentCaptador) renderCaptadorData();
+      renderBonosTab();
+    });
+
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.getElementById('captadorLoginView').classList.add('hidden');
@@ -1021,18 +1394,17 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         document.getElementById('adminDashboardView').classList.remove('hidden');
         document.getElementById('navActions').innerHTML = `<span class="text-xs text-emerald-400 mr-2">${user.email}</span>`;
         const today = getTodayLocalISO();
-        if (!document.getElementById('saleDate').value) {
-          document.getElementById('saleDate').value = today;
-        }
-        if (!document.getElementById('cajaDate').value) {
-          document.getElementById('cajaDate').value = today;
-        }
-        if (!document.getElementById('waSaleDate').value) {
-          document.getElementById('waSaleDate').value = today;
-        }
+        if (!document.getElementById('saleDate').value) document.getElementById('saleDate').value = today;
+        if (!document.getElementById('cajaDate').value) document.getElementById('cajaDate').value = today;
+        if (!document.getElementById('waSaleDate').value) document.getElementById('waSaleDate').value = today;
+        if (!document.getElementById('bonoDateInput').value) document.getElementById('bonoDateInput').value = today;
+        if (!document.getElementById('bonosMonthFilter').value) document.getElementById('bonosMonthFilter').value = getCurrentMonthISO();
+
         updateWaPreview();
         renderCajaDiaria();
         renderCajaChica();
+        renderSaldosTab();
+        renderBonosTab();
       } else {
         document.getElementById('adminDashboardView').classList.add('hidden');
         document.getElementById('navActions').innerHTML = `
@@ -1070,7 +1442,347 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
     window.adminLogout = () => signOut(auth);
 
     // =========================================================================
-    // LÓGICA DE CAJA Y CIERRE DIARIO
+    // PESTAÑA SALDOS CLIENTES Y COBRO DE SALDO VIEJO (SIN SUMAR A VENTA DEL DÍA)
+    // =========================================================================
+    window.renderSaldosTab = () => {
+      const sucFilterEl = document.getElementById('saldosFilterSucursal');
+      const sucFilter = sucFilterEl ? sucFilterEl.value : 'ALL';
+
+      const pendingSales = sales.filter(s => {
+        const total = Number(s.total) || 0;
+        const abono = Number(s.abono) || 0;
+        const sSuc = s.sucursal || 'Sucursal 1';
+        if (sucFilter !== 'ALL' && sSuc !== sucFilter) return false;
+        return abono < total;
+      });
+
+      const badge = document.getElementById('badgeSaldosPendientes');
+      if (badge) badge.textContent = pendingSales.length;
+
+      let totalDeuda = 0;
+      const tbody = document.getElementById('saldosTableBody');
+      if (tbody) {
+        tbody.innerHTML = '';
+        if (pendingSales.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">No hay clientes con saldo pendiente en este filtro.</td></tr>`;
+        } else {
+          pendingSales.forEach(s => {
+            const total = Number(s.total) || 0;
+            const abono = Number(s.abono) || 0;
+            const debe = Math.max(0, total - abono);
+            totalDeuda += debe;
+            const cap = captadores.find(c => c.id === s.captadorId);
+            const sSuc = s.sucursal || 'Sucursal 1';
+
+            tbody.innerHTML += `
+              <tr class="hover:bg-amber-50/40">
+                <td class="py-3 px-4 whitespace-nowrap">
+                  <div class="font-medium">${s.date}</div>
+                  <div class="text-[11px] text-indigo-600">${getSpanishDayName(s.date)}</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-semibold text-slate-800">${cap ? cap.name : 'Eliminado'}</div>
+                  <div class="text-[11px] text-slate-400">${sSuc}</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-semibold text-slate-900">${s.client || 'Cliente sin nombre'}</div>
+                  ${s.phone ? `<div class="text-xs text-emerald-700">+56 ${s.phone}</div>` : ''}
+                </td>
+                <td class="py-3 px-4 text-xs text-slate-600">
+                  <div>${s.cristalType || 'N/A'} (x${s.lentesQty || 1})</div>
+                  <div class="text-slate-400">Receta: ${s.recetaOrigen || 'Sin Receta'}</div>
+                </td>
+                <td class="py-3 px-4 font-medium">${formatCLP(total)}</td>
+                <td class="py-3 px-4 text-emerald-700 font-medium">${formatCLP(abono)}</td>
+                <td class="py-3 px-4 font-bold text-red-600 text-base">${formatCLP(debe)}</td>
+                <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                  <button onclick="openSettleModal('${s.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">
+                    💵 Saldar Deuda
+                  </button>
+                  <button onclick="openWaForSale('${s.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-lg">
+                    WA
+                  </button>
+                </td>
+              </tr>
+            `;
+          });
+        }
+      }
+
+      const totalDeudaEl = document.getElementById('saldosTotalPorCobrar');
+      if (totalDeudaEl) totalDeudaEl.textContent = formatCLP(totalDeuda);
+
+      // Historial de cobros de saldos viejos
+      const histBody = document.getElementById('saldosCobradosHistoryBody');
+      if (histBody) {
+        const sortedCobros = [...saldoCobros].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        histBody.innerHTML = '';
+        if (sortedCobros.length === 0) {
+          histBody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">Aún no se han registrado cobros de saldos viejos por separado.</td></tr>`;
+        } else {
+          sortedCobros.forEach(c => {
+            const medioDesc = c.isSplit
+              ? `${payMethodLabel(c.payment1)} (${formatCLP(c.amt1)}) + ${payMethodLabel(c.payment2)} (${formatCLP(c.amt2)})`
+              : payMethodLabel(c.payment1);
+
+            histBody.innerHTML += `
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-semibold">${c.date} <span class="text-xs text-indigo-600">(${getSpanishDayName(c.date)})</span></td>
+                <td class="py-2.5 px-4 text-xs text-slate-500">${c.originalSaleDate || '-'} · ${c.sucursal || 'Sucursal 1'}</td>
+                <td class="py-2.5 px-4 font-medium">${c.client || 'Cliente'}</td>
+                <td class="py-2.5 px-4 text-xs font-semibold text-purple-700">${medioDesc}</td>
+                <td class="py-2.5 px-4 font-bold text-emerald-700">${formatCLP(c.amount)}</td>
+                <td class="py-2.5 px-4 text-right">
+                  <button onclick="deleteSaldoCobro('${c.id}')" class="text-xs text-red-500 hover:underline">Borrar</button>
+                </td>
+              </tr>
+            `;
+          });
+        }
+      }
+    };
+
+    window.openSettleModal = (saleId) => {
+      const s = sales.find(item => item.id === saleId);
+      if (!s) return;
+      const debe = Math.max(0, (Number(s.total) || 0) - (Number(s.abono) || 0));
+
+      document.getElementById('settleSaleId').value = s.id;
+      document.getElementById('settleDate').value = getTodayLocalISO();
+      document.getElementById('settleAmount').value = debe;
+      document.getElementById('settleIsSplit').checked = false;
+      document.getElementById('settleSplitFields').classList.add('hidden');
+      document.getElementById('settlePayment1').value = 'debito';
+      document.getElementById('settleSubtitle').textContent = `Cliente: ${s.client || 'Sin nombre'} · Venta del ${s.date} · Saldo pendiente: ${formatCLP(debe)}`;
+
+      document.getElementById('settleSaldoModal').classList.remove('hidden');
+      document.getElementById('settleSaldoModal').classList.add('flex');
+    };
+
+    window.closeSettleModal = () => {
+      document.getElementById('settleSaldoModal').classList.add('hidden');
+      document.getElementById('settleSaldoModal').classList.remove('flex');
+    };
+
+    window.toggleSettleSplitUI = () => {
+      const checked = document.getElementById('settleIsSplit').checked;
+      const box = document.getElementById('settleSplitFields');
+      if (checked) {
+        box.classList.remove('hidden');
+        const amt = Number(document.getElementById('settleAmount').value) || 0;
+        const half = Math.floor(amt / 2);
+        document.getElementById('settleSplitAmt1').value = half;
+        document.getElementById('settleSplitAmt2').value = amt - half;
+      } else {
+        box.classList.add('hidden');
+      }
+    };
+
+    window.onSettleAmountChange = () => {
+      if (document.getElementById('settleIsSplit').checked) {
+        onSettleSplitAmt1Change();
+      }
+    };
+
+    window.onSettleSplitAmt1Change = () => {
+      const total = Number(document.getElementById('settleAmount').value) || 0;
+      const a1 = Number(document.getElementById('settleSplitAmt1').value) || 0;
+      document.getElementById('settleSplitAmt2').value = Math.max(0, total - a1);
+    };
+
+    window.confirmSettleSaldo = async (e) => {
+      e.preventDefault();
+      const saleId = document.getElementById('settleSaleId').value;
+      const s = sales.find(item => item.id === saleId);
+      if (!s) return;
+
+      const payDate = document.getElementById('settleDate').value;
+      const payAmt = Number(document.getElementById('settleAmount').value) || 0;
+      const isSplit = document.getElementById('settleIsSplit').checked;
+      const p1 = document.getElementById('settlePayment1').value;
+      const p2 = document.getElementById('settlePayment2').value;
+      const a1 = isSplit ? (Number(document.getElementById('settleSplitAmt1').value) || 0) : payAmt;
+      const a2 = isSplit ? (Number(document.getElementById('settleSplitAmt2').value) || 0) : 0;
+
+      if (payAmt <= 0) return;
+
+      // 1. Registrar el cobro del saldo en la colección saldo_cobros (entra a Transbank/Efectivo/Transf de payDate, NO como venta nueva)
+      await addDoc(collection(db, "saldo_cobros"), {
+        saleId: s.id,
+        date: payDate,
+        originalSaleDate: s.date,
+        sucursal: s.sucursal || 'Sucursal 1',
+        client: s.client || 'Cliente',
+        amount: payAmt,
+        isSplit,
+        payment1: p1,
+        amt1: a1,
+        payment2: isSplit ? p2 : '',
+        amt2: a2
+      });
+
+      // 2. Actualizar el abono de la venta original para que quede saldada y libere la comisión del captador
+      const nuevoAbono = Math.min(Number(s.total) || 0, (Number(s.abono) || 0) + payAmt);
+      await updateDoc(doc(db, "ventas", s.id), { abono: nuevoAbono });
+
+      closeSettleModal();
+    };
+
+    window.deleteSaldoCobro = async (id) => {
+      if (confirm("¿Eliminar este registro de cobro de saldo?")) {
+        await deleteDoc(doc(db, "saldo_cobros", id));
+      }
+    };
+
+    // =========================================================================
+    // PESTAÑA BONOS CAPTADORES ($5K COLACIÓN POR DÍA >= $100K + $60K CADA $500K)
+    // =========================================================================
+    function computeCaptadorBonosForMonth(capId, monthStr, sucFilter = 'ALL') {
+      const capSales = sales.filter(s => {
+        if (s.captadorId !== capId) return false;
+        if (monthStr && !(s.date || '').startsWith(monthStr)) return false;
+        if (sucFilter !== 'ALL' && (s.sucursal || 'Sucursal 1') !== sucFilter) return false;
+        return true;
+      });
+
+      // Agrupar ventas por fecha exacta (YYYY-MM-DD)
+      const dailyTotals = {};
+      let monthSalesTotal = 0;
+
+      capSales.forEach(s => {
+        const val = Number(s.total) || 0;
+        monthSalesTotal += val;
+        dailyTotals[s.date] = (dailyTotals[s.date] || 0) + val;
+      });
+
+      // 1 bono de $5.000 por cada día distinto donde sumó >= $100.000 (máximo 1 por día)
+      let colacionDays = 0;
+      Object.values(dailyTotals).forEach(daySum => {
+        if (daySum >= 100000) {
+          colacionDays += 1;
+        }
+      });
+      const colacionAutoAmount = colacionDays * 5000;
+
+      // 1 bono de $60.000 por cada tramo completo de $500.000 en el mes
+      const tramos500k = Math.floor(monthSalesTotal / 500000);
+      const meta500kAutoAmount = tramos500k * 60000;
+
+      // Bonos manuales agregados en ese mes
+      const capManualBonos = bonosManuales.filter(b => {
+        if (b.captadorId !== capId) return false;
+        if (monthStr && !(b.date || '').startsWith(monthStr)) return false;
+        return true;
+      });
+      const manualAmount = capManualBonos.reduce((acc, b) => acc + (Number(b.amount) || 0), 0);
+
+      return {
+        monthSalesTotal,
+        colacionDays,
+        colacionAutoAmount,
+        tramos500k,
+        meta500kAutoAmount,
+        manualAmount,
+        totalBonos: colacionAutoAmount + meta500kAutoAmount + manualAmount
+      };
+    }
+
+    window.onBonoTipoChange = () => {
+      const tipo = document.getElementById('bonoTipoSelect').value;
+      const amtInput = document.getElementById('bonoMontoInput');
+      if (tipo.includes('60.000')) amtInput.value = 60000;
+      else if (tipo.includes('5.000')) amtInput.value = 5000;
+      else amtInput.value = '';
+    };
+
+    window.addManualBono = async (e) => {
+      e.preventDefault();
+      const captadorId = document.getElementById('bonoCapSelect').value;
+      const date = document.getElementById('bonoDateInput').value;
+      const tipo = document.getElementById('bonoTipoSelect').value;
+      const amount = Number(document.getElementById('bonoMontoInput').value) || 0;
+      if (!captadorId || !date || amount <= 0) return;
+
+      await addDoc(collection(db, "bonos_captadores"), {
+        captadorId,
+        date,
+        tipo,
+        amount
+      });
+    };
+
+    window.deleteManualBono = async (id) => {
+      if (confirm("¿Eliminar este bono manual?")) {
+        await deleteDoc(doc(db, "bonos_captadores", id));
+      }
+    };
+
+    window.renderBonosTab = () => {
+      const monthInput = document.getElementById('bonosMonthFilter');
+      const sucInput = document.getElementById('bonosSucursalFilter');
+      const tbody = document.getElementById('bonosSummaryTableBody');
+      const manualListEl = document.getElementById('bonosManualList');
+      if (!monthInput || !tbody) return;
+
+      const monthStr = monthInput.value || getCurrentMonthISO();
+      const sucFilter = sucInput ? sucInput.value : 'ALL';
+
+      tbody.innerHTML = '';
+      if (captadores.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">No hay captadores registrados.</td></tr>`;
+      } else {
+        captadores.forEach(cap => {
+          const stats = computeCaptadorBonosForMonth(cap.id, monthStr, sucFilter);
+          tbody.innerHTML += `
+            <tr class="hover:bg-purple-50/40">
+              <td class="py-3 px-4 font-bold text-slate-900">${cap.name}</td>
+              <td class="py-3 px-4 font-medium">${formatCLP(stats.monthSalesTotal)}</td>
+              <td class="py-3 px-4">
+                <span class="bg-indigo-100 text-indigo-800 font-bold px-2.5 py-0.5 rounded-full text-xs">${stats.colacionDays} día(s)</span>
+              </td>
+              <td class="py-3 px-4 font-semibold text-indigo-700">${formatCLP(stats.colacionAutoAmount)}</td>
+              <td class="py-3 px-4">
+                <span class="bg-purple-100 text-purple-800 font-bold px-2.5 py-0.5 rounded-full text-xs">${stats.tramos500k} tramo(s)</span>
+              </td>
+              <td class="py-3 px-4 font-semibold text-purple-700">${formatCLP(stats.meta500kAutoAmount)}</td>
+              <td class="py-3 px-4 font-semibold text-emerald-700">${formatCLP(stats.manualAmount)}</td>
+              <td class="py-3 px-4 font-bold text-slate-900 text-base">${formatCLP(stats.totalBonos)}</td>
+            </tr>
+          `;
+        });
+      }
+
+      // Listado de bonos manuales del mes
+      if (manualListEl) {
+        const filteredManual = bonosManuales
+          .filter(b => (b.date || '').startsWith(monthStr))
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        if (filteredManual.length === 0) {
+          manualListEl.innerHTML = `<div class="p-4 text-xs text-slate-400 text-center">No hay bonos manuales agregados en ${monthStr}.</div>`;
+        } else {
+          manualListEl.innerHTML = filteredManual.map(b => {
+            const cap = captadores.find(c => c.id === b.captadorId);
+            return `
+              <div class="flex justify-between items-center px-4 py-2.5">
+                <div>
+                  <span class="text-xs text-slate-400 mr-2">${b.date}</span>
+                  <span class="font-bold text-slate-800 mr-2">${cap ? cap.name : 'Captador'}</span>
+                  <span class="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-semibold">${b.tipo}</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="font-bold text-purple-800">+${formatCLP(b.amount)}</span>
+                  <button onclick="deleteManualBono('${b.id}')" class="text-xs text-red-500 hover:underline">Eliminar</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    };
+
+    // =========================================================================
+    // LÓGICA DE CAJA Y CIERRE DIARIO (INCLUYE COBROS DE SALDOS VIEJOS APARTE)
     // =========================================================================
     window.saveFondoDiario = async () => {
       const sucursal = document.getElementById('cajaSucursal').value;
@@ -1121,6 +1833,12 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       }
     };
 
+    function distributePaymentToBuckets(method, amount, buckets) {
+      if (method === 'efectivo') buckets.efectivo += amount;
+      else if (method === 'transferencia') buckets.transferencia += amount;
+      else if (method === 'debito' || method === 'credito') buckets.transbank += amount;
+    }
+
     window.renderCajaDiaria = () => {
       const sucursalEl = document.getElementById('cajaSucursal');
       const dateEl = document.getElementById('cajaDate');
@@ -1139,9 +1857,9 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       document.getElementById('cajaFondoDisplay').textContent = formatCLP(fondoBase);
       document.getElementById('cajaFondoInput').value = fondoBase;
 
-      let efectivoIngresos = 0;
-      let transferenciasSum = 0;
-      let transbankSum = 0;
+      const ventasBuckets = { efectivo: 0, transferencia: 0, transbank: 0 };
+      const saldosBuckets = { efectivo: 0, transferencia: 0, transbank: 0 };
+
       let totalLentesDia = 0;
       let totalRecetasDia = 0;
       const recetasPorOrigen = {
@@ -1152,16 +1870,26 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         'Externa / Propia': 0
       };
 
+      // 1. Sumar ventas NUEVAS de esta fecha (descontando lo que se pagó en fechas posteriores como saldo viejo)
       sales.forEach(s => {
         const sSucursal = s.sucursal || 'Sucursal 1';
         if (s.date === date && sSucursal === sucursal) {
-          const montoRecibido = Number(s.abono) || 0;
-          if (s.payment === 'efectivo') {
-            efectivoIngresos += montoRecibido;
-          } else if (s.payment === 'transferencia') {
-            transferenciasSum += montoRecibido;
-          } else if (s.payment === 'debito' || s.payment === 'credito') {
-            transbankSum += montoRecibido;
+          // Restar cobros posteriores asociados a esta venta para reflejar solo lo recibido el día de la venta
+          const cobrosPosteriores = saldoCobros
+            .filter(c => c.saleId === s.id && c.date !== s.date)
+            .reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+
+          const montoRecibidoEnFechaVenta = Math.max(0, (Number(s.abono) || 0) - cobrosPosteriores);
+
+          if (s.isSplit && s.payment2 && (Number(s.splitAmount1) > 0 || Number(s.splitAmount2) > 0)) {
+            const a1 = Number(s.splitAmount1) || 0;
+            const a2 = Number(s.splitAmount2) || 0;
+            const totalSplit = a1 + a2;
+            const ratio = totalSplit > 0 ? Math.min(1, montoRecibidoEnFechaVenta / totalSplit) : 0;
+            distributePaymentToBuckets(s.payment, Math.round(a1 * ratio), ventasBuckets);
+            distributePaymentToBuckets(s.payment2, Math.round(a2 * ratio), ventasBuckets);
+          } else {
+            distributePaymentToBuckets(s.payment, montoRecibidoEnFechaVenta, ventasBuckets);
           }
 
           const lQty = s.lentesQty !== undefined ? Number(s.lentesQty) : 1;
@@ -1172,6 +1900,19 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
           if (origen !== 'Sin Receta' && rQty > 0) {
             totalRecetasDia += rQty;
             recetasPorOrigen[origen] = (recetasPorOrigen[origen] || 0) + rQty;
+          }
+        }
+      });
+
+      // 2. Sumar cobros de SALDOS VIEJOS recibidos en esta fecha (van a Transbank/Efectivo/Transf, NO a ventas nuevas del día)
+      saldoCobros.forEach(c => {
+        const cSucursal = c.sucursal || 'Sucursal 1';
+        if (c.date === date && cSucursal === sucursal && c.originalSaleDate !== date) {
+          if (c.isSplit && c.payment2) {
+            distributePaymentToBuckets(c.payment1, Number(c.amt1) || 0, saldosBuckets);
+            distributePaymentToBuckets(c.payment2, Number(c.amt2) || 0, saldosBuckets);
+          } else {
+            distributePaymentToBuckets(c.payment1, Number(c.amount) || 0, saldosBuckets);
           }
         }
       });
@@ -1226,16 +1967,37 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         movsWrapper.classList.add('hidden');
       }
 
-      const efectivoEsperado = fondoBase + reposicionesSum + efectivoIngresos - egresosSum;
-      const totalVentasDia = efectivoIngresos + transferenciasSum + transbankSum;
+      const efectivoTotalIngreso = ventasBuckets.efectivo + saldosBuckets.efectivo;
+      const transferenciasTotal = ventasBuckets.transferencia + saldosBuckets.transferencia;
+      const transbankTotal = ventasBuckets.transbank + saldosBuckets.transbank;
+
+      const efectivoEsperado = fondoBase + reposicionesSum + efectivoTotalIngreso - egresosSum;
+      const totalVentasNuevasDia = ventasBuckets.efectivo + ventasBuckets.transferencia + ventasBuckets.transbank;
+      const totalSaldosViejosDia = saldosBuckets.efectivo + saldosBuckets.transferencia + saldosBuckets.transbank;
 
       document.getElementById('cajaReposicionesDisplay').textContent = formatCLP(reposicionesSum);
-      document.getElementById('cajaEfectivoIngresosDisplay').textContent = formatCLP(efectivoIngresos);
+      document.getElementById('cajaEfectivoIngresosDisplay').textContent = formatCLP(efectivoTotalIngreso);
       document.getElementById('cajaEgresosDisplay').textContent = formatCLP(egresosSum);
       document.getElementById('cajaEfectivoEsperadoDisplay').textContent = formatCLP(efectivoEsperado);
-      document.getElementById('cajaTransferenciasDisplay').textContent = formatCLP(transferenciasSum);
-      document.getElementById('cajaTransbankDisplay').textContent = formatCLP(transbankSum);
-      document.getElementById('cajaTotalVentasDiaDisplay').textContent = formatCLP(totalVentasDia);
+      document.getElementById('cajaTransferenciasDisplay').textContent = formatCLP(transferenciasTotal);
+      document.getElementById('cajaTransbankDisplay').textContent = formatCLP(transbankTotal);
+      document.getElementById('cajaTotalVentasDiaDisplay').textContent = formatCLP(totalVentasNuevasDia);
+
+      document.getElementById('cajaEfectivoSubLabel').textContent = saldosBuckets.efectivo > 0
+        ? `Ventas hoy: ${formatCLP(ventasBuckets.efectivo)} + Saldo viejo: ${formatCLP(saldosBuckets.efectivo)}`
+        : 'Solo ventas y abonos en efectivo';
+
+      document.getElementById('cajaTransfSubLabel').textContent = saldosBuckets.transferencia > 0
+        ? `Ventas hoy: ${formatCLP(ventasBuckets.transferencia)} + Saldo viejo: ${formatCLP(saldosBuckets.transferencia)}`
+        : 'Solo ingresos por transferencia';
+
+      document.getElementById('cajaTbkSubLabel').textContent = saldosBuckets.transbank > 0
+        ? `Ventas hoy: ${formatCLP(ventasBuckets.transbank)} + Saldo viejo: ${formatCLP(saldosBuckets.transbank)}`
+        : 'Solo Débito y Tarjeta de Crédito';
+
+      document.getElementById('cajaSaldosViejosInfo').textContent = totalSaldosViejosDia > 0
+        ? `Excluye ${formatCLP(totalSaldosViejosDia)} de saldos viejos cobrados hoy`
+        : 'Solo ventas de hoy (sin saldos viejos)';
 
       renderCajaChica();
     };
@@ -1346,7 +2108,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
     };
 
     // =========================================================================
-    // LÓGICA CAPTADORES
+    // LÓGICA CAPTADORES (INCLUYE RESUMEN DE BONOS)
     // =========================================================================
     window.loginCaptador = (e) => {
       e.preventDefault();
@@ -1410,7 +2172,10 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         }
 
         const catLabel = s.category === 'optico' ? 'Lentes Ópticos' : 'Lentes de Contacto';
-        const payLabel = s.payment.charAt(0).toUpperCase() + s.payment.slice(1);
+        const payLabel = s.isSplit && s.payment2
+          ? `${payMethodLabel(s.payment)} + ${payMethodLabel(s.payment2)}`
+          : payMethodLabel(s.payment);
+
         const lQtyTag = (s.lentesQty && Number(s.lentesQty) > 1) ? `<span class="ml-1 text-[11px] font-bold bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded">x${s.lentesQty}</span>` : '';
         const recetaTag = (s.recetaOrigen && s.recetaOrigen !== 'Sin Receta')
           ? `<div class="text-[11px] text-slate-400">Receta: ${s.recetaOrigen}${(s.recetasQty && Number(s.recetasQty) > 1) ? ` (x${s.recetasQty})` : ''}</div>`
@@ -1441,17 +2206,22 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
             <td class="py-3 px-4 font-medium">${formatCLP(s.total)}</td>
             <td class="py-3 px-4 text-slate-500">${s.cristal > 0 ? '-' + formatCLP(s.cristal) : '$0'}</td>
             <td class="py-3 px-4 font-bold ${calc.isPaidFull ? 'text-slate-900' : 'text-slate-400'}">
-              ${calc.isPaidFull ? formatCLP(calc.commission) + ` <span class="text-xs font-normal text-slate-400">(${calc.rate * 100}%)</span>` : '$0 (En espera)'}
+              ${calc.isPaidFull ? formatCLP(calc.commission) + ` <span class="text-xs font-normal text-slate-400">(${calc.detailText})</span>` : '$0 (En espera)'}
             </td>
             <td class="py-3 px-4">${statusBadge}</td>
           </tr>
         `;
       });
 
+      const bonoMonth = monthFilter || getCurrentMonthISO();
+      const bonoStats = computeCaptadorBonosForMonth(currentCaptador.id, bonoMonth, 'ALL');
+
       document.getElementById('capOpticoSalesTotal').textContent = formatCLP(opticoSalesSum);
       document.getElementById('capContactoSalesTotal').textContent = formatCLP(contactoSalesSum);
       document.getElementById('capPendingTotal').textContent = formatCLP(pendingSum);
       document.getElementById('capPaidTotal').textContent = formatCLP(paidSum);
+      document.getElementById('capBonosTotal').textContent = formatCLP(bonoStats.totalBonos);
+      document.getElementById('capBonosDetail').textContent = `${bonoStats.colacionDays} día(s) colación · ${bonoStats.tramos500k} tramo(s) $500k`;
     };
 
     window.openCaptadoresModal = () => {
@@ -1485,18 +2255,22 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
     function updateCaptadoresUI() {
       const select = document.getElementById('saleCaptador');
       const filter = document.getElementById('adminFilterCaptador');
+      const bonoSelect = document.getElementById('bonoCapSelect');
       const list = document.getElementById('captadoresList');
 
       const currentSelect = select.value;
       const currentFilter = filter.value;
+      const currentBonoSel = bonoSelect ? bonoSelect.value : '';
 
       select.innerHTML = '<option value="">Selecciona captador...</option>';
       filter.innerHTML = '<option value="ALL">Todos los captadores</option>';
+      if (bonoSelect) bonoSelect.innerHTML = '<option value="">Selecciona captador...</option>';
       list.innerHTML = '';
 
       captadores.forEach(c => {
         select.innerHTML += `<option value="${c.id}">${c.name}</option>`;
         filter.innerHTML += `<option value="${c.id}">${c.name}</option>`;
+        if (bonoSelect) bonoSelect.innerHTML += `<option value="${c.id}">${c.name}</option>`;
         list.innerHTML += `
           <div class="flex justify-between items-center px-3 py-2 text-sm">
             <div>
@@ -1510,6 +2284,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
       select.value = currentSelect;
       filter.value = currentFilter || 'ALL';
+      if (bonoSelect) bonoSelect.value = currentBonoSel;
     }
 
     window.syncAbonoAndPreview = () => {
@@ -1517,30 +2292,51 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       if (!manualAbonoEdited) {
         document.getElementById('saleAbono').value = total;
       }
-      updateLivePreview();
+      if (document.getElementById('saleIsSplit').checked) {
+        onSplitAmount1Change();
+      } else {
+        updateLivePreview();
+      }
     };
 
-    document.getElementById('saleAbono').addEventListener('input', () => {
-      manualAbonoEdited = true;
-    });
-
     window.updateLivePreview = () => {
+      const isSplit = document.getElementById('saleIsSplit').checked;
+      const payment1 = document.getElementById('salePayment').value;
+      const payment2 = document.getElementById('salePayment2').value;
+      const splitAmount1 = Number(document.getElementById('saleSplitAmount1').value) || 0;
+      const splitAmount2 = Number(document.getElementById('saleSplitAmount2').value) || 0;
+      const abonoVal = Number(document.getElementById('saleAbono').value) || 0;
+
+      if (isSplit) {
+        document.getElementById('splitAmount1Label').textContent = `Monto en ${payMethodLabel(payment1)} (CLP)`;
+        const diff = abonoVal - (splitAmount1 + splitAmount2);
+        const hintEl = document.getElementById('splitBalanceHint');
+        if (diff === 0) {
+          hintEl.textContent = '✓ Suma cuadrada correctamente';
+          hintEl.className = 'text-xs font-semibold text-emerald-700';
+        } else {
+          hintEl.textContent = `Diferencia por asignar: ${formatCLP(diff)}`;
+          hintEl.className = 'text-xs font-semibold text-amber-700';
+        }
+      }
+
       const sample = {
         category: document.getElementById('saleCategory').value,
-        payment: document.getElementById('salePayment').value,
+        payment: payment1,
+        isSplit,
+        payment2,
+        splitAmount1,
+        splitAmount2,
         total: document.getElementById('saleTotal').value,
-        abono: document.getElementById('saleAbono').value,
+        abono: abonoVal,
         cristal: document.getElementById('saleCristal').value
       };
       const calc = calculateCommission(sample);
       const label = document.getElementById('liveCalcText');
       if (!calc.isPaidFull) {
-        const futureRate = sample.category === 'optico'
-          ? ((sample.payment === 'efectivo' || sample.payment === 'transferencia') ? 0.4 : 0.35)
-          : (sample.payment === 'efectivo' ? 0.25 : 0.2);
-        label.innerHTML = `<span class="text-amber-600">$0 (Abono parcial: se liberará ${formatCLP(Math.round(calc.netBase * futureRate))} al completar el pago)</span>`;
+        label.innerHTML = `<span class="text-amber-600">$0 (Abono parcial: se liberará al completar el pago del cliente)</span>`;
       } else {
-        label.innerHTML = `<span class="text-emerald-700">${formatCLP(calc.commission)}</span> <span class="text-xs text-slate-500">(Base neta ${formatCLP(calc.netBase)} × ${calc.rate * 100}%)</span>`;
+        label.innerHTML = `<span class="text-emerald-700">${formatCLP(calc.commission)}</span> <span class="text-xs text-slate-500">(Base neta ${formatCLP(calc.netBase)} · ${calc.detailText})</span>`;
       }
     };
 
@@ -1548,6 +2344,11 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       e.preventDefault();
       const editId = document.getElementById('editSaleId').value;
       const cleanPhone = document.getElementById('salePhone').value.replace(/\D/g, '');
+      const isSplit = document.getElementById('saleIsSplit').checked;
+      const abonoVal = Number(document.getElementById('saleAbono').value);
+      const splitAmount1 = isSplit ? (Number(document.getElementById('saleSplitAmount1').value) || 0) : abonoVal;
+      const splitAmount2 = isSplit ? (Number(document.getElementById('saleSplitAmount2').value) || 0) : 0;
+
       const payload = {
         sucursal: document.getElementById('saleSucursal').value,
         date: document.getElementById('saleDate').value,
@@ -1556,13 +2357,17 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         phone: cleanPhone,
         category: document.getElementById('saleCategory').value,
         payment: document.getElementById('salePayment').value,
+        isSplit,
+        payment2: isSplit ? document.getElementById('salePayment2').value : '',
+        splitAmount1: isSplit ? splitAmount1 : 0,
+        splitAmount2: isSplit ? splitAmount2 : 0,
         cristalType: document.getElementById('saleCristalType').value,
         lentesQty: Math.max(1, Number(document.getElementById('saleLentesQty').value) || 1),
         recetaOrigen: document.getElementById('saleRecetaOrigen').value,
         recetasQty: Math.max(0, Number(document.getElementById('saleRecetasQty').value) || 0),
         cristal: Number(document.getElementById('saleCristal').value) || 0,
         total: Number(document.getElementById('saleTotal').value),
-        abono: Number(document.getElementById('saleAbono').value)
+        abono: abonoVal
       };
 
       if (editId) {
@@ -1578,6 +2383,11 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       document.getElementById('editSaleId').value = '';
       document.getElementById('saleClient').value = '';
       document.getElementById('salePhone').value = '';
+      document.getElementById('saleIsSplit').checked = false;
+      document.getElementById('splitPaymentBox').classList.add('hidden');
+      document.getElementById('salePaymentLabel1').textContent = 'Medio de Pago *';
+      document.getElementById('saleSplitAmount1').value = '';
+      document.getElementById('saleSplitAmount2').value = '';
       document.getElementById('saleCristalType').value = 'N/A';
       document.getElementById('saleLentesQty').value = '1';
       document.getElementById('saleRecetaOrigen').value = 'Sin Receta';
@@ -1602,6 +2412,20 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       document.getElementById('salePhone').value = s.phone || '';
       document.getElementById('saleCategory').value = s.category;
       document.getElementById('salePayment').value = s.payment;
+
+      const isSplit = Boolean(s.isSplit);
+      document.getElementById('saleIsSplit').checked = isSplit;
+      if (isSplit) {
+        document.getElementById('splitPaymentBox').classList.remove('hidden');
+        document.getElementById('salePaymentLabel1').textContent = 'Medio de Pago 1 *';
+        document.getElementById('salePayment2').value = s.payment2 || 'debito';
+        document.getElementById('saleSplitAmount1').value = s.splitAmount1 || 0;
+        document.getElementById('saleSplitAmount2').value = s.splitAmount2 || 0;
+      } else {
+        document.getElementById('splitPaymentBox').classList.add('hidden');
+        document.getElementById('salePaymentLabel1').textContent = 'Medio de Pago *';
+      }
+
       document.getElementById('saleCristalType').value = s.cristalType || 'N/A';
       document.getElementById('saleLentesQty').value = s.lentesQty || 1;
       document.getElementById('saleRecetaOrigen').value = s.recetaOrigen || 'Sin Receta';
@@ -1627,7 +2451,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       }
     };
 
-    // Control de filtros de fecha (Mes vs Fecha Exacta)
+    // Control de filtros de fecha
     window.onMonthFilterChange = () => {
       if (document.getElementById('adminFilterMonth').value) {
         document.getElementById('adminFilterExactDate').value = '';
@@ -1678,7 +2502,15 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         if (exactDateFilter && s.date !== exactDateFilter) return false;
         if (!exactDateFilter && monthFilter && !s.date.startsWith(monthFilter)) return false;
         if (dayOfWeekFilter !== 'ALL' && getSpanishDayName(s.date) !== dayOfWeekFilter) return false;
-        if (paymentFilter !== 'ALL' && s.payment !== paymentFilter) return false;
+
+        if (paymentFilter !== 'ALL') {
+          if (paymentFilter === 'MIXTO') {
+            if (!s.isSplit) return false;
+          } else {
+            if (s.payment !== paymentFilter && s.payment2 !== paymentFilter) return false;
+          }
+        }
+
         if (statusFilter === 'ABONO' && calc.isPaidFull) return false;
         if (statusFilter === 'PENDIENTE' && (!calc.isPaidFull || s.commissionStatus === 'PAGADA')) return false;
         if (statusFilter === 'PAGADA' && (!calc.isPaidFull || s.commissionStatus !== 'PAGADA')) return false;
@@ -1717,7 +2549,10 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         }
 
         const catLabel = s.category === 'optico' ? 'Óptico' : 'Contacto';
-        const payLabel = s.payment.charAt(0).toUpperCase() + s.payment.slice(1);
+        const payLabel = s.isSplit && s.payment2
+          ? `<span class="text-indigo-700 font-semibold">${payMethodLabel(s.payment)} (${formatCLP(s.splitAmount1)}) + ${payMethodLabel(s.payment2)} (${formatCLP(s.splitAmount2)})</span>`
+          : `<span class="text-xs font-medium text-slate-600">${payMethodLabel(s.payment)}</span>`;
+
         const lQtyTag = (s.lentesQty && Number(s.lentesQty) > 1)
           ? `<span class="ml-1 text-[11px] font-bold bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded">x${s.lentesQty}</span>`
           : '';
@@ -1728,7 +2563,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
         let payActionBtn = '';
         if (!calc.isPaidFull) {
-          payActionBtn = `<span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">Falta saldo cliente</span>`;
+          payActionBtn = `<button onclick="openSettleModal('${s.id}')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-2 py-1 rounded">Falta saldo (Saldar)</button>`;
         } else if (s.commissionStatus === 'PAGADA') {
           payActionBtn = `<button onclick="toggleCommissionPaid('${s.id}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-2.5 py-1 rounded-full">Pagada ✓</button>`;
         } else {
@@ -1746,7 +2581,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
               <div>${s.client || '-'}</div>
               ${phoneSub}
             </td>
-            <td class="py-3 px-4">${catLabel} · <span class="text-xs font-medium text-slate-600">${payLabel}</span></td>
+            <td class="py-3 px-4">${catLabel} · ${payLabel}</td>
             <td class="py-3 px-4 text-slate-600">
               <div>${s.cristalType || 'N/A'}${lQtyTag}</div>
               ${recetaTag}
@@ -1757,7 +2592,8 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
               ${!calc.isPaidFull ? `<div class="text-xs text-amber-600 font-medium">Abonó: ${formatCLP(s.abono)}</div>` : ''}
             </td>
             <td class="py-3 px-4 font-bold ${calc.isPaidFull ? 'text-emerald-700' : 'text-slate-400'}">
-              ${calc.isPaidFull ? formatCLP(calc.commission) : '$0'}
+              <div>${calc.isPaidFull ? formatCLP(calc.commission) : '$0'}</div>
+              ${calc.isSplit && calc.isPaidFull ? `<div class="text-[10px] font-normal text-slate-500">${calc.detailText}</div>` : ''}
             </td>
             <td class="py-3 px-4">${payActionBtn}</td>
             <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
