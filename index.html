@@ -70,7 +70,7 @@
       </div>
     </div>
 
-    <!-- 5 Tarjetas de Resumen Captador (Incluye Bonos Colación + Meta $500k) -->
+    <!-- 5 Tarjetas de Resumen Captador (Colación ya sumada en Pendiente / Pagada) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
         <p class="text-xs font-semibold text-indigo-600 uppercase">Ventas Lentes Ópticos</p>
@@ -83,17 +83,17 @@
         <p class="text-xs text-slate-400 mt-1">Acumulado independiente</p>
       </div>
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs font-semibold text-amber-600 uppercase">Comisión Pendiente</p>
+        <p class="text-xs font-semibold text-amber-600 uppercase">Comisión + Colación Pendiente</p>
         <p id="capPendingTotal" class="text-2xl font-bold text-amber-600 mt-1">$0</p>
-        <p class="text-xs text-slate-400 mt-1">Ventas 100% pagadas</p>
+        <p id="capPendingSubDetail" class="text-[11px] text-slate-400 mt-1">Incluye colaciones pendientes</p>
       </div>
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs font-semibold text-emerald-600 uppercase">Comisión Ya Pagada</p>
+        <p class="text-xs font-semibold text-emerald-600 uppercase">Comisión + Colación Pagada</p>
         <p id="capPaidTotal" class="text-2xl font-bold text-emerald-600 mt-1">$0</p>
-        <p class="text-xs text-slate-400 mt-1">Liquidaciones entregadas</p>
+        <p id="capPaidSubDetail" class="text-[11px] text-slate-400 mt-1">Liquidaciones entregadas</p>
       </div>
       <div class="bg-purple-50 p-5 rounded-xl shadow-sm border border-purple-200">
-        <p class="text-xs font-semibold text-purple-700 uppercase">Bonos Colación + Metas</p>
+        <p class="text-xs font-semibold text-purple-700 uppercase">Detalle Colación y Metas</p>
         <p id="capBonosTotal" class="text-2xl font-bold text-purple-800 mt-1">$0</p>
         <p id="capBonosDetail" class="text-[11px] text-purple-600 mt-1">0 días colación · 0 tramos $500k</p>
       </div>
@@ -149,6 +149,7 @@
       </button>
       <button id="tabBtnBonos" onclick="switchAdminTab('bonos')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-purple-50 hover:border-purple-400 transition flex items-center gap-2">
         <span>🏆 Bonos Captadores</span>
+        <span id="badgeColacionPendiente" class="text-[11px] bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full font-bold">0</span>
       </button>
       <button id="tabBtnWhatsapp" onclick="switchAdminTab('whatsapp')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 hover:border-emerald-400 transition flex items-center gap-2">
         <span>💬 Mensajes WhatsApp</span>
@@ -221,7 +222,7 @@
     </div>
 
     <!-- ======================================================================= -->
-    <!-- PESTAÑA 3: BONOS CAPTADORES (COLACIÓN $5K DIARIO + $60K CADA $500K)      -->
+    <!-- PESTAÑA 3: BONOS CAPTADORES (COLACIÓN $5K DIARIO + PAGO MISMO DÍA)       -->
     <!-- ======================================================================= -->
     <div id="adminTabBonos" class="hidden">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
@@ -230,12 +231,12 @@
             <span class="text-xs font-bold uppercase text-purple-600">Incentivos y Colación</span>
             <h3 class="text-xl font-bold text-slate-900">Bonos de Captadores (Colación y Metas)</h3>
             <p class="text-xs text-slate-500 mt-0.5">
-              • <strong>Bono Colación:</strong> $5.000 por cada día distinto en que el captador venda <strong>$100.000 o más</strong> (máx. 1 bono de $5.000 por día).<br/>
-              • <strong>Bono Meta $500.000:</strong> $60.000 por cada tramo de <strong>$500.000</strong> acumulado, más bonos extra asignados manualmente.
+              • <strong>Bono Colación ($5.000):</strong> Se suma automáticamente a las comisiones del captador en cuanto llega a <strong>$100.000 o más en el día</strong> (1 solo bono de $5.000 por día).<br/>
+              • <strong>Pago el mismo día:</strong> Si el captador pide cobrar su colación hoy, márcala como <strong>Pagada ✓</strong> abajo y se descontará de <em>Comisiones Pendientes</em>.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <label class="text-xs font-bold text-slate-600">Mes de cálculo:</label>
+            <label class="text-xs font-bold text-slate-600">Mes:</label>
             <input type="month" id="bonosMonthFilter" onchange="renderBonosTab()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white font-semibold" />
             <select id="bonosSucursalFilter" onchange="renderBonosTab()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
               <option value="ALL">Todas las sucursales</option>
@@ -245,9 +246,54 @@
           </div>
         </div>
 
-        <!-- Formulario para agregar bono manual a un captador -->
-        <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 mb-6">
-          <h4 class="text-xs font-bold uppercase text-purple-900 mb-3">+ Agregar Bono Manual / Meta a Captador</h4>
+        <!-- Tabla Resumen Automático + Manual por Captador -->
+        <div class="overflow-x-auto mb-8">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <th class="py-3 px-4">Captador</th>
+                <th class="py-3 px-4">Venta Total Mes</th>
+                <th class="py-3 px-4">Días ≥ $100k</th>
+                <th class="py-3 px-4">Colación Pendiente</th>
+                <th class="py-3 px-4">Colación Ya Pagada</th>
+                <th class="py-3 px-4">Tramos $500k (Auto)</th>
+                <th class="py-3 px-4">Bono $60k Auto</th>
+                <th class="py-3 px-4">Bonos Manuales</th>
+              </tr>
+            </thead>
+            <tbody id="bonosSummaryTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- DETALLE DIARIO DE BONOS DE COLACIÓN ($5.000 POR DÍA >= $100K) CON BOTÓN MARCAR PAGADO -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-bold uppercase text-indigo-900">📅 Registro Diario de Bono Colación ($5.000 por llegar a $100.000)</h4>
+              <p class="text-xs text-slate-500">Aquí puedes marcar si el bono de colación de ese día ya se pagó o sigue pendiente.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-indigo-50/70 border-b border-slate-200 text-xs uppercase text-slate-600">
+                    <th class="py-2.5 px-4">Fecha / Día</th>
+                    <th class="py-2.5 px-4">Captador</th>
+                    <th class="py-2.5 px-4">Total Vendido ese Día</th>
+                    <th class="py-2.5 px-4">Bono Colación</th>
+                    <th class="py-2.5 px-4">Estado Pago Colación</th>
+                  </tr>
+                </thead>
+                <tbody id="colacionDailyTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario para agregar bono manual / meta $60.000 a un captador -->
+        <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 mb-4">
+          <h4 class="text-xs font-bold uppercase text-purple-900 mb-3">+ Agregar Bono Manual / Meta $500.000 a Captador</h4>
           <form onsubmit="addManualBono(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Captador *</label>
@@ -261,7 +307,6 @@
               <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Bono</label>
               <select id="bonoTipoSelect" onchange="onBonoTipoChange()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
                 <option value="Meta $500.000 ($60.000)">Meta $500.000 ($60.000)</option>
-                <option value="Colación ($5.000)">Colación ($5.000)</option>
                 <option value="Bono Especial">Bono Especial (Monto libre)</option>
               </select>
             </div>
@@ -277,28 +322,9 @@
           </form>
         </div>
 
-        <!-- Tabla Resumen Automático + Manual por Captador -->
-        <div class="overflow-x-auto mb-8">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
-                <th class="py-3 px-4">Captador</th>
-                <th class="py-3 px-4">Venta Total Mes</th>
-                <th class="py-3 px-4">Días ≥ $100k (Colación)</th>
-                <th class="py-3 px-4">Total Colación ($5k/día)</th>
-                <th class="py-3 px-4">Tramos $500k (Auto)</th>
-                <th class="py-3 px-4">Bono $60k Auto</th>
-                <th class="py-3 px-4">Bonos Manuales</th>
-                <th class="py-3 px-4">Total Bonos Mes</th>
-              </tr>
-            </thead>
-            <tbody id="bonosSummaryTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
-          </table>
-        </div>
-
         <!-- Detalle de Bonos Manuales Registrados -->
         <div>
-          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Bonos Manuales Registrados en este Mes</h4>
+          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Bonos Manuales / Metas Registrados en este Mes</h4>
           <div id="bonosManualList" class="bg-slate-50 rounded-xl border border-slate-200 divide-y divide-slate-200 text-sm"></div>
         </div>
       </div>
@@ -404,7 +430,6 @@
 
         <!-- Fila 1 de Tarjetas de Caja (4 columnas) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-          <!-- Fondo base de hoy -->
           <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
             <div>
               <p class="text-xs font-semibold text-slate-500">Fondo base de hoy</p>
@@ -420,21 +445,18 @@
             </div>
           </div>
 
-          <!-- Reposiciones de caja -->
           <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
             <p class="text-xs font-semibold text-slate-500">Reposiciones de caja</p>
             <p id="cajaReposicionesDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
             <p class="text-xs text-slate-400 mt-1">Dinero adicional recibido hoy</p>
           </div>
 
-          <!-- Ingresos en efectivo -->
           <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
             <p class="text-xs font-semibold text-slate-500">Ingresos en efectivo</p>
             <p id="cajaEfectivoIngresosDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
             <p id="cajaEfectivoSubLabel" class="text-xs text-slate-400 mt-1">Ventas hoy + saldos cobrados en efectivo</p>
           </div>
 
-          <!-- Egresos de caja -->
           <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
             <p class="text-xs font-semibold text-slate-500">Egresos de caja diaria</p>
             <p id="cajaEgresosDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
@@ -442,30 +464,26 @@
           </div>
         </div>
 
-        <!-- Fila 2 de Tarjetas de Caja (4 columnas: Efectivo esperado + Transferencias + Transbank + Total Ventas Día) -->
+        <!-- Fila 2 de Tarjetas de Caja (4 columnas) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <!-- Efectivo esperado -->
           <div class="bg-white p-5 rounded-2xl border-2 border-emerald-500/40 shadow-sm">
             <p class="text-xs font-semibold text-emerald-700">Efectivo esperado</p>
             <p id="cajaEfectivoEsperadoDisplay" class="text-3xl font-bold text-slate-900 mt-1">$50.000</p>
             <p class="text-xs text-slate-400 mt-1">Antes del retiro del dueño</p>
           </div>
 
-          <!-- Transferencias -->
           <div class="bg-white p-5 rounded-2xl border border-blue-200 shadow-sm">
             <p class="text-xs font-semibold text-blue-700">Transferencias (Aparte)</p>
             <p id="cajaTransferenciasDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
             <p id="cajaTransfSubLabel" class="text-xs text-slate-400 mt-1">Ventas hoy + saldos por transferencia</p>
           </div>
 
-          <!-- Transbank -->
           <div class="bg-white p-5 rounded-2xl border border-purple-200 shadow-sm">
             <p class="text-xs font-semibold text-purple-700">Transbank (Aparte)</p>
             <p id="cajaTransbankDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
             <p id="cajaTbkSubLabel" class="text-xs text-slate-400 mt-1">Débito/Crédito hoy + saldos cobrados</p>
           </div>
 
-          <!-- Total ingresado por ventas NUEVAS del día (NO incluye saldos viejos) -->
           <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-sm">
             <p class="text-xs font-semibold text-emerald-400 uppercase">Ventas Nuevas del Día</p>
             <p id="cajaTotalVentasDiaDisplay" class="text-3xl font-bold mt-1">$0</p>
@@ -473,9 +491,8 @@
           </div>
         </div>
 
-        <!-- Formularios de Caja Diaria: Agregar dinero / Registrar egreso -->
+        <!-- Formularios de Caja Diaria -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-          <!-- Agregar dinero a caja -->
           <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
             <h4 class="font-bold text-base text-slate-900">Agregar dinero a caja diaria</h4>
             <p class="text-xs text-slate-500 mt-0.5 mb-4">Registra cualquier monto adicional al fondo base. Queda guardado con fecha, sucursal y motivo.</p>
@@ -496,7 +513,6 @@
             </form>
           </div>
 
-          <!-- Registrar egreso de caja -->
           <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
             <h4 class="font-bold text-base text-slate-900">Registrar egreso de caja diaria</h4>
             <p class="text-xs text-slate-500 mt-0.5 mb-4">Descuenta compras o gastos pagados desde el efectivo de la caja del día.</p>
@@ -518,13 +534,12 @@
           </div>
         </div>
 
-        <!-- Detalle de movimientos manuales de caja diaria -->
         <div id="cajaMovimientosListWrapper" class="mb-6 hidden">
           <p class="text-xs font-semibold uppercase text-slate-500 mb-2">Detalle de reposiciones y egresos de caja diaria (este día)</p>
           <div id="cajaMovimientosList" class="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 text-sm"></div>
         </div>
 
-        <!-- SECCIÓN APARTE: CAJA CHICA -->
+        <!-- CAJA CHICA -->
         <div class="bg-amber-50/60 rounded-2xl border-2 border-amber-300/70 p-5 mb-6">
           <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
             <div>
@@ -776,7 +791,7 @@
             <span class="text-[11px] text-slate-400">Si pagó todo, deja el mismo monto total.</span>
           </div>
 
-          <!-- BLOQUE DESGLOSE PAGO EN 2 MEDIOS (OCULTO POR DEFECTO) -->
+          <!-- BLOQUE DESGLOSE PAGO EN 2 MEDIOS -->
           <div id="splitPaymentBox" class="sm:col-span-2 lg:col-span-4 bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 hidden">
             <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
               <span class="text-xs font-bold uppercase text-indigo-900">Desglose de Pago Mixto (Suma debe coincidir con el Monto Abonado)</span>
@@ -819,7 +834,7 @@
         </form>
       </div>
 
-      <!-- Tarjetas de Resumen Admin -->
+      <!-- Tarjetas de Resumen Admin (Incluyen Colación $5.000 diaria automáticamente) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
           <p class="text-xs font-semibold text-slate-500 uppercase">Total General Filtrado</p>
@@ -836,10 +851,12 @@
         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
           <p class="text-xs font-semibold text-amber-600 uppercase">Comisiones Pendientes</p>
           <p id="adminPendingCommSum" class="text-2xl font-bold text-amber-600 mt-1">$0</p>
+          <p id="adminPendingBreakdown" class="text-[11px] text-slate-400 mt-0.5">Incluye colación $5k/día ≥ $100k</p>
         </div>
         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
           <p class="text-xs font-semibold text-emerald-600 uppercase">Comisiones Ya Pagadas</p>
           <p id="adminPaidCommSum" class="text-2xl font-bold text-emerald-600 mt-1">$0</p>
+          <p id="adminPaidBreakdown" class="text-[11px] text-slate-400 mt-0.5">Comisiones + colaciones pagadas</p>
         </div>
       </div>
 
@@ -1059,6 +1076,7 @@
     let cajaChicaMovimientos = [];
     let saldoCobros = [];
     let bonosManuales = [];
+    let colacionPagos = {}; // Mapa `${captadorId}_${date}` -> { status: 'PAGADA' | 'PENDIENTE' }
     let currentCaptador = null;
     let manualAbonoEdited = false;
 
@@ -1097,6 +1115,65 @@
 
     window.setQty = (inputId, val) => {
       document.getElementById(inputId).value = val;
+    };
+
+    // =========================================================================
+    // CÁLCULO CENTRALIZADO DE DÍAS DE COLACIÓN ($5.000 POR DÍA >= $100.000)
+    // =========================================================================
+    function getQualifyingColacionEvents(filters = {}) {
+      const { capId = 'ALL', sucFilter = 'ALL', monthFilter = '', dayOfWeekFilter = 'ALL', exactDateFilter = '' } = filters;
+
+      // Primero agrupamos TODAS las ventas reales por (captadorId + date) para saber si en ese día llegó a >= $100.000
+      const dailyMap = {};
+      sales.forEach(s => {
+        if (!s.captadorId || !s.date) return;
+        const sSuc = s.sucursal || 'Sucursal 1';
+        if (sucFilter !== 'ALL' && sSuc !== sucFilter) return;
+        if (capId !== 'ALL' && s.captadorId !== capId) return;
+
+        const key = `${s.captadorId}_${s.date}`;
+        if (!dailyMap[key]) {
+          dailyMap[key] = {
+            key,
+            captadorId: s.captadorId,
+            date: s.date,
+            dayTotal: 0
+          };
+        }
+        dailyMap[key].dayTotal += Number(s.total) || 0;
+      });
+
+      // Filtramos los días que cumplieron >= $100.000 y que además coinciden con los filtros de fecha/día seleccionados
+      const events = [];
+      Object.values(dailyMap).forEach(entry => {
+        if (entry.dayTotal < 100000) return;
+        if (exactDateFilter && entry.date !== exactDateFilter) return;
+        if (!exactDateFilter && monthFilter && !entry.date.startsWith(monthFilter)) return;
+        if (dayOfWeekFilter !== 'ALL' && getSpanishDayName(entry.date) !== dayOfWeekFilter) return;
+
+        const pagoDoc = colacionPagos[entry.key];
+        const status = (pagoDoc && pagoDoc.status === 'PAGADA') ? 'PAGADA' : 'PENDIENTE';
+
+        events.push({
+          ...entry,
+          amount: 5000,
+          status
+        });
+      });
+
+      events.sort((a, b) => b.date.localeCompare(a.date));
+      return events;
+    }
+
+    window.toggleColacionPaid = async (captadorId, date, currentStatus) => {
+      const docId = `${captadorId}_${date}`;
+      const nextStatus = currentStatus === 'PAGADA' ? 'PENDIENTE' : 'PAGADA';
+      await setDoc(doc(db, "colacion_pagos", docId), {
+        captadorId,
+        date,
+        status: nextStatus,
+        updatedAt: new Date().toISOString()
+      });
     };
 
     // =========================================================================
@@ -1150,7 +1227,6 @@
         return { isPaidFull: false, rate: 0, netBase, commission: 0, detailText: 'Pendiente saldo' };
       }
 
-      // Si tiene desglose en 2 medios de pago (ej. parte efectivo 40% y parte débito 35%)
       if (sale.isSplit && sale.payment2 && (Number(sale.splitAmount1) > 0 || Number(sale.splitAmount2) > 0)) {
         const amt1 = Number(sale.splitAmount1) || 0;
         const amt2 = Number(sale.splitAmount2) || 0;
@@ -1387,6 +1463,16 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       renderBonosTab();
     });
 
+    onSnapshot(collection(db, "colacion_pagos"), (snapshot) => {
+      colacionPagos = {};
+      snapshot.docs.forEach(d => {
+        colacionPagos[d.id] = d.data();
+      });
+      if (currentCaptador) renderCaptadorData();
+      renderAdminTable();
+      renderBonosTab();
+    });
+
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.getElementById('captadorLoginView').classList.add('hidden');
@@ -1512,7 +1598,6 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const totalDeudaEl = document.getElementById('saldosTotalPorCobrar');
       if (totalDeudaEl) totalDeudaEl.textContent = formatCLP(totalDeuda);
 
-      // Historial de cobros de saldos viejos
       const histBody = document.getElementById('saldosCobradosHistoryBody');
       if (histBody) {
         const sortedCobros = [...saldoCobros].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -1606,7 +1691,6 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
       if (payAmt <= 0) return;
 
-      // 1. Registrar el cobro del saldo en la colección saldo_cobros (entra a Transbank/Efectivo/Transf de payDate, NO como venta nueva)
       await addDoc(collection(db, "saldo_cobros"), {
         saleId: s.id,
         date: payDate,
@@ -1621,7 +1705,6 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         amt2: a2
       });
 
-      // 2. Actualizar el abono de la venta original para que quede saldada y libere la comisión del captador
       const nuevoAbono = Math.min(Number(s.total) || 0, (Number(s.abono) || 0) + payAmt);
       await updateDoc(doc(db, "ventas", s.id), { abono: nuevoAbono });
 
@@ -1635,7 +1718,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
     };
 
     // =========================================================================
-    // PESTAÑA BONOS CAPTADORES ($5K COLACIÓN POR DÍA >= $100K + $60K CADA $500K)
+    // PESTAÑA BONOS CAPTADORES ($5K COLACIÓN POR DÍA >= $100K + PAGO MISMO DÍA)
     // =========================================================================
     function computeCaptadorBonosForMonth(capId, monthStr, sucFilter = 'ALL') {
       const capSales = sales.filter(s => {
@@ -1645,45 +1728,45 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         return true;
       });
 
-      // Agrupar ventas por fecha exacta (YYYY-MM-DD)
-      const dailyTotals = {};
-      let monthSalesTotal = 0;
+      const monthSalesTotal = capSales.reduce((acc, s) => acc + (Number(s.total) || 0), 0);
+      const colEvents = getQualifyingColacionEvents({ capId, sucFilter, monthFilter: monthStr });
 
-      capSales.forEach(s => {
-        const val = Number(s.total) || 0;
-        monthSalesTotal += val;
-        dailyTotals[s.date] = (dailyTotals[s.date] || 0) + val;
+      let colacionPendingAmt = 0;
+      let colacionPaidAmt = 0;
+      colEvents.forEach(ev => {
+        if (ev.status === 'PAGADA') colacionPaidAmt += ev.amount;
+        else colacionPendingAmt += ev.amount;
       });
 
-      // 1 bono de $5.000 por cada día distinto donde sumó >= $100.000 (máximo 1 por día)
-      let colacionDays = 0;
-      Object.values(dailyTotals).forEach(daySum => {
-        if (daySum >= 100000) {
-          colacionDays += 1;
-        }
-      });
-      const colacionAutoAmount = colacionDays * 5000;
-
-      // 1 bono de $60.000 por cada tramo completo de $500.000 en el mes
       const tramos500k = Math.floor(monthSalesTotal / 500000);
       const meta500kAutoAmount = tramos500k * 60000;
 
-      // Bonos manuales agregados en ese mes
       const capManualBonos = bonosManuales.filter(b => {
         if (b.captadorId !== capId) return false;
         if (monthStr && !(b.date || '').startsWith(monthStr)) return false;
         return true;
       });
-      const manualAmount = capManualBonos.reduce((acc, b) => acc + (Number(b.amount) || 0), 0);
+
+      let manualPendingAmt = 0;
+      let manualPaidAmt = 0;
+      capManualBonos.forEach(b => {
+        const amt = Number(b.amount) || 0;
+        if (b.status === 'PAGADA') manualPaidAmt += amt;
+        else manualPendingAmt += amt;
+      });
 
       return {
         monthSalesTotal,
-        colacionDays,
-        colacionAutoAmount,
+        colacionDays: colEvents.length,
+        colacionPendingAmt,
+        colacionPaidAmt,
+        colacionTotalAmt: colacionPendingAmt + colacionPaidAmt,
         tramos500k,
         meta500kAutoAmount,
-        manualAmount,
-        totalBonos: colacionAutoAmount + meta500kAutoAmount + manualAmount
+        manualPendingAmt,
+        manualPaidAmt,
+        manualTotalAmt: manualPendingAmt + manualPaidAmt,
+        totalBonos: colacionPendingAmt + colacionPaidAmt + meta500kAutoAmount + manualPendingAmt + manualPaidAmt
       };
     }
 
@@ -1691,7 +1774,6 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const tipo = document.getElementById('bonoTipoSelect').value;
       const amtInput = document.getElementById('bonoMontoInput');
       if (tipo.includes('60.000')) amtInput.value = 60000;
-      else if (tipo.includes('5.000')) amtInput.value = 5000;
       else amtInput.value = '';
     };
 
@@ -1707,8 +1789,14 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         captadorId,
         date,
         tipo,
-        amount
+        amount,
+        status: 'PENDIENTE'
       });
+    };
+
+    window.toggleManualBonoPaid = async (id, currentStatus) => {
+      const nextStatus = currentStatus === 'PAGADA' ? 'PENDIENTE' : 'PAGADA';
+      await updateDoc(doc(db, "bonos_captadores", id), { status: nextStatus });
     };
 
     window.deleteManualBono = async (id) => {
@@ -1721,11 +1809,17 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const monthInput = document.getElementById('bonosMonthFilter');
       const sucInput = document.getElementById('bonosSucursalFilter');
       const tbody = document.getElementById('bonosSummaryTableBody');
+      const colDailyBody = document.getElementById('colacionDailyTableBody');
       const manualListEl = document.getElementById('bonosManualList');
       if (!monthInput || !tbody) return;
 
       const monthStr = monthInput.value || getCurrentMonthISO();
       const sucFilter = sucInput ? sucInput.value : 'ALL';
+
+      // Actualizar badge de colaciones pendientes globales
+      const allPendingCol = getQualifyingColacionEvents({}).filter(e => e.status !== 'PAGADA');
+      const badgeCol = document.getElementById('badgeColacionPendiente');
+      if (badgeCol) badgeCol.textContent = allPendingCol.length;
 
       tbody.innerHTML = '';
       if (captadores.length === 0) {
@@ -1740,19 +1834,46 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
               <td class="py-3 px-4">
                 <span class="bg-indigo-100 text-indigo-800 font-bold px-2.5 py-0.5 rounded-full text-xs">${stats.colacionDays} día(s)</span>
               </td>
-              <td class="py-3 px-4 font-semibold text-indigo-700">${formatCLP(stats.colacionAutoAmount)}</td>
+              <td class="py-3 px-4 font-bold text-amber-600">${formatCLP(stats.colacionPendingAmt)}</td>
+              <td class="py-3 px-4 font-bold text-emerald-600">${formatCLP(stats.colacionPaidAmt)}</td>
               <td class="py-3 px-4">
                 <span class="bg-purple-100 text-purple-800 font-bold px-2.5 py-0.5 rounded-full text-xs">${stats.tramos500k} tramo(s)</span>
               </td>
               <td class="py-3 px-4 font-semibold text-purple-700">${formatCLP(stats.meta500kAutoAmount)}</td>
-              <td class="py-3 px-4 font-semibold text-emerald-700">${formatCLP(stats.manualAmount)}</td>
-              <td class="py-3 px-4 font-bold text-slate-900 text-base">${formatCLP(stats.totalBonos)}</td>
+              <td class="py-3 px-4 font-semibold text-slate-700">${formatCLP(stats.manualTotalAmt)}</td>
             </tr>
           `;
         });
       }
 
-      // Listado de bonos manuales del mes
+      // Tabla diaria de colaciones ($5.000 por llegar a $100k) con botón Pagada / Pendiente
+      if (colDailyBody) {
+        const monthColEvents = getQualifyingColacionEvents({ sucFilter, monthFilter: monthStr });
+        colDailyBody.innerHTML = '';
+        if (monthColEvents.length === 0) {
+          colDailyBody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-slate-400 text-xs">Ningún captador ha alcanzado $100.000 en un día en ${monthStr}.</td></tr>`;
+        } else {
+          monthColEvents.forEach(ev => {
+            const cap = captadores.find(c => c.id === ev.captadorId);
+            const isPaid = ev.status === 'PAGADA';
+            const btnHtml = isPaid
+              ? `<button onclick="toggleColacionPaid('${ev.captadorId}', '${ev.date}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-3 py-1 rounded-full">Pagada ✓</button>`
+              : `<button onclick="toggleColacionPaid('${ev.captadorId}', '${ev.date}', 'PENDIENTE')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-3 py-1 rounded-full">Pendiente (Marcar Pagada)</button>`;
+
+            colDailyBody.innerHTML += `
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-medium">${ev.date} <span class="text-xs text-indigo-600">(${getSpanishDayName(ev.date)})</span></td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">${cap ? cap.name : 'Captador'}</td>
+                <td class="py-2.5 px-4 text-slate-600">${formatCLP(ev.dayTotal)} <span class="text-[11px] text-emerald-600 font-semibold">(Meta ≥ $100k)</span></td>
+                <td class="py-2.5 px-4 font-bold text-indigo-700">${formatCLP(ev.amount)}</td>
+                <td class="py-2.5 px-4">${btnHtml}</td>
+              </tr>
+            `;
+          });
+        }
+      }
+
+      // Listado de bonos manuales del mes con opción de marcar pagado
       if (manualListEl) {
         const filteredManual = bonosManuales
           .filter(b => (b.date || '').startsWith(monthStr))
@@ -1763,8 +1884,13 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         } else {
           manualListEl.innerHTML = filteredManual.map(b => {
             const cap = captadores.find(c => c.id === b.captadorId);
+            const isPaid = b.status === 'PAGADA';
+            const payBtn = isPaid
+              ? `<button onclick="toggleManualBonoPaid('${b.id}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-2.5 py-0.5 rounded-full">Pagada ✓</button>`
+              : `<button onclick="toggleManualBonoPaid('${b.id}', 'PENDIENTE')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-2.5 py-0.5 rounded-full">Pendiente (Marcar Pagada)</button>`;
+
             return `
-              <div class="flex justify-between items-center px-4 py-2.5">
+              <div class="flex flex-wrap justify-between items-center gap-2 px-4 py-2.5">
                 <div>
                   <span class="text-xs text-slate-400 mr-2">${b.date}</span>
                   <span class="font-bold text-slate-800 mr-2">${cap ? cap.name : 'Captador'}</span>
@@ -1772,6 +1898,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
                 </div>
                 <div class="flex items-center gap-3">
                   <span class="font-bold text-purple-800">+${formatCLP(b.amount)}</span>
+                  ${payBtn}
                   <button onclick="deleteManualBono('${b.id}')" class="text-xs text-red-500 hover:underline">Eliminar</button>
                 </div>
               </div>
@@ -1870,11 +1997,9 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         'Externa / Propia': 0
       };
 
-      // 1. Sumar ventas NUEVAS de esta fecha (descontando lo que se pagó en fechas posteriores como saldo viejo)
       sales.forEach(s => {
         const sSucursal = s.sucursal || 'Sucursal 1';
         if (s.date === date && sSucursal === sucursal) {
-          // Restar cobros posteriores asociados a esta venta para reflejar solo lo recibido el día de la venta
           const cobrosPosteriores = saldoCobros
             .filter(c => c.saleId === s.id && c.date !== s.date)
             .reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
@@ -1904,7 +2029,6 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         }
       });
 
-      // 2. Sumar cobros de SALDOS VIEJOS recibidos en esta fecha (van a Transbank/Efectivo/Transf, NO a ventas nuevas del día)
       saldoCobros.forEach(c => {
         const cSucursal = c.sucursal || 'Sucursal 1';
         if (c.date === date && cSucursal === sucursal && c.originalSaleDate !== date) {
@@ -2108,7 +2232,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
     };
 
     // =========================================================================
-    // LÓGICA CAPTADORES (INCLUYE RESUMEN DE BONOS)
+    // LÓGICA CAPTADORES (COLACIÓN SE SUMA DIRECTO A PENDIENTE / PAGADA)
     // =========================================================================
     window.loginCaptador = (e) => {
       e.preventDefault();
@@ -2147,8 +2271,8 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
       let opticoSalesSum = 0;
       let contactoSalesSum = 0;
-      let pendingSum = 0;
-      let paidSum = 0;
+      let salesPendingSum = 0;
+      let salesPaidSum = 0;
 
       const tbody = document.getElementById('capSalesTable');
       tbody.innerHTML = '';
@@ -2165,9 +2289,9 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
         if (calc.isPaidFull) {
           if (s.commissionStatus === 'PAGADA') {
-            paidSum += calc.commission;
+            salesPaidSum += calc.commission;
           } else {
-            pendingSum += calc.commission;
+            salesPendingSum += calc.commission;
           }
         }
 
@@ -2213,13 +2337,35 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         `;
       });
 
+      // Sumar automáticamente colaciones ($5k/día >= $100k) según estén Pendientes o Pagadas
+      const colEvents = getQualifyingColacionEvents({
+        capId: currentCaptador.id,
+        monthFilter,
+        dayOfWeekFilter
+      });
+      let colPending = 0;
+      let colPaid = 0;
+      colEvents.forEach(ev => {
+        if (ev.status === 'PAGADA') colPaid += ev.amount;
+        else colPending += ev.amount;
+      });
+
       const bonoMonth = monthFilter || getCurrentMonthISO();
       const bonoStats = computeCaptadorBonosForMonth(currentCaptador.id, bonoMonth, 'ALL');
 
       document.getElementById('capOpticoSalesTotal').textContent = formatCLP(opticoSalesSum);
       document.getElementById('capContactoSalesTotal').textContent = formatCLP(contactoSalesSum);
-      document.getElementById('capPendingTotal').textContent = formatCLP(pendingSum);
-      document.getElementById('capPaidTotal').textContent = formatCLP(paidSum);
+
+      document.getElementById('capPendingTotal').textContent = formatCLP(salesPendingSum + colPending);
+      document.getElementById('capPendingSubDetail').textContent = colPending > 0
+        ? `Ventas: ${formatCLP(salesPendingSum)} + Colación: ${formatCLP(colPending)}`
+        : 'Ventas 100% pagadas';
+
+      document.getElementById('capPaidTotal').textContent = formatCLP(salesPaidSum + colPaid);
+      document.getElementById('capPaidSubDetail').textContent = colPaid > 0
+        ? `Ventas: ${formatCLP(salesPaidSum)} + Colación: ${formatCLP(colPaid)}`
+        : 'Liquidaciones entregadas';
+
       document.getElementById('capBonosTotal').textContent = formatCLP(bonoStats.totalBonos);
       document.getElementById('capBonosDetail').textContent = `${bonoStats.colacionDays} día(s) colación · ${bonoStats.tramos500k} tramo(s) $500k`;
     };
@@ -2484,7 +2630,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       renderAdminTable();
     };
 
-    // Renderizar Tabla General Admin
+    // Renderizar Tabla General Admin + Sumar Colaciones $5.000 automáticamente a las tarjetas
     window.renderAdminTable = () => {
       const sucFilter = document.getElementById('adminFilterSucursal').value;
       const capFilter = document.getElementById('adminFilterCaptador').value;
@@ -2520,8 +2666,8 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       let grandTotalSum = 0;
       let opticoTotalSum = 0;
       let contactoTotalSum = 0;
-      let pendingCommSum = 0;
-      let paidCommSum = 0;
+      let salesPendingCommSum = 0;
+      let salesPaidCommSum = 0;
 
       const tbody = document.getElementById('adminSalesTable');
       tbody.innerHTML = '';
@@ -2542,9 +2688,9 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
         if (calc.isPaidFull) {
           if (s.commissionStatus === 'PAGADA') {
-            paidCommSum += calc.commission;
+            salesPaidCommSum += calc.commission;
           } else {
-            pendingCommSum += calc.commission;
+            salesPendingCommSum += calc.commission;
           }
         }
 
@@ -2605,11 +2751,38 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         `;
       });
 
+      // Calcular bonos de colación ($5.000 por cada día >= $100k) según los filtros activos y sumarlos directo a Pendientes / Pagadas
+      const colEvents = getQualifyingColacionEvents({
+        capId: capFilter,
+        sucFilter,
+        monthFilter,
+        dayOfWeekFilter,
+        exactDateFilter
+      });
+
+      let colPendingSum = 0;
+      let colPaidSum = 0;
+      colEvents.forEach(ev => {
+        if (ev.status === 'PAGADA') colPaidSum += ev.amount;
+        else colPendingSum += ev.amount;
+      });
+
+      const totalPendingCombined = salesPendingCommSum + colPendingSum;
+      const totalPaidCombined = salesPaidCommSum + colPaidSum;
+
       document.getElementById('adminGrandTotal').textContent = formatCLP(grandTotalSum);
       document.getElementById('adminOpticoTotal').textContent = formatCLP(opticoTotalSum);
       document.getElementById('adminContactoTotal').textContent = formatCLP(contactoTotalSum);
-      document.getElementById('adminPendingCommSum').textContent = formatCLP(pendingCommSum);
-      document.getElementById('adminPaidCommSum').textContent = formatCLP(paidCommSum);
+
+      document.getElementById('adminPendingCommSum').textContent = formatCLP(totalPendingCombined);
+      document.getElementById('adminPendingBreakdown').textContent = colPendingSum > 0
+        ? `Ventas: ${formatCLP(salesPendingCommSum)} + Colación: ${formatCLP(colPendingSum)}`
+        : 'Incluye colación $5k/día ≥ $100k';
+
+      document.getElementById('adminPaidCommSum').textContent = formatCLP(totalPaidCombined);
+      document.getElementById('adminPaidBreakdown').textContent = colPaidSum > 0
+        ? `Ventas: ${formatCLP(salesPaidCommSum)} + Colación: ${formatCLP(colPaidSum)}`
+        : 'Comisiones + colaciones pagadas';
     };
   </script>
 </body>
