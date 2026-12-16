@@ -71,7 +71,7 @@
     </div>
 
     <!-- 5 Tarjetas de Resumen Captador (COMISIONES SEPARADAS DE BONOS) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
         <p class="text-xs font-semibold text-indigo-600 uppercase">Ventas Lentes Ópticos</p>
         <p id="capOpticoSalesTotal" class="text-2xl font-bold text-slate-900 mt-1">$0</p>
@@ -96,6 +96,39 @@
         <p class="text-xs font-semibold text-purple-700 uppercase">Bonos Pendientes (Aparte)</p>
         <p id="capBonosPendingTotal" class="text-2xl font-bold text-purple-800 mt-1">$0</p>
         <p id="capBonosDetail" class="text-[11px] text-purple-600 mt-1">Pagados: $0 · 0 días colación</p>
+      </div>
+    </div>
+
+    <!-- APARTADO ESPECIAL FIN DE AÑO (SOLO VISIBLE PARA DALIA, PRISCILA, ADRIANA Y MICHELLE) -->
+    <div id="capFinAnoCard" class="bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 rounded-2xl shadow-sm border-2 border-amber-300 p-5 mb-8 hidden">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-200 text-amber-900 px-2.5 py-0.5 rounded-full">
+            🎄 Meta Especial Fin de Año (16 Dic – 31 Dic 2026) · Aparte de todos los bonos
+          </span>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">Bono Extra $100.000 al llegar a $1.000.000 en ventas</h3>
+          <p class="text-xs text-slate-600">Se suman todas tus ventas realizadas desde el <strong>16 de diciembre</strong> hasta el <strong>31 de diciembre de 2026</strong>.</p>
+        </div>
+        <div id="capFinAnoStatusBadge" class="shrink-0"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+        <div class="bg-white/90 rounded-xl p-3 border border-amber-200">
+          <span class="block text-[11px] font-semibold uppercase text-slate-500">Acumulado (16 al 31 Dic)</span>
+          <span id="capFinAnoSalesSum" class="text-xl font-bold text-slate-900">$0</span>
+        </div>
+        <div class="bg-white/90 rounded-xl p-3 border border-amber-200">
+          <span class="block text-[11px] font-semibold uppercase text-slate-500">Falta para el $1.000.000</span>
+          <span id="capFinAnoRemaining" class="text-xl font-bold text-amber-700">$1.000.000</span>
+        </div>
+        <div class="bg-white/90 rounded-xl p-3 border border-amber-200">
+          <span class="block text-[11px] font-semibold uppercase text-slate-500">Bono Especial Extra</span>
+          <span id="capFinAnoBonusAmt" class="text-xl font-bold text-emerald-700">$0</span>
+        </div>
+      </div>
+
+      <div class="w-full bg-amber-200/70 rounded-full h-3 overflow-hidden">
+        <div id="capFinAnoProgressBar" class="bg-emerald-600 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
       </div>
     </div>
 
@@ -255,6 +288,43 @@
     <!-- PESTAÑA 3: BONOS CAPTADORES (TOTALMENTE APARTE DE COMISIONES)           -->
     <!-- ======================================================================= -->
     <div id="adminTabBonos" class="hidden">
+
+      <!-- APARTADO INDEPENDIENTE: BONO EXTRA FIN DE AÑO (DALIA, PRISCILA, ADRIANA, MICHELLE) -->
+      <div class="bg-gradient-to-br from-amber-50 via-yellow-50/70 to-amber-50 rounded-2xl shadow-sm border-2 border-amber-300 p-6 mb-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pb-4 mb-5 border-b border-amber-200">
+          <div>
+            <span class="text-xs font-bold uppercase bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-full">
+              🎄 Apartado Especial Fin de Año · Aparte de todos los bonos y comisiones
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1">Meta $1.000.000 (16 Dic al 31 Dic 2026) = Bono Extra $100.000</h3>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Válido únicamente para <strong>Dalia, Priscila, Adriana y Michelle</strong>. Suma automáticamente todas sus ventas desde el <strong>16/12/2026</strong> hasta el <strong>31/12/2026</strong>. Al llegar a $1.000.000 ganan un bono extra de <strong>$100.000</strong>.
+            </p>
+          </div>
+          <div class="bg-white border border-amber-300 rounded-xl px-4 py-2 text-right shrink-0">
+            <span class="block text-[10px] font-bold uppercase text-amber-700">Período de Cálculo</span>
+            <span class="text-sm font-bold text-slate-900">16 Dic – 31 Dic 2026</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto bg-white rounded-xl border border-amber-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-amber-100/60 border-b border-amber-200 text-xs uppercase text-amber-950">
+                <th class="py-3 px-4">Captadora</th>
+                <th class="py-3 px-4">Ventas Acumuladas (16–31 Dic)</th>
+                <th class="py-3 px-4">Progreso hacia $1.000.000</th>
+                <th class="py-3 px-4">Falta para el Millón</th>
+                <th class="py-3 px-4">Bono Extra ($100k)</th>
+                <th class="py-3 px-4">Estado Pago Bono</th>
+              </tr>
+            </thead>
+            <tbody id="finAnoTableBody" class="divide-y divide-amber-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BLOQUE PRINCIPAL: BONOS MENSUALES Y COLACIÓN DIARIA -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 mb-6 border-b border-slate-100">
           <div>
@@ -1099,8 +1169,64 @@
     let saldoCobros = [];
     let bonosManuales = [];
     let colacionPagos = {};
+    let finAnoPagos = {};
     let currentCaptador = null;
     let manualAbonoEdited = false;
+
+    // =========================================================================
+    // CONFIGURACIÓN BONO ESPECIAL FIN DE AÑO (16 DIC AL 31 DIC 2026)
+    // =========================================================================
+    const FIN_ANO_NAMES = ['dalia', 'priscila', 'adriana', 'michelle'];
+    const FIN_ANO_START = '2026-12-16';
+    const FIN_ANO_END = '2026-12-31';
+    const FIN_ANO_TARGET = 1000000;
+    const FIN_ANO_BONUS = 100000;
+
+    function normalizeName(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+
+    function isEligibleFinAno(name) {
+      const norm = normalizeName(name);
+      return FIN_ANO_NAMES.some(target => norm === target || norm.includes(target));
+    }
+
+    function computeFinAnoStatsForCaptador(cap) {
+      const capSales = sales.filter(s =>
+        s.captadorId === cap.id &&
+        s.date >= FIN_ANO_START &&
+        s.date <= FIN_ANO_END
+      );
+      const accumulated = capSales.reduce((sum, s) => sum + (Number(s.total) || 0), 0);
+      const qualified = accumulated >= FIN_ANO_TARGET;
+      const remaining = Math.max(0, FIN_ANO_TARGET - accumulated);
+      const pct = Math.min(100, Math.round((accumulated / FIN_ANO_TARGET) * 100));
+      const pagoDoc = finAnoPagos[cap.id];
+      const status = (pagoDoc && pagoDoc.status === 'PAGADA') ? 'PAGADA' : 'PENDIENTE';
+
+      return {
+        cap,
+        accumulated,
+        qualified,
+        remaining,
+        pct,
+        bonusAmount: qualified ? FIN_ANO_BONUS : 0,
+        status
+      };
+    }
+
+    window.toggleFinAnoPaid = async (capId, currentStatus) => {
+      const nextStatus = currentStatus === 'PAGADA' ? 'PENDIENTE' : 'PAGADA';
+      await setDoc(doc(db, "bono_fin_ano_pagos", capId), {
+        captadorId: capId,
+        status: nextStatus,
+        updatedAt: new Date().toISOString()
+      });
+    };
 
     const formatCLP = (num) => new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(num || 0);
 
@@ -1141,7 +1267,6 @@
 
     // =========================================================================
     // CÁLCULO DE COLACIÓN: SOLO 1 BONO DE $5.000 POR DÍA SI LLEGA A $100.000
-    // (SI HACE $200.000 O $300.000 EN EL MISMO DÍA, SIGUE SIENDO SOLO $5.000)
     // =========================================================================
     function getQualifyingColacionEvents(filters = {}) {
       const { capId = 'ALL', sucFilter = 'ALL', monthFilter = '', dayOfWeekFilter = 'ALL', exactDateFilter = '' } = filters;
@@ -1177,7 +1302,7 @@
 
         events.push({
           ...entry,
-          amount: 5000, // Siempre fijo $5.000 máximo 1 vez al día
+          amount: 5000,
           status
         });
       });
@@ -1491,6 +1616,15 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       });
       if (currentCaptador) renderCaptadorData();
       renderAdminTable();
+      renderBonosTab();
+    });
+
+    onSnapshot(collection(db, "bono_fin_ano_pagos"), (snapshot) => {
+      finAnoPagos = {};
+      snapshot.docs.forEach(d => {
+        finAnoPagos[d.id] = d.data();
+      });
+      if (currentCaptador) renderCaptadorData();
       renderBonosTab();
     });
 
@@ -1843,15 +1977,61 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const tbody = document.getElementById('bonosSummaryTableBody');
       const colDailyBody = document.getElementById('colacionDailyTableBody');
       const manualListEl = document.getElementById('bonosManualList');
+      const finAnoBody = document.getElementById('finAnoTableBody');
       if (!monthInput || !tbody) return;
 
       const monthStr = monthInput.value || getCurrentMonthISO();
       const sucFilter = sucInput ? sucInput.value : 'ALL';
 
+      // 1. RENDER TABLA ESPECIAL FIN DE AÑO (DALIA, PRISCILA, ADRIANA, MICHELLE)
+      if (finAnoBody) {
+        const eligibleCaps = captadores.filter(c => isEligibleFinAno(c.name));
+        finAnoBody.innerHTML = '';
+        if (eligibleCaps.length === 0) {
+          finAnoBody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">No se encontraron captadoras registradas con los nombres Dalia, Priscila, Adriana o Michelle.</td></tr>`;
+        } else {
+          eligibleCaps.forEach(cap => {
+            const st = computeFinAnoStatsForCaptador(cap);
+            let statusCell = '';
+            if (!st.qualified) {
+              statusCell = `<span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full font-medium">En progreso (${st.pct}%)</span>`;
+            } else if (st.status === 'PAGADA') {
+              statusCell = `<button onclick="toggleFinAnoPaid('${cap.id}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-3 py-1 rounded-full">Pagado ✓</button>`;
+            } else {
+              statusCell = `<button onclick="toggleFinAnoPaid('${cap.id}', 'PENDIENTE')" class="text-xs bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold px-3 py-1 rounded-full">¡Meta Cumplida! Marcar Pagado</button>`;
+            }
+
+            finAnoBody.innerHTML += `
+              <tr class="hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-bold text-slate-900">${cap.name}</td>
+                <td class="py-3 px-4 font-bold text-slate-900">${formatCLP(st.accumulated)}</td>
+                <td class="py-3 px-4 w-48">
+                  <div class="flex items-center gap-2">
+                    <div class="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                      <div class="${st.qualified ? 'bg-emerald-600' : 'bg-amber-500'} h-2.5 rounded-full" style="width: ${st.pct}%"></div>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700">${st.pct}%</span>
+                  </div>
+                </td>
+                <td class="py-3 px-4 text-xs font-semibold ${st.qualified ? 'text-emerald-600' : 'text-amber-700'}">
+                  ${st.qualified ? '¡Meta alcanzada!' : formatCLP(st.remaining)}
+                </td>
+                <td class="py-3 px-4 font-bold ${st.qualified ? 'text-emerald-700 text-base' : 'text-slate-400'}">
+                  ${formatCLP(st.bonusAmount)}
+                </td>
+                <td class="py-3 px-4">${statusCell}</td>
+              </tr>
+            `;
+          });
+        }
+      }
+
+      // 2. BADGE DE COLACIONES PENDIENTES
       const allPendingCol = getQualifyingColacionEvents({}).filter(e => e.status !== 'PAGADA');
       const badgeCol = document.getElementById('badgeColacionPendiente');
       if (badgeCol) badgeCol.textContent = allPendingCol.length;
 
+      // 3. RESUMEN MENSUAL POR CAPTADOR
       tbody.innerHTML = '';
       if (captadores.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No hay captadores registrados.</td></tr>`;
@@ -1876,6 +2056,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         });
       }
 
+      // 4. REGISTRO DIARIO DE COLACIONES ($5.000 POR DÍA >= $100.000)
       if (colDailyBody) {
         const monthColEvents = getQualifyingColacionEvents({ sucFilter, monthFilter: monthStr });
         colDailyBody.innerHTML = '';
@@ -1902,6 +2083,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         }
       }
 
+      // 5. BONOS MANUALES
       if (manualListEl) {
         const filteredManual = bonosManuales
           .filter(b => (b.date || '').startsWith(monthStr))
@@ -1937,7 +2119,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
     };
 
     // =========================================================================
-    // LÓGICA DE CAJA Y CIERRE DIARIO (INCLUYE COBROS DE SALDOS VIEJOS APARTE)
+    // LÓGICA DE CAJA Y CIERRE DIARIO
     // =========================================================================
     window.saveFondoDiario = async () => {
       const sucursal = document.getElementById('cajaSucursal').value;
@@ -2260,7 +2442,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
     };
 
     // =========================================================================
-    // LÓGICA CAPTADORES (COMISIONES SEPARADAS DE BONOS)
+    // LÓGICA CAPTADORES (COMISIONES SEPARADAS DE BONOS + META FIN DE AÑO)
     // =========================================================================
     window.loginCaptador = (e) => {
       e.preventDefault();
@@ -2434,6 +2616,30 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
             </tr>
           `;
         });
+      }
+
+      // Apartado Especial Fin de Año (Dalia, Priscila, Adriana, Michelle)
+      const finAnoCard = document.getElementById('capFinAnoCard');
+      if (finAnoCard) {
+        if (isEligibleFinAno(currentCaptador.name)) {
+          finAnoCard.classList.remove('hidden');
+          const st = computeFinAnoStatsForCaptador(currentCaptador);
+          document.getElementById('capFinAnoSalesSum').textContent = formatCLP(st.accumulated);
+          document.getElementById('capFinAnoRemaining').textContent = st.qualified ? '¡Meta cumplida!' : formatCLP(st.remaining);
+          document.getElementById('capFinAnoBonusAmt').textContent = formatCLP(st.bonusAmount);
+          document.getElementById('capFinAnoProgressBar').style.width = `${st.pct}%`;
+
+          const badgeContainer = document.getElementById('capFinAnoStatusBadge');
+          if (!st.qualified) {
+            badgeContainer.innerHTML = `<span class="bg-white border border-amber-300 text-amber-900 px-3 py-1.5 rounded-full text-xs font-bold">Avance: ${st.pct}% de $1.000.000</span>`;
+          } else if (st.status === 'PAGADA') {
+            badgeContainer.innerHTML = `<span class="bg-emerald-600 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">Bono $100.000 Ya Pagado ✓</span>`;
+          } else {
+            badgeContainer.innerHTML = `<span class="bg-amber-500 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">🎉 ¡Bono $100.000 Ganado! (Pendiente pago)</span>`;
+          }
+        } else {
+          finAnoCard.classList.add('hidden');
+        }
       }
 
       const bonoMonth = monthFilter || getCurrentMonthISO();
