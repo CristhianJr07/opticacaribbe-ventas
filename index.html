@@ -8,10 +8,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --xmas-pine: #0b5d2a;
-      --xmas-pine-dark: #063d1b;
-      --xmas-gold: #d4af37;
-      --xmas-gold-dark: #997a15;
+      --xmas-pine: #0f3d28;
+      --xmas-pine-dark: #09291b;
+      --xmas-gold: #eab308;
+      --xmas-gold-soft: rgba(234, 179, 8, 0.35);
+      --xmas-red: #dc2626;
     }
 
     body {
@@ -21,71 +22,41 @@
       transition: background 0.4s ease;
     }
 
-    /* ==================== MODO NAVIDAD 3D ACTIVO ==================== */
+    /* ==================== MODO NAVIDAD ACTIVO ==================== */
     body.xmas-mode {
       background:
-        radial-gradient(circle at 50% 0%, rgba(11, 93, 42, 0.22) 0%, rgba(6, 61, 27, 0.12) 22%, transparent 50%),
-        radial-gradient(circle at 10% 30%, rgba(212, 175, 55, 0.10), transparent 35%),
-        radial-gradient(circle at 90% 40%, rgba(220, 38, 38, 0.06), transparent 40%),
-        linear-gradient(180deg, #e7efe9 0%, #f1f5f3 40%, #e4ece6 100%);
-      perspective: 1200px;
+        radial-gradient(circle at 12% 8%, rgba(22, 101, 52, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(234, 179, 8, 0.10), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(220, 38, 38, 0.05), transparent 45%),
+        #f1f5f3;
     }
 
-    /* Barra superior con relieve 3D, borde dorado y luces LED */
     body.xmas-mode #mainNavbar {
-      background: linear-gradient(180deg, #0b5d2a 0%, #063d1b 100%);
-      border-bottom: 3px solid var(--xmas-gold);
-      box-shadow:
-        0 12px 28px -6px rgba(6, 41, 21, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      position: relative;
-    }
-
-    /* Guirnalda de luces LED colgando debajo de la barra */
-    body.xmas-mode #mainNavbar::after {
-      content: "";
-      position: absolute;
-      bottom: -14px;
-      left: 0;
-      width: 100%;
-      height: 14px;
-      background-image:
-        radial-gradient(circle at 15px 6px, #ff3b3b 4px, transparent 5px),
-        radial-gradient(circle at 45px 8px, #ffd700 4px, transparent 5px),
-        radial-gradient(circle at 75px 6px, #2ecc71 4px, transparent 5px),
-        radial-gradient(circle at 105px 8px, #3498db 4px, transparent 5px);
-      background-size: 120px 14px;
-      filter: drop-shadow(0 3px 6px rgba(255, 215, 0, 0.65));
-      pointer-events: none;
-      z-index: 45;
-      animation: lightsGlow 2.4s ease-in-out infinite alternate;
-    }
-
-    @keyframes lightsGlow {
-      0% { filter: drop-shadow(0 2px 4px rgba(255, 215, 0, 0.45)); }
-      100% { filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.95)); }
+      background: linear-gradient(135deg, var(--xmas-pine-dark) 0%, var(--xmas-pine) 55%, #14532d 100%);
+      border-bottom: 2px solid var(--xmas-gold);
+      box-shadow: 0 10px 30px -10px rgba(9, 41, 27, 0.55);
     }
 
     body.xmas-mode #brandBadge {
       background: linear-gradient(135deg, #16a34a, #22c55e);
       color: #ffffff;
-      box-shadow: 0 4px 0 #15803d, 0 8px 18px rgba(34, 197, 94, 0.4);
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.45);
       position: relative;
     }
 
-    /* Gorro navideño 3D sobre la insignia CARIBBE */
+    /* Gorro navideño 3D sutil en el logo */
     .santa-hat {
       display: none;
     }
     body.xmas-mode .santa-hat {
       display: inline-block;
       position: absolute;
-      top: -13px;
-      left: -10px;
-      font-size: 19px;
+      top: -12px;
+      left: -9px;
+      font-size: 18px;
       transform: rotate(-18deg);
-      filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.4));
-      animation: hatBob 3s ease-in-out infinite;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+      animation: hatBob 3.2s ease-in-out infinite;
       pointer-events: none;
     }
 
@@ -94,7 +65,7 @@
       50% { transform: rotate(-12deg) translateY(-2px); }
     }
 
-    /* ==================== NIEVE Y DESTELLOS 3D (3 PLANOS PARALLAX) ==================== */
+    /* ==================== CAPA DE NIEVE Y DESTELLOS 3D ==================== */
     #xmasParticlesCanvas {
       position: fixed;
       inset: 0;
@@ -109,7 +80,7 @@
       opacity: 1;
     }
 
-    /* ==================== TARJETAS 3D CON VOLUMEN Y GROSOR REAL ==================== */
+    /* ==================== TARJETAS 3D INTERACTIVAS Y ANIMACIONES ==================== */
     .card-3d {
       transform-style: preserve-3d;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
@@ -117,57 +88,12 @@
       position: relative;
     }
 
-    body.xmas-mode .card-3d {
-      border-bottom-width: 5px;
-      border-bottom-color: #cbd5e1;
-      box-shadow:
-        0 14px 26px -10px rgba(10, 46, 24, 0.18),
-        0 4px 8px -2px rgba(0, 0, 0, 0.05),
-        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    .card-3d:hover {
+      box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(234, 179, 8, 0.14);
     }
 
     body.xmas-mode .card-3d:hover {
-      border-bottom-color: var(--xmas-gold);
-      box-shadow:
-        0 22px 38px -12px rgba(10, 46, 24, 0.26),
-        0 0 18px rgba(212, 175, 55, 0.28),
-        inset 0 2px 4px rgba(255, 255, 255, 1);
-    }
-
-    /* Tarjeta oscura "VENTAS NUEVAS DEL DÍA" con acabado metálico 3D y gorro flotante */
-    body.xmas-mode .ventas-nuevas-card {
-      background: linear-gradient(145deg, #162436 0%, #090f17 100%) !important;
-      border: 1px solid var(--xmas-gold) !important;
-      border-bottom: 6px solid var(--xmas-gold-dark) !important;
-      box-shadow:
-        0 18px 34px -8px rgba(0, 0, 0, 0.42),
-        0 0 20px rgba(212, 175, 55, 0.18),
-        inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
-    }
-
-    body.xmas-mode .ventas-nuevas-card::before {
-      content: "🎅";
-      position: absolute;
-      top: -16px;
-      right: -10px;
-      font-size: 1.9rem;
-      filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.45));
-      transform: rotate(14deg) translateZ(20px);
-      pointer-events: none;
-    }
-
-    /* Botones tipo 3D Push en pestañas y acciones */
-    body.xmas-mode .btn-3d {
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease !important;
-      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.18), 0 8px 14px rgba(0, 0, 0, 0.1) !important;
-    }
-    body.xmas-mode .btn-3d:hover {
-      transform: translateY(-2px) !important;
-      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.18), 0 12px 18px rgba(0, 0, 0, 0.14) !important;
-    }
-    body.xmas-mode .btn-3d:active {
-      transform: translateY(2px) !important;
-      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.18) !important;
+      border-color: rgba(234, 179, 8, 0.65);
     }
 
     /* Iconos flotantes suaves */
@@ -178,7 +104,7 @@
 
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-4px) scale(1.06); }
+      50% { transform: translateY(-4px) scale(1.05); }
     }
 
     /* Entrada escalonada de vistas y tarjetas */
@@ -214,6 +140,7 @@
       100% { transform: translateX(100%); }
     }
 
+    /* Filas de tabla con elevación suave */
     tbody tr {
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
@@ -233,18 +160,18 @@
           CARIBBE
         </span>
         <div>
-          <h1 class="font-bold text-lg tracking-tight flex items-center gap-1.5 drop-shadow">
+          <h1 class="font-bold text-lg tracking-tight flex items-center gap-1.5">
             <span>Óptica Caribbe - Portal de Ventas</span>
             <span id="navXmasTree" class="float-icon text-base">🎄</span>
           </h1>
         </div>
       </div>
       <div class="flex items-center gap-2.5">
-        <button id="xmasToggleBtn" type="button" onclick="toggleXmasTheme()" class="btn-3d text-xs bg-amber-500/25 hover:bg-amber-500/35 text-amber-200 border border-amber-400/50 px-3 py-2 rounded-lg font-semibold transition flex items-center gap-1.5">
+        <button id="xmasToggleBtn" type="button" onclick="toggleXmasTheme()" class="text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 px-3 py-2 rounded-lg font-semibold transition flex items-center gap-1.5">
           <span>❄️ Modo Navidad: ON</span>
         </button>
         <div id="navActions">
-          <button onclick="openAdminModal()" class="btn-3d text-xs bg-slate-800/90 hover:bg-slate-700 border border-white/15 px-3.5 py-2 rounded-lg font-medium transition">
+          <button onclick="openAdminModal()" class="text-xs bg-slate-800/90 hover:bg-slate-700 border border-white/15 px-3.5 py-2 rounded-lg font-medium transition">
             Acceso Admin
           </button>
         </div>
@@ -270,7 +197,7 @@
             class="w-full text-center text-2xl tracking-widest font-bold border border-slate-300 rounded-xl py-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none transition" />
         </div>
         <p id="pinError" class="text-red-600 text-xs text-center hidden">PIN incorrecto o no registrado.</p>
-        <button type="submit" class="btn-3d w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold py-3 rounded-xl transition shadow-md">
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold py-3 rounded-xl transition shadow-md">
           Ver mis ventas
         </button>
       </form>
@@ -296,7 +223,7 @@
           <option value="Sábado">Sábado</option>
           <option value="Domingo">Domingo</option>
         </select>
-        <button onclick="logoutCaptador()" class="btn-3d text-sm bg-slate-200 hover:bg-slate-300 px-3 py-2 rounded-lg font-medium transition">Salir</button>
+        <button onclick="logoutCaptador()" class="text-sm bg-slate-200 hover:bg-slate-300 px-3 py-2 rounded-lg font-medium transition">Salir</button>
       </div>
     </div>
 
@@ -381,7 +308,7 @@
     </div>
 
     <!-- Tabla de Ventas del Captador -->
-    <div class="card-3d bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-8">
       <div class="px-4 py-3 bg-slate-50 border-b border-slate-200">
         <h3 class="text-xs font-bold uppercase text-slate-600">Detalle de tus Ventas y Comisiones</h3>
       </div>
@@ -405,7 +332,7 @@
     </div>
 
     <!-- Sección Aparte: Estado de Bonos y Colación del Captador -->
-    <div class="card-3d bg-white rounded-xl shadow-sm border border-purple-200 overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm border border-purple-200 overflow-hidden">
       <div class="px-4 py-3 bg-purple-50 border-b border-purple-200 flex flex-wrap justify-between items-center gap-2">
         <div>
           <h3 class="text-xs font-bold uppercase text-purple-900">🏆 Tus Bonos y Colaciones (Cuenta Aparte a tus Comisiones)</h3>
@@ -434,42 +361,44 @@
 
   <!-- VISTA 3: PANEL ADMINISTRADOR -->
   <section id="adminDashboardView" class="max-w-7xl mx-auto px-4 py-8 hidden relative z-20 animate-in-3d">
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5 mt-2">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
       <div>
         <span class="text-xs uppercase font-bold text-emerald-700">Panel de Administración</span>
         <h2 class="text-2xl font-bold text-slate-900">Gestión de Ventas, Cristales y Comisiones</h2>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button onclick="openCaptadoresModal()" class="btn-3d bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-white text-sm px-4 py-2 rounded-lg font-medium shadow-sm transition">
+        <button onclick="openCaptadoresModal()" class="bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-white text-sm px-4 py-2 rounded-lg font-medium shadow-sm transition">
           + Gestionar Captadores / PIN
         </button>
-        <button onclick="adminLogout()" class="btn-3d bg-red-100 hover:bg-red-200 text-red-700 text-sm px-4 py-2 rounded-lg font-medium transition">
+        <button onclick="adminLogout()" class="bg-red-100 hover:bg-red-200 text-red-700 text-sm px-4 py-2 rounded-lg font-medium transition">
           Cerrar Sesión
         </button>
       </div>
     </div>
 
     <!-- NAVEGACIÓN POR PESTAÑAS DEL ADMIN -->
-    <div class="flex flex-wrap gap-2.5 mb-6 border-b border-slate-200/80 pb-3">
-      <button id="tabBtnVentas" onclick="switchAdminTab('ventas')" class="btn-3d px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white shadow-sm transition">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-3">
+      <button id="tabBtnVentas" onclick="switchAdminTab('ventas')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white shadow-sm transition">
         📊 Ventas, Caja y Comisiones
       </button>
-      <button id="tabBtnSaldos" onclick="switchAdminTab('saldos')" class="btn-3d px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-amber-50 hover:border-amber-400 transition flex items-center gap-2">
+      <button id="tabBtnSaldos" onclick="switchAdminTab('saldos')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-amber-50 hover:border-amber-400 transition flex items-center gap-2">
         <span>⏳ Saldos Clientes</span>
         <span id="badgeSaldosPendientes" class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold">0</span>
       </button>
-      <button id="tabBtnBonos" onclick="switchAdminTab('bonos')" class="btn-3d px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-purple-50 hover:border-purple-400 transition flex items-center gap-2">
+      <button id="tabBtnBonos" onclick="switchAdminTab('bonos')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-purple-50 hover:border-purple-400 transition flex items-center gap-2">
         <span>🏆 Bonos Captadores</span>
         <span id="badgeColacionPendiente" class="text-[11px] bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full font-bold">0</span>
       </button>
-      <button id="tabBtnWhatsapp" onclick="switchAdminTab('whatsapp')" class="btn-3d px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 hover:border-emerald-400 transition flex items-center gap-2">
+      <button id="tabBtnWhatsapp" onclick="switchAdminTab('whatsapp')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 hover:border-emerald-400 transition flex items-center gap-2">
         <span>💬 Mensajes WhatsApp</span>
       </button>
     </div>
 
-    <!-- PESTAÑA 2: SALDOS PENDIENTES DE CLIENTES -->
+    <!-- ======================================================================= -->
+    <!-- PESTAÑA 2: SALDOS PENDIENTES DE CLIENTES                                 -->
+    <!-- ======================================================================= -->
     <div id="adminTabSaldos" class="hidden animate-in-3d">
-      <div class="card-3d bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 mb-6 border-b border-slate-100">
           <div>
             <span class="text-xs font-bold uppercase text-amber-600">Cuentas por Cobrar</span>
@@ -508,7 +437,8 @@
         </div>
       </div>
 
-      <div class="card-3d bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+      <!-- Historial de Saldos Viejos Cobrados -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
         <h4 class="text-base font-bold text-slate-900 mb-1">Historial de Saldos Viejos Cobrados</h4>
         <p class="text-xs text-slate-500 mb-4">Estos pagos impactan la caja (Efectivo / Transferencia / Transbank) de la fecha en que se cobraron, sin sumarse a las ventas nuevas.</p>
         <div class="overflow-x-auto">
@@ -529,8 +459,12 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 3: BONOS CAPTADORES (TOTALMENTE APARTE DE COMISIONES) -->
+    <!-- ======================================================================= -->
+    <!-- PESTAÑA 3: BONOS CAPTADORES (TOTALMENTE APARTE DE COMISIONES)           -->
+    <!-- ======================================================================= -->
     <div id="adminTabBonos" class="hidden animate-in-3d">
+
+      <!-- APARTADO INDEPENDIENTE: BONO EXTRA FIN DE AÑO (DALIA, PRISCILA, ADRIANA, MICHELLE) -->
       <div class="card-3d bg-gradient-to-br from-amber-50 via-yellow-50/80 to-amber-50 rounded-2xl shadow-md border-2 border-amber-300 p-6 mb-8">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pb-4 mb-5 border-b border-amber-200">
           <div>
@@ -568,7 +502,8 @@
         </div>
       </div>
 
-      <div class="card-3d bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+      <!-- BLOQUE PRINCIPAL: BONOS MENSUALES Y COLACIÓN DIARIA -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 mb-6 border-b border-slate-100">
           <div>
             <span class="text-xs font-bold uppercase text-purple-600">Incentivos y Colación (Cuenta Aparte)</span>
@@ -589,6 +524,7 @@
           </div>
         </div>
 
+        <!-- Tabla Resumen por Captador -->
         <div class="overflow-x-auto mb-8">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -606,6 +542,7 @@
           </table>
         </div>
 
+        <!-- DETALLE DIARIO DE BONOS DE COLACIÓN ($5.000 POR DÍA >= $100K) -->
         <div class="mb-8">
           <div class="flex items-center justify-between mb-3">
             <div>
@@ -631,6 +568,7 @@
           </div>
         </div>
 
+        <!-- Formulario para agregar bono manual / meta $60.000 a un captador -->
         <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 mb-4">
           <h4 class="text-xs font-bold uppercase text-purple-900 mb-3">+ Agregar Bono Manual / Meta $500.000 a Captador</h4>
           <form onsubmit="addManualBono(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -654,13 +592,14 @@
               <input type="number" id="bonoMontoInput" min="1" required value="60000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
             </div>
             <div class="flex items-end">
-              <button type="submit" class="btn-3d w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-2 px-4 rounded-lg text-sm shadow transition">
+              <button type="submit" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-2 px-4 rounded-lg text-sm shadow transition">
                 + Asignar Bono
               </button>
             </div>
           </form>
         </div>
 
+        <!-- Detalle de Bonos Manuales Registrados -->
         <div>
           <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Bonos Manuales / Metas Registrados en este Mes</h4>
           <div id="bonosManualList" class="bg-slate-50 rounded-xl border border-slate-200 divide-y divide-slate-200 text-sm"></div>
@@ -668,16 +607,18 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 4: MENSAJES WHATSAPP CLIENTES -->
+    <!-- ======================================================================= -->
+    <!-- PESTAÑA 4: MENSAJES WHATSAPP CLIENTES (UN SOLO MENSAJE UNIFICADO)       -->
+    <!-- ======================================================================= -->
     <div id="adminTabWhatsapp" class="hidden animate-in-3d">
-      <div class="card-3d bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8 max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8 max-w-4xl mx-auto">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pb-4 mb-6 border-b border-slate-100">
           <div>
             <span class="text-xs font-bold uppercase text-emerald-600">Atención Rápida por WhatsApp</span>
             <h3 class="text-xl font-bold text-slate-900">Envío Directo a Clientes (Sin Agendar Número)</h3>
             <p class="text-xs text-slate-500 mt-0.5">Cuenta empresa: <strong class="text-slate-700">+56 9 9850 0292</strong> · Envía en un solo mensaje la bienvenida, redes sociales y el detalle de compra.</p>
           </div>
-          <button type="button" onclick="clearWaForm()" class="btn-3d text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-lg">
+          <button type="button" onclick="clearWaForm()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-lg">
             Limpiar campos
           </button>
         </div>
@@ -726,18 +667,20 @@
           </div>
           <textarea id="waUnifiedPreview" rows="15" class="w-full border border-slate-300 rounded-xl p-4 text-sm bg-white text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
 
-          <button type="button" onclick="sendUnifiedWhatsApp()" class="btn-3d mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl text-base shadow transition flex items-center justify-center gap-2">
+          <button type="button" onclick="sendUnifiedWhatsApp()" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl text-base shadow transition flex items-center justify-center gap-2">
             <span>📲 Enviar Mensaje por WhatsApp</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- PESTAÑA 1: VENTAS, CAJA Y COMISIONES -->
+    <!-- ======================================================================= -->
+    <!-- PESTAÑA 1: VENTAS, CAJA Y COMISIONES (SISTEMA COMPLETO)                 -->
+    <!-- ======================================================================= -->
     <div id="adminTabVentas" class="animate-in-3d">
 
       <!-- MÓDULO: CAJA Y CIERRE DIARIO + CAJA CHICA APARTE -->
-      <div class="bg-white/60 backdrop-blur-sm rounded-2xl shadow-md border border-slate-200/90 p-6 mb-8">
+      <div class="bg-slate-50/90 rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
           <div>
             <h3 class="text-2xl font-bold text-slate-900">Caja y cierre diario</h3>
@@ -755,13 +698,13 @@
           </div>
         </div>
 
-        <div class="bg-amber-50/90 border border-amber-300/80 rounded-xl px-4 py-2.5 text-xs text-slate-700 mb-6 shadow-sm">
+        <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl px-4 py-2.5 text-xs text-slate-600 mb-6">
           <strong>Importante:</strong> Cuando un cliente paga un <strong>saldo viejo</strong> en esta fecha, su monto entra en <strong>Efectivo, Transferencia o Transbank</strong> (según cómo pagó), pero <strong>NO se suma como venta nueva del día</strong> en la tarjeta negra de abajo.
         </div>
 
-        <!-- Fila 1 de Tarjetas de Caja (4 columnas con efecto 3D real) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
-          <div class="card-3d bg-white p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
+        <!-- Fila 1 de Tarjetas de Caja (4 columnas con efecto 3D) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+          <div class="card-3d bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
             <div>
               <p class="text-xs font-semibold text-slate-500">Fondo base de hoy</p>
               <p id="cajaFondoDisplay" class="text-3xl font-bold text-slate-900 mt-1">$50.000</p>
@@ -770,61 +713,61 @@
             <div class="mt-4 pt-3 border-t border-slate-100">
               <label class="block text-xs font-semibold text-slate-600 mb-1.5">Modificar fondo diario ($)</label>
               <input type="number" id="cajaFondoInput" min="0" value="50000" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-slate-50 mb-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-400" />
-              <button type="button" onclick="saveFondoDiario()" class="btn-3d w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs py-2 rounded-lg transition">
+              <button type="button" onclick="saveFondoDiario()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs py-2 rounded-lg transition">
                 Guardar fondo de hoy
               </button>
             </div>
           </div>
 
-          <div class="card-3d bg-white p-5 rounded-2xl border border-slate-200">
+          <div class="card-3d bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
             <p class="text-xs font-semibold text-slate-500">Reposiciones de caja</p>
             <p id="cajaReposicionesDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
             <p class="text-xs text-slate-400 mt-1">Dinero adicional recibido hoy</p>
           </div>
 
-          <div class="card-3d bg-white p-5 rounded-2xl border border-slate-200">
+          <div class="card-3d bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
             <p class="text-xs font-semibold text-slate-500">Ingresos en efectivo</p>
             <p id="cajaEfectivoIngresosDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
             <p id="cajaEfectivoSubLabel" class="text-xs text-slate-400 mt-1">Ventas hoy + saldos cobrados en efectivo</p>
           </div>
 
-          <div class="card-3d bg-white p-5 rounded-2xl border border-slate-200">
+          <div class="card-3d bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
             <p class="text-xs font-semibold text-slate-500">Egresos de caja diaria</p>
             <p id="cajaEgresosDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
             <p class="text-xs text-slate-400 mt-1">Compras y gastos desde caja diaria</p>
           </div>
         </div>
 
-        <!-- Fila 2 de Tarjetas de Caja (4 columnas con efecto 3D real) -->
+        <!-- Fila 2 de Tarjetas de Caja (4 columnas con efecto 3D) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div class="card-3d bg-white p-5 rounded-2xl border-2 border-emerald-500/50">
+          <div class="card-3d bg-white p-5 rounded-2xl border-2 border-emerald-500/40 shadow-sm">
             <p class="text-xs font-semibold text-emerald-700">Efectivo esperado</p>
             <p id="cajaEfectivoEsperadoDisplay" class="text-3xl font-bold text-slate-900 mt-1">$50.000</p>
             <p class="text-xs text-slate-400 mt-1">Antes del retiro del dueño</p>
           </div>
 
-          <div class="card-3d bg-white p-5 rounded-2xl border border-blue-200">
+          <div class="card-3d bg-white p-5 rounded-2xl border border-blue-200 shadow-sm">
             <p class="text-xs font-semibold text-blue-700">Transferencias (Aparte)</p>
             <p id="cajaTransferenciasDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
             <p id="cajaTransfSubLabel" class="text-xs text-slate-400 mt-1">Ventas hoy + saldos por transferencia</p>
           </div>
 
-          <div class="card-3d bg-white p-5 rounded-2xl border border-purple-200">
+          <div class="card-3d bg-white p-5 rounded-2xl border border-purple-200 shadow-sm">
             <p class="text-xs font-semibold text-purple-700">Transbank (Aparte)</p>
             <p id="cajaTransbankDisplay" class="text-3xl font-bold text-slate-900 mt-1">$0</p>
             <p id="cajaTbkSubLabel" class="text-xs text-slate-400 mt-1">Débito/Crédito hoy + saldos cobrados</p>
           </div>
 
-          <div class="card-3d ventas-nuevas-card bg-slate-900 text-white p-5 rounded-2xl shadow-md border border-amber-400/50">
+          <div class="card-3d bg-slate-900 text-white p-5 rounded-2xl shadow-md border border-amber-400/30">
             <p class="text-xs font-semibold text-emerald-400 uppercase">Ventas Nuevas del Día</p>
             <p id="cajaTotalVentasDiaDisplay" class="text-3xl font-bold mt-1">$0</p>
-            <p id="cajaSaldosViejosInfo" class="text-xs text-slate-300 mt-1">Solo ventas de hoy (sin saldos viejos)</p>
+            <p id="cajaSaldosViejosInfo" class="text-xs text-slate-400 mt-1">Solo ventas de hoy (sin saldos viejos)</p>
           </div>
         </div>
 
         <!-- Formularios de Caja Diaria -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-          <div class="card-3d bg-white p-5 rounded-2xl border border-slate-200">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
             <h4 class="font-bold text-base text-slate-900">Agregar dinero a caja diaria</h4>
             <p class="text-xs text-slate-500 mt-0.5 mb-4">Registra cualquier monto adicional al fondo base. Queda guardado con fecha, sucursal y motivo.</p>
             <form onsubmit="addCajaMovimiento(event, 'REPOSICION')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -837,14 +780,14 @@
                 <input type="text" id="repoMotivo" required placeholder="Ej. Sencillo / Cambio" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
               </div>
               <div class="flex items-end">
-                <button type="submit" class="btn-3d w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
                   + Agregar dinero
                 </button>
               </div>
             </form>
           </div>
 
-          <div class="card-3d bg-white p-5 rounded-2xl border border-slate-200">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
             <h4 class="font-bold text-base text-slate-900">Registrar egreso de caja diaria</h4>
             <p class="text-xs text-slate-500 mt-0.5 mb-4">Descuenta compras o gastos pagados desde el efectivo de la caja del día.</p>
             <form onsubmit="addCajaMovimiento(event, 'EGRESO')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -857,7 +800,7 @@
                 <input type="number" id="egresoMonto" min="1" required placeholder="Ej. 4000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
               </div>
               <div class="flex items-end">
-                <button type="submit" class="btn-3d w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
+                <button type="submit" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
                   Registrar egreso
                 </button>
               </div>
@@ -871,7 +814,7 @@
         </div>
 
         <!-- CAJA CHICA -->
-        <div class="card-3d bg-amber-50/70 rounded-2xl border-2 border-amber-300/80 p-5 mb-6">
+        <div class="bg-amber-50/60 rounded-2xl border-2 border-amber-300/70 p-5 mb-6">
           <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-200 text-amber-900 px-2.5 py-0.5 rounded-full">Fondo Independiente · No se mezcla con ventas</span>
@@ -915,7 +858,7 @@
                 <input type="text" id="ccIngresoMotivo" required placeholder="Ej. Entrega jefe semana" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
               </div>
               <div class="flex items-end">
-                <button type="submit" class="btn-3d w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition">
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition">
                   + Ingreso Jefe
                 </button>
               </div>
@@ -931,7 +874,7 @@
                 <input type="number" id="ccGastoMonto" min="1" required placeholder="Ej. 25000" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm" />
               </div>
               <div class="flex items-end">
-                <button type="submit" class="btn-3d w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition">
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition">
                   - Descontar Gasto
                 </button>
               </div>
@@ -945,7 +888,7 @@
         </div>
 
         <!-- Resumen Operativo del Día -->
-        <div class="card-3d bg-white p-5 rounded-2xl border border-indigo-200/80 shadow-sm">
+        <div class="bg-white p-5 rounded-2xl border border-indigo-200/80 shadow-sm">
           <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 mb-3 border-b border-slate-100">
             <div>
               <p class="text-xs font-bold uppercase text-indigo-600">Resumen Operativo del Día (Según fecha y sucursal)</p>
@@ -966,8 +909,8 @@
         </div>
       </div>
 
-      <!-- Formulario Registrar Venta -->
-      <div class="card-3d bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-8">
+      <!-- Formulario Registrar Venta (Con Soporte para 2 Medios de Pago) -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-8">
         <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
           <h3 class="font-bold text-lg text-slate-800" id="formTitle">Registrar Nueva Venta</h3>
           <label class="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-lg cursor-pointer select-none">
@@ -1119,6 +1062,7 @@
             <span class="text-[11px] text-slate-400">Si pagó todo, deja el mismo monto total.</span>
           </div>
 
+          <!-- BLOQUE DESGLOSE PAGO EN 2 MEDIOS -->
           <div id="splitPaymentBox" class="sm:col-span-2 lg:col-span-4 bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 hidden">
             <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
               <span class="text-xs font-bold uppercase text-indigo-900">Desglose de Pago Mixto (Suma debe coincidir con el Monto Abonado)</span>
@@ -1145,6 +1089,7 @@
             </div>
           </div>
 
+          <!-- Previsualización en tiempo real -->
           <div class="sm:col-span-2 lg:col-span-4 bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-wrap justify-between items-center gap-4">
             <div class="text-sm">
               <span class="text-slate-500">Cálculo automático de comisión:</span>
@@ -1152,7 +1097,7 @@
             </div>
             <div class="flex gap-2">
               <button type="button" id="cancelEditBtn" onclick="resetSaleForm()" class="hidden px-4 py-2 text-sm bg-slate-200 rounded-lg">Cancelar edición</button>
-              <button type="submit" class="btn-3d bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold px-6 py-2 rounded-lg text-sm shadow transition">
+              <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold px-6 py-2 rounded-lg text-sm shadow transition">
                 Guardar Venta
               </button>
             </div>
@@ -1160,7 +1105,7 @@
         </form>
       </div>
 
-      <!-- Tarjetas de Resumen Admin -->
+      <!-- Tarjetas de Resumen Admin (COMISIONES PURAS, SIN BONOS SUMADOS) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
         <div class="card-3d bg-white p-4 rounded-xl shadow-sm border border-slate-200">
           <div class="flex justify-between items-start">
@@ -1202,7 +1147,7 @@
       </div>
 
       <!-- Filtros Admin -->
-      <div class="card-3d bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-4">
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-4">
         <div class="flex flex-wrap gap-2.5 items-center">
           <select id="adminFilterSucursal" onchange="renderAdminTable()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
             <option value="ALL">Todas las sucursales</option>
@@ -1252,14 +1197,14 @@
             <option value="ABONO">Cliente con Abono (Sin liberar)</option>
           </select>
 
-          <button type="button" onclick="clearAdminFilters()" class="btn-3d text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-3 py-2 rounded-lg">
+          <button type="button" onclick="clearAdminFilters()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-3 py-2 rounded-lg">
             Limpiar filtros
           </button>
         </div>
       </div>
 
       <!-- Tabla General Admin -->
-      <div class="card-3d bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -1344,7 +1289,7 @@
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" onclick="closeSettleModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
-          <button type="submit" class="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-lg text-sm font-bold shadow">
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-lg text-sm font-bold shadow">
             Confirmar Cobro Saldo
           </button>
         </div>
@@ -1363,7 +1308,7 @@
         <p id="adminLoginError" class="text-red-600 text-xs hidden">Credenciales inválidas.</p>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeAdminModal()" class="px-4 py-2 text-sm text-slate-600">Cancelar</button>
-          <button type="submit" class="btn-3d bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium">Entrar</button>
+          <button type="submit" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium">Entrar</button>
         </div>
       </form>
     </div>
@@ -1378,7 +1323,7 @@
       <form onsubmit="addCaptador(event)" class="flex gap-2 mb-4">
         <input type="text" id="newCapName" required placeholder="Nombre captador" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
         <input type="text" id="newCapPin" required maxlength="8" placeholder="PIN (ej. 1234)" class="w-28 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-        <button type="submit" class="btn-3d bg-emerald-600 text-white px-3 py-2 rounded-lg text-sm font-semibold">Agregar</button>
+        <button type="submit" class="bg-emerald-600 text-white px-3 py-2 rounded-lg text-sm font-semibold">Agregar</button>
       </form>
 
       <div id="captadoresList" class="divide-y divide-slate-100 max-h-60 overflow-y-auto border border-slate-200 rounded-lg mb-4"></div>
@@ -1389,9 +1334,10 @@
     </div>
   </div>
 
-  <!-- MOTOR DE EFECTOS 3D (TILT EN TARJETAS + NIEVE 3 PLANOS PARALLAX + DESTELLOS) -->
+  <!-- MOTOR DE EFECTOS 3D (TILT EN TARJETAS + NIEVE/DESTELLOS PARALLAX) -->
   <script>
     (function init3DAndChristmasEffects() {
+      // 1. Toggle Modo Navidad con persistencia local
       const savedXmas = localStorage.getItem('caribbe_xmas_mode');
       let isXmasOn = savedXmas === null ? true : savedXmas === 'true';
 
@@ -1417,7 +1363,7 @@
 
       applyXmasUI();
 
-      // 1. Efecto 3D Tilt interactivo en todas las tarjetas .card-3d
+      // 2. Efecto 3D Tilt interactivo en todas las tarjetas .card-3d
       document.addEventListener('mousemove', (e) => {
         const card = e.target.closest('.card-3d');
         if (!card) return;
@@ -1426,20 +1372,20 @@
         const y = e.clientY - rect.top;
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -4.2;
-        const rotateY = ((x - centerX) / centerX) * 4.2;
-        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+        const rotateX = ((y - centerY) / centerY) * -4.5;
+        const rotateY = ((x - centerX) / centerX) * 4.5;
+        card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
       });
 
       document.addEventListener('mouseout', (e) => {
         const card = e.target.closest('.card-3d');
         if (!card) return;
         if (!card.contains(e.relatedTarget)) {
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
         }
       });
 
-      // 2. Nieve 3D con 3 planos de profundidad y destellos dorados
+      // 3. Partículas 3D Parallax (copos de nieve y destellos dorados en dos profundidades)
       const canvas = document.getElementById('xmasParticlesCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -1451,18 +1397,17 @@
         height = canvas.height = window.innerHeight;
       });
 
-      const particles = Array.from({ length: 48 }, (_, idx) => {
-        const layer = idx % 3; // 0: fondo, 1: medio, 2: primer plano grande
-        const depth = layer === 2 ? 1.35 : (layer === 1 ? 0.85 : 0.45);
-        const isGoldSparkle = idx % 5 === 0;
+      const particles = Array.from({ length: 34 }, (_, idx) => {
+        const depth = idx % 2 === 0 ? 1 : 0.45; // Primer plano vs fondo 3D
+        const isGoldSparkle = idx % 4 === 0;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          r: (isGoldSparkle ? 2.6 : 4.2) * depth,
-          speedY: (0.55 + Math.random() * 0.75) * depth,
-          drift: (Math.random() - 0.5) * 0.55 * depth,
+          r: (isGoldSparkle ? 2.2 : 3.2) * depth + 1,
+          speedY: (0.45 + Math.random() * 0.65) * depth,
+          drift: (Math.random() - 0.5) * 0.45 * depth,
           phase: Math.random() * Math.PI * 2,
-          layer,
+          depth,
           isGoldSparkle
         };
       });
@@ -1472,35 +1417,26 @@
         if (isXmasOn) {
           particles.forEach((p) => {
             p.y += p.speedY;
-            p.phase += 0.018;
-            p.x += Math.sin(p.phase) * 0.45 + p.drift;
+            p.phase += 0.015;
+            p.x += Math.sin(p.phase) * 0.35 + p.drift;
 
-            if (p.y > height + 16) {
-              p.y = -16;
+            if (p.y > height + 10) {
+              p.y = -10;
               p.x = Math.random() * width;
             }
-            if (p.x > width + 16) p.x = -16;
-            if (p.x < -16) p.x = width + 16;
+            if (p.x > width + 10) p.x = -10;
+            if (p.x < -10) p.x = width + 10;
 
-            ctx.save();
             ctx.beginPath();
             if (p.isGoldSparkle) {
-              const alpha = 0.35 + Math.abs(Math.sin(p.phase * 1.6)) * 0.55;
-              ctx.shadowBlur = 10;
-              ctx.shadowColor = 'rgba(234, 179, 8, 0.8)';
+              const alpha = 0.25 + Math.abs(Math.sin(p.phase * 1.5)) * 0.45;
               ctx.fillStyle = `rgba(234, 179, 8, ${alpha.toFixed(2)})`;
             } else {
-              const alpha = p.layer === 2 ? 0.72 : (p.layer === 1 ? 0.55 : 0.35);
-              ctx.shadowBlur = p.layer === 2 ? 8 : 2;
-              ctx.shadowColor = 'rgba(255, 255, 255, 0.9)';
-              const grad = ctx.createRadialGradient(p.x - p.r * 0.3, p.y - p.r * 0.3, 0.5, p.x, p.y, p.r);
-              grad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
-              grad.addColorStop(1, `rgba(209, 232, 255, ${(alpha * 0.65).toFixed(2)})`);
-              ctx.fillStyle = grad;
+              const alpha = 0.32 * p.depth + 0.12;
+              ctx.fillStyle = `rgba(148, 163, 184, ${alpha.toFixed(2)})`;
             }
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fill();
-            ctx.restore();
           });
         }
         requestAnimationFrame(animateParticles);
@@ -1542,6 +1478,10 @@
     let currentCaptador = null;
     let manualAbonoEdited = false;
 
+    // =========================================================================
+    // CONFIGURACIÓN BONO ESPECIAL FIN DE AÑO (16 DIC AL 31 DIC 2026)
+    // EXCLUYE EXPRESAMENTE A "ADRIANA PERU"
+    // =========================================================================
     const FIN_ANO_NAMES = ['dalia', 'priscila', 'adriana', 'michelle'];
     const FIN_ANO_START = '2026-12-16';
     const FIN_ANO_END = '2026-12-31';
@@ -1576,7 +1516,15 @@
       const pagoDoc = finAnoPagos[cap.id];
       const status = (pagoDoc && pagoDoc.status === 'PAGADA') ? 'PAGADA' : 'PENDIENTE';
 
-      return { cap, accumulated, qualified, remaining, pct, bonusAmount: qualified ? FIN_ANO_BONUS : 0, status };
+      return {
+        cap,
+        accumulated,
+        qualified,
+        remaining,
+        pct,
+        bonusAmount: qualified ? FIN_ANO_BONUS : 0,
+        status
+      };
     }
 
     window.toggleFinAnoPaid = async (capId, currentStatus) => {
@@ -1625,8 +1573,12 @@
       document.getElementById(inputId).value = val;
     };
 
+    // =========================================================================
+    // CÁLCULO DE COLACIÓN: SOLO 1 BONO DE $5.000 POR DÍA SI LLEGA A $100.000
+    // =========================================================================
     function getQualifyingColacionEvents(filters = {}) {
       const { capId = 'ALL', sucFilter = 'ALL', monthFilter = '', dayOfWeekFilter = 'ALL', exactDateFilter = '' } = filters;
+
       const dailyMap = {};
       sales.forEach(s => {
         if (!s.captadorId || !s.date) return;
@@ -1636,7 +1588,12 @@
 
         const key = `${s.captadorId}_${s.date}`;
         if (!dailyMap[key]) {
-          dailyMap[key] = { key, captadorId: s.captadorId, date: s.date, dayTotal: 0 };
+          dailyMap[key] = {
+            key,
+            captadorId: s.captadorId,
+            date: s.date,
+            dayTotal: 0
+          };
         }
         dailyMap[key].dayTotal += Number(s.total) || 0;
       });
@@ -1650,7 +1607,12 @@
 
         const pagoDoc = colacionPagos[entry.key];
         const status = (pagoDoc && pagoDoc.status === 'PAGADA') ? 'PAGADA' : 'PENDIENTE';
-        events.push({ ...entry, amount: 5000, status });
+
+        events.push({
+          ...entry,
+          amount: 5000,
+          status
+        });
       });
 
       events.sort((a, b) => b.date.localeCompare(a.date));
@@ -1668,6 +1630,9 @@
       });
     };
 
+    // =========================================================================
+    // NAVEGACIÓN ENTRE PESTAÑAS DEL ADMIN
+    // =========================================================================
     window.switchAdminTab = (tabName) => {
       const tabs = {
         ventas: { panel: 'adminTabVentas', btn: 'tabBtnVentas', activeClass: 'bg-slate-900 text-white' },
@@ -1681,10 +1646,10 @@
         const btnEl = document.getElementById(cfg.btn);
         if (key === tabName) {
           panelEl.classList.remove('hidden');
-          btnEl.className = `btn-3d px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition flex items-center gap-2 ${cfg.activeClass}`;
+          btnEl.className = `px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition flex items-center gap-2 ${cfg.activeClass}`;
         } else {
           panelEl.classList.add('hidden');
-          btnEl.className = "btn-3d px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition flex items-center gap-2";
+          btnEl.className = "px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition flex items-center gap-2";
         }
       });
 
@@ -1696,6 +1661,9 @@
       }
     };
 
+    // =========================================================================
+    // CÁLCULO DE COMISIÓN (SOPORTA 1 MEDIO O 2 MEDIOS MIXTOS CON DOBLE %)
+    // =========================================================================
     function getRateForMethod(category, method) {
       if (category === 'optico') {
         return (method === 'efectivo' || method === 'transferencia') ? 0.40 : 0.35;
@@ -1742,9 +1710,19 @@
 
       const rate = getRateForMethod(sale.category, sale.payment);
       const commission = Math.round(netBase * rate);
-      return { isPaidFull: true, isSplit: false, rate, netBase, commission, detailText: `${rate * 100}%` };
+      return {
+        isPaidFull: true,
+        isSplit: false,
+        rate,
+        netBase,
+        commission,
+        detailText: `${rate * 100}%`
+      };
     }
 
+    // =========================================================================
+    // UI PAGO EN 2 MEDIOS (VENTAS)
+    // =========================================================================
     window.toggleSplitPaymentUI = () => {
       const isSplit = document.getElementById('saleIsSplit').checked;
       const box = document.getElementById('splitPaymentBox');
@@ -1768,16 +1746,23 @@
     window.onSplitAmount1Change = () => {
       const abono = Number(document.getElementById('saleAbono').value) || 0;
       const amt1 = Number(document.getElementById('saleSplitAmount1').value) || 0;
-      document.getElementById('saleSplitAmount2').value = Math.max(0, abono - amt1);
+      const rest = Math.max(0, abono - amt1);
+      document.getElementById('saleSplitAmount2').value = rest;
       updateLivePreview();
     };
 
     window.onAbonoInputChange = () => {
       manualAbonoEdited = true;
-      if (document.getElementById('saleIsSplit').checked) onSplitAmount1Change();
-      else updateLivePreview();
+      if (document.getElementById('saleIsSplit').checked) {
+        onSplitAmount1Change();
+      } else {
+        updateLivePreview();
+      }
     };
 
+    // =========================================================================
+    // MÓDULO MENSAJE UNIFICADO DE WHATSAPP CLIENTES
+    // =========================================================================
     const MENSAJE_BIENVENIDA_OFICIAL = `Buenas tardes. Este es el número de la óptica *CARIBBE* Guárdelo para cualquier duda, consulta o garantía de su lente.
 Gracias por su compra
 *local 0106 B*✅️ (CERO UNO CERO SEIS B )
@@ -1798,20 +1783,28 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const hasAbono = abonoRaw !== '' && Number(abonoRaw) > 0 && Number(abonoRaw) < total;
       const abono = hasAbono ? Number(abonoRaw) : total;
       const saldoPendiente = Math.max(0, total - abono);
+
       const fechaTexto = rawDate ? `${getSpanishDayName(rawDate)} ${formatDisplayDate(rawDate)}` : 'Hoy';
 
       const detalleLines = [];
-      if (clientName) detalleLines.push(`👤 *Cliente:* ${clientName}`);
+      if (clientName) {
+        detalleLines.push(`👤 *Cliente:* ${clientName}`);
+      }
       detalleLines.push(`💵 *Monto de la venta:* ${formatCLP(total)}`);
       detalleLines.push(`📅 *Fecha:* ${fechaTexto}`);
-      if (hasAbono) detalleLines.push(`✅ *Abono:* ${formatCLP(abono)} (Saldo pendiente: ${formatCLP(saldoPendiente)})`);
+
+      if (hasAbono) {
+        detalleLines.push(`✅ *Abono:* ${formatCLP(abono)} (Saldo pendiente: ${formatCLP(saldoPendiente)})`);
+      }
 
       return `${MENSAJE_BIENVENIDA_OFICIAL}\n\n${detalleLines.join('\n')}`;
     }
 
     window.updateWaPreview = () => {
       const previewBox = document.getElementById('waUnifiedPreview');
-      if (previewBox) previewBox.value = buildUnifiedMessage();
+      if (previewBox) {
+        previewBox.value = buildUnifiedMessage();
+      }
     };
 
     window.clearWaForm = () => {
@@ -1842,6 +1835,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       if (!saleId) return;
       const s = sales.find(item => item.id === saleId);
       if (!s) return;
+
       document.getElementById('waPhone').value = s.phone || '';
       document.getElementById('waClientName').value = s.client || '';
       document.getElementById('waSaleDate').value = s.date || getTodayLocalISO();
@@ -1864,11 +1858,16 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         document.getElementById('waPhone').focus();
         return;
       }
+
       const fullPhone = rawPhone.startsWith('56') ? rawPhone : `56${rawPhone}`;
       const textToSend = document.getElementById('waUnifiedPreview').value;
-      window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(textToSend)}`, '_blank');
+      const waUrl = `https://wa.me/${fullPhone}?text=${encodeURIComponent(textToSend)}`;
+      window.open(waUrl, '_blank');
     };
 
+    // =========================================================================
+    // LISTENERS FIRESTORE EN TIEMPO REAL
+    // =========================================================================
     onSnapshot(collection(db, "captadores"), (snapshot) => {
       captadores = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       updateCaptadoresUI();
@@ -1890,7 +1889,9 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
     onSnapshot(collection(db, "caja_fondos"), (snapshot) => {
       cajaFondos = {};
-      snapshot.docs.forEach(d => { cajaFondos[d.id] = d.data(); });
+      snapshot.docs.forEach(d => {
+        cajaFondos[d.id] = d.data();
+      });
       renderCajaDiaria();
     });
 
@@ -1918,7 +1919,9 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
     onSnapshot(collection(db, "colacion_pagos"), (snapshot) => {
       colacionPagos = {};
-      snapshot.docs.forEach(d => { colacionPagos[d.id] = d.data(); });
+      snapshot.docs.forEach(d => {
+        colacionPagos[d.id] = d.data();
+      });
       if (currentCaptador) renderCaptadorData();
       renderAdminTable();
       renderBonosTab();
@@ -1926,7 +1929,9 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
     onSnapshot(collection(db, "bono_fin_ano_pagos"), (snapshot) => {
       finAnoPagos = {};
-      snapshot.docs.forEach(d => { finAnoPagos[d.id] = d.data(); });
+      snapshot.docs.forEach(d => {
+        finAnoPagos[d.id] = d.data();
+      });
       if (currentCaptador) renderCaptadorData();
       renderBonosTab();
     });
@@ -1943,6 +1948,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         if (!document.getElementById('waSaleDate').value) document.getElementById('waSaleDate').value = today;
         if (!document.getElementById('bonoDateInput').value) document.getElementById('bonoDateInput').value = today;
         if (!document.getElementById('bonosMonthFilter').value) document.getElementById('bonosMonthFilter').value = getCurrentMonthISO();
+
         updateWaPreview();
         renderCajaDiaria();
         renderCajaChica();
@@ -1950,8 +1956,13 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         renderBonosTab();
       } else {
         document.getElementById('adminDashboardView').classList.add('hidden');
-        document.getElementById('navActions').innerHTML = `<button onclick="openAdminModal()" class="btn-3d text-xs bg-slate-800/90 hover:bg-slate-700 border border-white/15 px-3.5 py-2 rounded-lg font-medium transition">Acceso Admin</button>`;
-        if (!currentCaptador) document.getElementById('captadorLoginView').classList.remove('hidden');
+        document.getElementById('navActions').innerHTML = `
+          <button onclick="openAdminModal()" class="text-xs bg-slate-800/90 hover:bg-slate-700 border border-white/15 px-3.5 py-2 rounded-lg font-medium transition">
+            Acceso Admin
+          </button>`;
+        if (!currentCaptador) {
+          document.getElementById('captadorLoginView').classList.remove('hidden');
+        }
       }
     });
 
@@ -1966,8 +1977,10 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
     window.adminLogin = async (e) => {
       e.preventDefault();
+      const email = document.getElementById('adminEmail').value;
+      const pass = document.getElementById('adminPassword').value;
       try {
-        await signInWithEmailAndPassword(auth, document.getElementById('adminEmail').value, document.getElementById('adminPassword').value);
+        await signInWithEmailAndPassword(auth, email, pass);
         document.getElementById('adminLoginError').classList.add('hidden');
         closeAdminModal();
       } catch (err) {
@@ -1977,10 +1990,20 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
     window.adminLogout = () => signOut(auth);
 
+    // =========================================================================
+    // PESTAÑA SALDOS CLIENTES Y MODAL COBRAR SALDO VIEJO
+    // =========================================================================
     window.renderSaldosTab = () => {
       const sucFilterEl = document.getElementById('saldosFilterSucursal');
       const sucFilter = sucFilterEl ? sucFilterEl.value : 'ALL';
-      const pendingSales = sales.filter(s => (sucFilter === 'ALL' || (s.sucursal || 'Sucursal 1') === sucFilter) && (Number(s.abono) || 0) < (Number(s.total) || 0));
+
+      const pendingSales = sales.filter(s => {
+        const total = Number(s.total) || 0;
+        const abono = Number(s.abono) || 0;
+        const sSuc = s.sucursal || 'Sucursal 1';
+        if (sucFilter !== 'ALL' && sSuc !== sucFilter) return false;
+        return abono < total;
+      });
 
       const badge = document.getElementById('badgeSaldosPendientes');
       if (badge) badge.textContent = pendingSales.length;
@@ -1988,28 +2011,51 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       let totalDeuda = 0;
       const tbody = document.getElementById('saldosTableBody');
       if (tbody) {
-        tbody.innerHTML = pendingSales.length === 0 ? `<tr><td colspan="8" class="py-6 text-center text-slate-400">No hay clientes con saldo pendiente en este filtro.</td></tr>` : '';
-        pendingSales.forEach(s => {
-          const total = Number(s.total) || 0;
-          const abono = Number(s.abono) || 0;
-          const debe = Math.max(0, total - abono);
-          totalDeuda += debe;
-          const cap = captadores.find(c => c.id === s.captadorId);
-          tbody.innerHTML += `
-            <tr class="hover:bg-amber-50/40">
-              <td class="py-3 px-4 whitespace-nowrap"><div class="font-medium">${s.date}</div><div class="text-[11px] text-indigo-600">${getSpanishDayName(s.date)}</div></td>
-              <td class="py-3 px-4"><div class="font-semibold text-slate-800">${cap ? cap.name : 'Eliminado'}</div><div class="text-[11px] text-slate-400">${s.sucursal || 'Sucursal 1'}</div></td>
-              <td class="py-3 px-4"><div class="font-semibold text-slate-900">${s.client || 'Cliente sin nombre'}</div>${s.phone ? `<div class="text-xs text-emerald-700">+56 ${s.phone}</div>` : ''}</td>
-              <td class="py-3 px-4 text-xs text-slate-600"><div>${s.cristalType || 'N/A'} (x${s.lentesQty || 1})</div><div class="text-slate-400">Receta: ${s.recetaOrigen || 'Sin Receta'}</div></td>
-              <td class="py-3 px-4 font-medium">${formatCLP(total)}</td>
-              <td class="py-3 px-4 text-emerald-700 font-medium">${formatCLP(abono)}</td>
-              <td class="py-3 px-4 font-bold text-red-600 text-base">${formatCLP(debe)}</td>
-              <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
-                <button type="button" onclick="openSettleModal('${s.id}')" class="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">💵 Saldar Deuda</button>
-                <button type="button" onclick="openWaForSale('${s.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-lg">WA</button>
-              </td>
-            </tr>`;
-        });
+        tbody.innerHTML = '';
+        if (pendingSales.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">No hay clientes con saldo pendiente en este filtro.</td></tr>`;
+        } else {
+          pendingSales.forEach(s => {
+            const total = Number(s.total) || 0;
+            const abono = Number(s.abono) || 0;
+            const debe = Math.max(0, total - abono);
+            totalDeuda += debe;
+            const cap = captadores.find(c => c.id === s.captadorId);
+            const sSuc = s.sucursal || 'Sucursal 1';
+
+            tbody.innerHTML += `
+              <tr class="hover:bg-amber-50/40">
+                <td class="py-3 px-4 whitespace-nowrap">
+                  <div class="font-medium">${s.date}</div>
+                  <div class="text-[11px] text-indigo-600">${getSpanishDayName(s.date)}</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-semibold text-slate-800">${cap ? cap.name : 'Eliminado'}</div>
+                  <div class="text-[11px] text-slate-400">${sSuc}</div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="font-semibold text-slate-900">${s.client || 'Cliente sin nombre'}</div>
+                  ${s.phone ? `<div class="text-xs text-emerald-700">+56 ${s.phone}</div>` : ''}
+                </td>
+                <td class="py-3 px-4 text-xs text-slate-600">
+                  <div>${s.cristalType || 'N/A'} (x${s.lentesQty || 1})</div>
+                  <div class="text-slate-400">Receta: ${s.recetaOrigen || 'Sin Receta'}</div>
+                </td>
+                <td class="py-3 px-4 font-medium">${formatCLP(total)}</td>
+                <td class="py-3 px-4 text-emerald-700 font-medium">${formatCLP(abono)}</td>
+                <td class="py-3 px-4 font-bold text-red-600 text-base">${formatCLP(debe)}</td>
+                <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                  <button type="button" onclick="openSettleModal('${s.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">
+                    💵 Saldar Deuda
+                  </button>
+                  <button type="button" onclick="openWaForSale('${s.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-lg">
+                    WA
+                  </button>
+                </td>
+              </tr>
+            `;
+          });
+        }
       }
 
       const totalDeudaEl = document.getElementById('saldosTotalPorCobrar');
@@ -2018,19 +2064,29 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const histBody = document.getElementById('saldosCobradosHistoryBody');
       if (histBody) {
         const sortedCobros = [...saldoCobros].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        histBody.innerHTML = sortedCobros.length === 0 ? `<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">Aún no se han registrado cobros de saldos viejos por separado.</td></tr>` : '';
-        sortedCobros.forEach(c => {
-          const medioDesc = c.isSplit ? `${payMethodLabel(c.payment1)} (${formatCLP(c.amt1)}) + ${payMethodLabel(c.payment2)} (${formatCLP(c.amt2)})` : payMethodLabel(c.payment1);
-          histBody.innerHTML += `
-            <tr class="hover:bg-slate-50">
-              <td class="py-2.5 px-4 font-semibold">${c.date} <span class="text-xs text-indigo-600">(${getSpanishDayName(c.date)})</span></td>
-              <td class="py-2.5 px-4 text-xs text-slate-500">${c.originalSaleDate || '-'} · ${c.sucursal || 'Sucursal 1'}</td>
-              <td class="py-2.5 px-4 font-medium">${c.client || 'Cliente'}</td>
-              <td class="py-2.5 px-4 text-xs font-semibold text-purple-700">${medioDesc}</td>
-              <td class="py-2.5 px-4 font-bold text-emerald-700">${formatCLP(c.amount)}</td>
-              <td class="py-2.5 px-4 text-right"><button type="button" onclick="deleteSaldoCobro('${c.id}')" class="text-xs text-red-500 hover:underline">Borrar</button></td>
-            </tr>`;
-        });
+        histBody.innerHTML = '';
+        if (sortedCobros.length === 0) {
+          histBody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">Aún no se han registrado cobros de saldos viejos por separado.</td></tr>`;
+        } else {
+          sortedCobros.forEach(c => {
+            const medioDesc = c.isSplit
+              ? `${payMethodLabel(c.payment1)} (${formatCLP(c.amt1)}) + ${payMethodLabel(c.payment2)} (${formatCLP(c.amt2)})`
+              : payMethodLabel(c.payment1);
+
+            histBody.innerHTML += `
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-semibold">${c.date} <span class="text-xs text-indigo-600">(${getSpanishDayName(c.date)})</span></td>
+                <td class="py-2.5 px-4 text-xs text-slate-500">${c.originalSaleDate || '-'} · ${c.sucursal || 'Sucursal 1'}</td>
+                <td class="py-2.5 px-4 font-medium">${c.client || 'Cliente'}</td>
+                <td class="py-2.5 px-4 text-xs font-semibold text-purple-700">${medioDesc}</td>
+                <td class="py-2.5 px-4 font-bold text-emerald-700">${formatCLP(c.amount)}</td>
+                <td class="py-2.5 px-4 text-right">
+                  <button type="button" onclick="deleteSaldoCobro('${c.id}')" class="text-xs text-red-500 hover:underline">Borrar</button>
+                </td>
+              </tr>
+            `;
+          });
+        }
       }
     };
 
@@ -2038,34 +2094,54 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const s = sales.find(item => item.id === saleId);
       if (!s) return;
       const debe = Math.max(0, (Number(s.total) || 0) - (Number(s.abono) || 0));
+
       document.getElementById('settleSaleId').value = s.id;
       document.getElementById('settleDate').value = getTodayLocalISO();
       document.getElementById('settleAmount').value = debe;
       document.getElementById('settleIsSplit').checked = false;
       document.getElementById('settleSplitFields').classList.add('hidden');
       document.getElementById('settlePayment1').value = 'debito';
-      document.getElementById('settleSaldoSubtitle').textContent = `Cliente: ${s.client || 'Sin nombre'} · Venta del ${s.date} · Saldo pendiente: ${formatCLP(debe)}`;
-      document.getElementById('settleSaldoModal').classList.remove('hidden');
-      document.getElementById('settleSaldoModal').classList.add('flex');
+
+      const subEl = document.getElementById('settleSaldoSubtitle');
+      if (subEl) {
+        subEl.textContent = `Cliente: ${s.client || 'Sin nombre'} · Venta del ${s.date} · Saldo pendiente: ${formatCLP(debe)}`;
+      }
+
+      const modal = document.getElementById('settleSaldoModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
     };
 
     window.closeSettleModal = () => {
-      document.getElementById('settleSaldoModal').classList.add('hidden');
-      document.getElementById('settleSaldoModal').classList.remove('flex');
+      const modal = document.getElementById('settleSaldoModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     };
 
     window.toggleSettleSplitUI = () => {
       const checked = document.getElementById('settleIsSplit').checked;
-      document.getElementById('settleSplitFields').classList.toggle('hidden', !checked);
+      const box = document.getElementById('settleSplitFields');
       if (checked) {
+        box.classList.remove('hidden');
         const amt = Number(document.getElementById('settleAmount').value) || 0;
         const half = Math.floor(amt / 2);
         document.getElementById('settleSplitAmt1').value = half;
         document.getElementById('settleSplitAmt2').value = amt - half;
+      } else {
+        box.classList.add('hidden');
       }
     };
 
-    window.onSettleAmountChange = () => { if (document.getElementById('settleIsSplit').checked) onSettleSplitAmt1Change(); };
+    window.onSettleAmountChange = () => {
+      if (document.getElementById('settleIsSplit').checked) {
+        onSettleSplitAmt1Change();
+      }
+    };
+
     window.onSettleSplitAmt1Change = () => {
       const total = Number(document.getElementById('settleAmount').value) || 0;
       const a1 = Number(document.getElementById('settleSplitAmt1').value) || 0;
@@ -2074,57 +2150,134 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
     window.confirmSettleSaldo = async (e) => {
       e.preventDefault();
-      const s = sales.find(item => item.id === document.getElementById('settleSaleId').value);
+      const saleId = document.getElementById('settleSaleId').value;
+      const s = sales.find(item => item.id === saleId);
       if (!s) return;
+
+      const payDate = document.getElementById('settleDate').value;
       const payAmt = Number(document.getElementById('settleAmount').value) || 0;
-      if (payAmt <= 0) return;
       const isSplit = document.getElementById('settleIsSplit').checked;
+      const p1 = document.getElementById('settlePayment1').value;
+      const p2 = document.getElementById('settlePayment2').value;
+      const a1 = isSplit ? (Number(document.getElementById('settleSplitAmt1').value) || 0) : payAmt;
+      const a2 = isSplit ? (Number(document.getElementById('settleSplitAmt2').value) || 0) : 0;
+
+      if (payAmt <= 0) return;
+
       await addDoc(collection(db, "saldo_cobros"), {
         saleId: s.id,
-        date: document.getElementById('settleDate').value,
+        date: payDate,
         originalSaleDate: s.date,
         sucursal: s.sucursal || 'Sucursal 1',
         client: s.client || 'Cliente',
         amount: payAmt,
         isSplit,
-        payment1: document.getElementById('settlePayment1').value,
-        amt1: isSplit ? (Number(document.getElementById('settleSplitAmt1').value) || 0) : payAmt,
-        payment2: isSplit ? document.getElementById('settlePayment2').value : '',
-        amt2: isSplit ? (Number(document.getElementById('settleSplitAmt2').value) || 0) : 0
+        payment1: p1,
+        amt1: a1,
+        payment2: isSplit ? p2 : '',
+        amt2: a2
       });
-      await updateDoc(doc(db, "ventas", s.id), { abono: Math.min(Number(s.total) || 0, (Number(s.abono) || 0) + payAmt) });
+
+      const nuevoAbono = Math.min(Number(s.total) || 0, (Number(s.abono) || 0) + payAmt);
+      await updateDoc(doc(db, "ventas", s.id), { abono: nuevoAbono });
+
       closeSettleModal();
     };
 
     window.deleteSaldoCobro = async (id) => {
-      if (confirm("¿Eliminar este registro de cobro de saldo?")) await deleteDoc(doc(db, "saldo_cobros", id));
+      if (confirm("¿Eliminar este registro de cobro de saldo?")) {
+        await deleteDoc(doc(db, "saldo_cobros", id));
+      }
     };
 
+    // =========================================================================
+    // PESTAÑA BONOS CAPTADORES (SEPARADA DE COMISIONES DE VENTAS)
+    // =========================================================================
     function computeCaptadorBonosForMonth(capId, monthStr, sucFilter = 'ALL') {
-      const capSales = sales.filter(s => s.captadorId === capId && (!monthStr || (s.date || '').startsWith(monthStr)) && (sucFilter === 'ALL' || (s.sucursal || 'Sucursal 1') === sucFilter));
+      const capSales = sales.filter(s => {
+        if (s.captadorId !== capId) return false;
+        if (monthStr && !(s.date || '').startsWith(monthStr)) return false;
+        if (sucFilter !== 'ALL' && (s.sucursal || 'Sucursal 1') !== sucFilter) return false;
+        return true;
+      });
+
       const monthSalesTotal = capSales.reduce((acc, s) => acc + (Number(s.total) || 0), 0);
       const colEvents = getQualifyingColacionEvents({ capId, sucFilter, monthFilter: monthStr });
-      let colacionPendingAmt = 0, colacionPaidAmt = 0;
-      colEvents.forEach(ev => { if (ev.status === 'PAGADA') colacionPaidAmt += ev.amount; else colacionPendingAmt += ev.amount; });
-      const tramos500k = Math.floor(monthSalesTotal / 500000);
-      const capManualBonos = bonosManuales.filter(b => b.captadorId === capId && (!monthStr || (b.date || '').startsWith(monthStr)));
-      let manualPendingAmt = 0, manualPaidAmt = 0;
-      capManualBonos.forEach(b => { const amt = Number(b.amount) || 0; if (b.status === 'PAGADA') manualPaidAmt += amt; else manualPendingAmt += amt; });
 
-      return { monthSalesTotal, colacionDays: colEvents.length, tramos500k, meta500kAutoAmount: tramos500k * 60000, totalPendingBonos: colacionPendingAmt + manualPendingAmt, totalPaidBonos: colacionPaidAmt + manualPaidAmt };
+      let colacionPendingAmt = 0;
+      let colacionPaidAmt = 0;
+      colEvents.forEach(ev => {
+        if (ev.status === 'PAGADA') colacionPaidAmt += ev.amount;
+        else colacionPendingAmt += ev.amount;
+      });
+
+      const tramos500k = Math.floor(monthSalesTotal / 500000);
+      const meta500kAutoAmount = tramos500k * 60000;
+
+      const capManualBonos = bonosManuales.filter(b => {
+        if (b.captadorId !== capId) return false;
+        if (monthStr && !(b.date || '').startsWith(monthStr)) return false;
+        return true;
+      });
+
+      let manualPendingAmt = 0;
+      let manualPaidAmt = 0;
+      capManualBonos.forEach(b => {
+        const amt = Number(b.amount) || 0;
+        if (b.status === 'PAGADA') manualPaidAmt += amt;
+        else manualPendingAmt += amt;
+      });
+
+      return {
+        monthSalesTotal,
+        colacionDays: colEvents.length,
+        colacionPendingAmt,
+        colacionPaidAmt,
+        colacionTotalAmt: colacionPendingAmt + colacionPaidAmt,
+        tramos500k,
+        meta500kAutoAmount,
+        manualPendingAmt,
+        manualPaidAmt,
+        manualTotalAmt: manualPendingAmt + manualPaidAmt,
+        totalPendingBonos: colacionPendingAmt + manualPendingAmt,
+        totalPaidBonos: colacionPaidAmt + manualPaidAmt
+      };
     }
 
-    window.onBonoTipoChange = () => { document.getElementById('bonoMontoInput').value = document.getElementById('bonoTipoSelect').value.includes('60.000') ? 60000 : ''; };
+    window.onBonoTipoChange = () => {
+      const tipo = document.getElementById('bonoTipoSelect').value;
+      const amtInput = document.getElementById('bonoMontoInput');
+      if (tipo.includes('60.000')) amtInput.value = 60000;
+      else amtInput.value = '';
+    };
+
     window.addManualBono = async (e) => {
       e.preventDefault();
       const captadorId = document.getElementById('bonoCapSelect').value;
       const date = document.getElementById('bonoDateInput').value;
+      const tipo = document.getElementById('bonoTipoSelect').value;
       const amount = Number(document.getElementById('bonoMontoInput').value) || 0;
       if (!captadorId || !date || amount <= 0) return;
-      await addDoc(collection(db, "bonos_captadores"), { captadorId, date, tipo: document.getElementById('bonoTipoSelect').value, amount, status: 'PENDIENTE' });
+
+      await addDoc(collection(db, "bonos_captadores"), {
+        captadorId,
+        date,
+        tipo,
+        amount,
+        status: 'PENDIENTE'
+      });
     };
-    window.toggleManualBonoPaid = async (id, currentStatus) => { await updateDoc(doc(db, "bonos_captadores", id), { status: currentStatus === 'PAGADA' ? 'PENDIENTE' : 'PAGADA' }); };
-    window.deleteManualBono = async (id) => { if (confirm("¿Eliminar este bono manual?")) await deleteDoc(doc(db, "bonos_captadores", id)); };
+
+    window.toggleManualBonoPaid = async (id, currentStatus) => {
+      const nextStatus = currentStatus === 'PAGADA' ? 'PENDIENTE' : 'PAGADA';
+      await updateDoc(doc(db, "bonos_captadores", id), { status: nextStatus });
+    };
+
+    window.deleteManualBono = async (id) => {
+      if (confirm("¿Eliminar este bono manual?")) {
+        await deleteDoc(doc(db, "bonos_captadores", id));
+      }
+    };
 
     window.renderBonosTab = () => {
       const monthInput = document.getElementById('bonosMonthFilter');
@@ -2138,87 +2291,152 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const monthStr = monthInput.value || getCurrentMonthISO();
       const sucFilter = sucInput ? sucInput.value : 'ALL';
 
+      // 1. RENDER TABLA ESPECIAL FIN DE AÑO (DALIA, PRISCILA, ADRIANA, MICHELLE - EXCLUYE ADRIANA PERU)
       if (finAnoBody) {
         const eligibleCaps = captadores.filter(c => isEligibleFinAno(c.name));
-        finAnoBody.innerHTML = eligibleCaps.length === 0 ? `<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">No se encontraron captadoras registradas con los nombres Dalia, Priscila, Adriana o Michelle.</td></tr>` : '';
-        eligibleCaps.forEach(cap => {
-          const st = computeFinAnoStatsForCaptador(cap);
-          const statusCell = !st.qualified
-            ? `<span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full font-medium">En progreso (${st.pct}%)</span>`
-            : (st.status === 'PAGADA'
-                ? `<button onclick="toggleFinAnoPaid('${cap.id}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-3 py-1 rounded-full">Pagado ✓</button>`
-                : `<button onclick="toggleFinAnoPaid('${cap.id}', 'PENDIENTE')" class="text-xs bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold px-3 py-1 rounded-full">¡Meta Cumplida! Marcar Pagado</button>`);
-          finAnoBody.innerHTML += `
-            <tr class="hover:bg-amber-50/40">
-              <td class="py-3 px-4 font-bold text-slate-900">${cap.name}</td>
-              <td class="py-3 px-4 font-bold text-slate-900">${formatCLP(st.accumulated)}</td>
-              <td class="py-3 px-4 w-48"><div class="flex items-center gap-2"><div class="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden"><div class="${st.qualified ? 'bg-emerald-600' : 'bg-amber-500'} progress-shimmer h-2.5 rounded-full transition-all duration-500" style="width: ${st.pct}%"></div></div><span class="text-xs font-bold text-slate-700">${st.pct}%</span></div></td>
-              <td class="py-3 px-4 text-xs font-semibold ${st.qualified ? 'text-emerald-600' : 'text-amber-700'}">${st.qualified ? '¡Meta alcanzada!' : formatCLP(st.remaining)}</td>
-              <td class="py-3 px-4 font-bold ${st.qualified ? 'text-emerald-700 text-base' : 'text-slate-400'}">${formatCLP(st.bonusAmount)}</td>
-              <td class="py-3 px-4">${statusCell}</td>
-            </tr>`;
-        });
+        finAnoBody.innerHTML = '';
+        if (eligibleCaps.length === 0) {
+          finAnoBody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">No se encontraron captadoras registradas con los nombres Dalia, Priscila, Adriana o Michelle.</td></tr>`;
+        } else {
+          eligibleCaps.forEach(cap => {
+            const st = computeFinAnoStatsForCaptador(cap);
+            let statusCell = '';
+            if (!st.qualified) {
+              statusCell = `<span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full font-medium">En progreso (${st.pct}%)</span>`;
+            } else if (st.status === 'PAGADA') {
+              statusCell = `<button onclick="toggleFinAnoPaid('${cap.id}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-3 py-1 rounded-full">Pagado ✓</button>`;
+            } else {
+              statusCell = `<button onclick="toggleFinAnoPaid('${cap.id}', 'PENDIENTE')" class="text-xs bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold px-3 py-1 rounded-full">¡Meta Cumplida! Marcar Pagado</button>`;
+            }
+
+            finAnoBody.innerHTML += `
+              <tr class="hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-bold text-slate-900">${cap.name}</td>
+                <td class="py-3 px-4 font-bold text-slate-900">${formatCLP(st.accumulated)}</td>
+                <td class="py-3 px-4 w-48">
+                  <div class="flex items-center gap-2">
+                    <div class="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                      <div class="${st.qualified ? 'bg-emerald-600' : 'bg-amber-500'} progress-shimmer h-2.5 rounded-full transition-all duration-500" style="width: ${st.pct}%"></div>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700">${st.pct}%</span>
+                  </div>
+                </td>
+                <td class="py-3 px-4 text-xs font-semibold ${st.qualified ? 'text-emerald-600' : 'text-amber-700'}">
+                  ${st.qualified ? '¡Meta alcanzada!' : formatCLP(st.remaining)}
+                </td>
+                <td class="py-3 px-4 font-bold ${st.qualified ? 'text-emerald-700 text-base' : 'text-slate-400'}">
+                  ${formatCLP(st.bonusAmount)}
+                </td>
+                <td class="py-3 px-4">${statusCell}</td>
+              </tr>
+            `;
+          });
+        }
       }
 
+      // 2. BADGE DE COLACIONES PENDIENTES
       const allPendingCol = getQualifyingColacionEvents({}).filter(e => e.status !== 'PAGADA');
       const badgeCol = document.getElementById('badgeColacionPendiente');
       if (badgeCol) badgeCol.textContent = allPendingCol.length;
 
-      tbody.innerHTML = captadores.length === 0 ? `<tr><td colspan="7" class="py-6 text-center text-slate-400">No hay captadores registrados.</td></tr>` : '';
-      captadores.forEach(cap => {
-        const stats = computeCaptadorBonosForMonth(cap.id, monthStr, sucFilter);
-        tbody.innerHTML += `
-          <tr class="hover:bg-purple-50/40">
-            <td class="py-3 px-4 font-bold text-slate-900">${cap.name}</td>
-            <td class="py-3 px-4 font-medium">${formatCLP(stats.monthSalesTotal)}</td>
-            <td class="py-3 px-4"><span class="bg-indigo-100 text-indigo-800 font-bold px-2.5 py-0.5 rounded-full text-xs">${stats.colacionDays} día(s)</span></td>
-            <td class="py-3 px-4 font-bold text-amber-600">${formatCLP(stats.totalPendingBonos)}</td>
-            <td class="py-3 px-4 font-bold text-emerald-600">${formatCLP(stats.totalPaidBonos)}</td>
-            <td class="py-3 px-4"><span class="bg-purple-100 text-purple-800 font-bold px-2.5 py-0.5 rounded-full text-xs">${stats.tramos500k} tramo(s)</span></td>
-            <td class="py-3 px-4 font-semibold text-purple-700">${formatCLP(stats.meta500kAutoAmount)}</td>
-          </tr>`;
-      });
-
-      if (colDailyBody) {
-        const monthColEvents = getQualifyingColacionEvents({ sucFilter, monthFilter: monthStr });
-        colDailyBody.innerHTML = monthColEvents.length === 0 ? `<tr><td colspan="5" class="py-5 text-center text-slate-400 text-xs">Ningún captador ha alcanzado $100.000 en un día en ${monthStr}.</td></tr>` : '';
-        monthColEvents.forEach(ev => {
-          const cap = captadores.find(c => c.id === ev.captadorId);
-          const btnHtml = ev.status === 'PAGADA'
-            ? `<button onclick="toggleColacionPaid('${ev.captadorId}', '${ev.date}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-3 py-1 rounded-full">Pagada ✓</button>`
-            : `<button onclick="toggleColacionPaid('${ev.captadorId}', '${ev.date}', 'PENDIENTE')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-3 py-1 rounded-full">Pendiente (Marcar Pagada)</button>`;
-          colDailyBody.innerHTML += `
-            <tr class="hover:bg-slate-50">
-              <td class="py-2.5 px-4 font-medium">${ev.date} <span class="text-xs text-indigo-600">(${getSpanishDayName(ev.date)})</span></td>
-              <td class="py-2.5 px-4 font-bold text-slate-800">${cap ? cap.name : 'Captador'}</td>
-              <td class="py-2.5 px-4 text-slate-600">${formatCLP(ev.dayTotal)} <span class="text-[11px] text-emerald-600 font-semibold">(Meta ≥ $100k)</span></td>
-              <td class="py-2.5 px-4 font-bold text-indigo-700">${formatCLP(ev.amount)}</td>
-              <td class="py-2.5 px-4">${btnHtml}</td>
-            </tr>`;
+      // 3. RESUMEN MENSUAL POR CAPTADOR
+      tbody.innerHTML = '';
+      if (captadores.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No hay captadores registrados.</td></tr>`;
+      } else {
+        captadores.forEach(cap => {
+          const stats = computeCaptadorBonosForMonth(cap.id, monthStr, sucFilter);
+          tbody.innerHTML += `
+            <tr class="hover:bg-purple-50/40">
+              <td class="py-3 px-4 font-bold text-slate-900">${cap.name}</td>
+              <td class="py-3 px-4 font-medium">${formatCLP(stats.monthSalesTotal)}</td>
+              <td class="py-3 px-4">
+                <span class="bg-indigo-100 text-indigo-800 font-bold px-2.5 py-0.5 rounded-full text-xs">${stats.colacionDays} día(s)</span>
+              </td>
+              <td class="py-3 px-4 font-bold text-amber-600">${formatCLP(stats.totalPendingBonos)}</td>
+              <td class="py-3 px-4 font-bold text-emerald-600">${formatCLP(stats.totalPaidBonos)}</td>
+              <td class="py-3 px-4">
+                <span class="bg-purple-100 text-purple-800 font-bold px-2.5 py-0.5 rounded-full text-xs">${stats.tramos500k} tramo(s)</span>
+              </td>
+              <td class="py-3 px-4 font-semibold text-purple-700">${formatCLP(stats.meta500kAutoAmount)}</td>
+            </tr>
+          `;
         });
       }
 
+      // 4. REGISTRO DIARIO DE COLACIONES ($5.000 POR DÍA >= $100.000)
+      if (colDailyBody) {
+        const monthColEvents = getQualifyingColacionEvents({ sucFilter, monthFilter: monthStr });
+        colDailyBody.innerHTML = '';
+        if (monthColEvents.length === 0) {
+          colDailyBody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-slate-400 text-xs">Ningún captador ha alcanzado $100.000 en un día en ${monthStr}.</td></tr>`;
+        } else {
+          monthColEvents.forEach(ev => {
+            const cap = captadores.find(c => c.id === ev.captadorId);
+            const isPaid = ev.status === 'PAGADA';
+            const btnHtml = isPaid
+              ? `<button onclick="toggleColacionPaid('${ev.captadorId}', '${ev.date}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-3 py-1 rounded-full">Pagada ✓</button>`
+              : `<button onclick="toggleColacionPaid('${ev.captadorId}', '${ev.date}', 'PENDIENTE')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-3 py-1 rounded-full">Pendiente (Marcar Pagada)</button>`;
+
+            colDailyBody.innerHTML += `
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-medium">${ev.date} <span class="text-xs text-indigo-600">(${getSpanishDayName(ev.date)})</span></td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">${cap ? cap.name : 'Captador'}</td>
+                <td class="py-2.5 px-4 text-slate-600">${formatCLP(ev.dayTotal)} <span class="text-[11px] text-emerald-600 font-semibold">(Meta ≥ $100k)</span></td>
+                <td class="py-2.5 px-4 font-bold text-indigo-700">${formatCLP(ev.amount)}</td>
+                <td class="py-2.5 px-4">${btnHtml}</td>
+              </tr>
+            `;
+          });
+        }
+      }
+
+      // 5. BONOS MANUALES
       if (manualListEl) {
-        const filteredManual = bonosManuales.filter(b => (b.date || '').startsWith(monthStr)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        manualListEl.innerHTML = filteredManual.length === 0 ? `<div class="p-4 text-xs text-slate-400 text-center">No hay bonos manuales agregados en ${monthStr}.</div>` : filteredManual.map(b => {
-          const cap = captadores.find(c => c.id === b.captadorId);
-          const payBtn = b.status === 'PAGADA'
-            ? `<button onclick="toggleManualBonoPaid('${b.id}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-2.5 py-0.5 rounded-full">Pagada ✓</button>`
-            : `<button onclick="toggleManualBonoPaid('${b.id}', 'PENDIENTE')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-2.5 py-0.5 rounded-full">Pendiente (Marcar Pagada)</button>`;
-          return `
-            <div class="flex flex-wrap justify-between items-center gap-2 px-4 py-2.5">
-              <div><span class="text-xs text-slate-400 mr-2">${b.date}</span><span class="font-bold text-slate-800 mr-2">${cap ? cap.name : 'Captador'}</span><span class="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-semibold">${b.tipo}</span></div>
-              <div class="flex items-center gap-3"><span class="font-bold text-purple-800">+${formatCLP(b.amount)}</span>${payBtn}<button onclick="deleteManualBono('${b.id}')" class="text-xs text-red-500 hover:underline">Eliminar</button></div>
-            </div>`;
-        }).join('');
+        const filteredManual = bonosManuales
+          .filter(b => (b.date || '').startsWith(monthStr))
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        if (filteredManual.length === 0) {
+          manualListEl.innerHTML = `<div class="p-4 text-xs text-slate-400 text-center">No hay bonos manuales agregados en ${monthStr}.</div>`;
+        } else {
+          manualListEl.innerHTML = filteredManual.map(b => {
+            const cap = captadores.find(c => c.id === b.captadorId);
+            const isPaid = b.status === 'PAGADA';
+            const payBtn = isPaid
+              ? `<button onclick="toggleManualBonoPaid('${b.id}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-2.5 py-0.5 rounded-full">Pagada ✓</button>`
+              : `<button onclick="toggleManualBonoPaid('${b.id}', 'PENDIENTE')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-2.5 py-0.5 rounded-full">Pendiente (Marcar Pagada)</button>`;
+
+            return `
+              <div class="flex flex-wrap justify-between items-center gap-2 px-4 py-2.5">
+                <div>
+                  <span class="text-xs text-slate-400 mr-2">${b.date}</span>
+                  <span class="font-bold text-slate-800 mr-2">${cap ? cap.name : 'Captador'}</span>
+                  <span class="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-semibold">${b.tipo}</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="font-bold text-purple-800">+${formatCLP(b.amount)}</span>
+                  ${payBtn}
+                  <button onclick="deleteManualBono('${b.id}')" class="text-xs text-red-500 hover:underline">Eliminar</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
       }
     };
 
+    // =========================================================================
+    // LÓGICA DE CAJA Y CIERRE DIARIO
+    // =========================================================================
     window.saveFondoDiario = async () => {
       const sucursal = document.getElementById('cajaSucursal').value;
       const date = document.getElementById('cajaDate').value;
+      const amount = Number(document.getElementById('cajaFondoInput').value) || 0;
       if (!date) return;
-      await setDoc(doc(db, "caja_fondos", `${date}_${sucursal.replace(/\s+/g, '_')}`), { date, sucursal, amount: Number(document.getElementById('cajaFondoInput').value) || 0 });
+
+      const docId = `${date}_${sucursal.replace(/\s+/g, '_')}`;
+      await setDoc(doc(db, "caja_fondos", docId), { date, sucursal, amount });
     };
 
     window.addCajaMovimiento = async (e, tipo) => {
@@ -2226,7 +2444,10 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const sucursal = document.getElementById('cajaSucursal').value;
       const date = document.getElementById('cajaDate').value;
       if (!date) return;
-      let amount = 0, motivo = '';
+
+      let amount = 0;
+      let motivo = '';
+
       if (tipo === 'REPOSICION') {
         amount = Number(document.getElementById('repoMonto').value) || 0;
         motivo = document.getElementById('repoMotivo').value.trim();
@@ -2238,11 +2459,24 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         document.getElementById('egresoMonto').value = '';
         document.getElementById('egresoMotivo').value = '';
       }
+
       if (amount <= 0) return;
-      await addDoc(collection(db, "caja_movimientos"), { date, sucursal, tipo, amount, motivo, createdAt: new Date().toISOString() });
+
+      await addDoc(collection(db, "caja_movimientos"), {
+        date,
+        sucursal,
+        tipo,
+        amount,
+        motivo,
+        createdAt: new Date().toISOString()
+      });
     };
 
-    window.deleteCajaMovimiento = async (id) => { if (confirm("¿Eliminar este movimiento de caja diaria?")) await deleteDoc(doc(db, "caja_movimientos", id)); };
+    window.deleteCajaMovimiento = async (id) => {
+      if (confirm("¿Eliminar este movimiento de caja diaria?")) {
+        await deleteDoc(doc(db, "caja_movimientos", id));
+      }
+    };
 
     function distributePaymentToBuckets(method, amount, buckets) {
       if (method === 'efectivo') buckets.efectivo += amount;
@@ -2253,37 +2487,57 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
     window.renderCajaDiaria = () => {
       const sucursalEl = document.getElementById('cajaSucursal');
       const dateEl = document.getElementById('cajaDate');
-      if (!sucursalEl || !dateEl || !dateEl.value) return;
+      if (!sucursalEl || !dateEl) return;
 
       const sucursal = sucursalEl.value;
       const date = dateEl.value;
+      if (!date) return;
+
       document.getElementById('cajaDayNameLabel').textContent = `Día: ${getSpanishDayName(date)}`;
 
-      const fondoGuardado = cajaFondos[`${date}_${sucursal.replace(/\s+/g, '_')}`];
+      const docId = `${date}_${sucursal.replace(/\s+/g, '_')}`;
+      const fondoGuardado = cajaFondos[docId];
       const fondoBase = fondoGuardado !== undefined ? Number(fondoGuardado.amount) : 50000;
+
       document.getElementById('cajaFondoDisplay').textContent = formatCLP(fondoBase);
       document.getElementById('cajaFondoInput').value = fondoBase;
 
       const ventasBuckets = { efectivo: 0, transferencia: 0, transbank: 0 };
       const saldosBuckets = { efectivo: 0, transferencia: 0, transbank: 0 };
-      let totalLentesDia = 0, totalRecetasDia = 0;
-      const recetasPorOrigen = { 'Vitras': 0, 'AyM': 0, 'Saba': 0, 'Jash': 0, 'Externa / Propia': 0 };
+
+      let totalLentesDia = 0;
+      let totalRecetasDia = 0;
+      const recetasPorOrigen = {
+        'Vitras': 0,
+        'AyM': 0,
+        'Saba': 0,
+        'Jash': 0,
+        'Externa / Propia': 0
+      };
 
       sales.forEach(s => {
-        if (s.date === date && (s.sucursal || 'Sucursal 1') === sucursal) {
-          const cobrosPosteriores = saldoCobros.filter(c => c.saleId === s.id && c.date !== s.date).reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+        const sSucursal = s.sucursal || 'Sucursal 1';
+        if (s.date === date && sSucursal === sucursal) {
+          const cobrosPosteriores = saldoCobros
+            .filter(c => c.saleId === s.id && c.date !== s.date)
+            .reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+
           const montoRecibidoEnFechaVenta = Math.max(0, (Number(s.abono) || 0) - cobrosPosteriores);
 
           if (s.isSplit && s.payment2 && (Number(s.splitAmount1) > 0 || Number(s.splitAmount2) > 0)) {
-            const a1 = Number(s.splitAmount1) || 0, a2 = Number(s.splitAmount2) || 0;
-            const ratio = (a1 + a2) > 0 ? Math.min(1, montoRecibidoEnFechaVenta / (a1 + a2)) : 0;
+            const a1 = Number(s.splitAmount1) || 0;
+            const a2 = Number(s.splitAmount2) || 0;
+            const totalSplit = a1 + a2;
+            const ratio = totalSplit > 0 ? Math.min(1, montoRecibidoEnFechaVenta / totalSplit) : 0;
             distributePaymentToBuckets(s.payment, Math.round(a1 * ratio), ventasBuckets);
             distributePaymentToBuckets(s.payment2, Math.round(a2 * ratio), ventasBuckets);
           } else {
             distributePaymentToBuckets(s.payment, montoRecibidoEnFechaVenta, ventasBuckets);
           }
 
-          totalLentesDia += (s.lentesQty !== undefined ? Number(s.lentesQty) : 1);
+          const lQty = s.lentesQty !== undefined ? Number(s.lentesQty) : 1;
+          totalLentesDia += lQty;
+
           const origen = s.recetaOrigen || 'Sin Receta';
           const rQty = s.recetasQty !== undefined ? Number(s.recetasQty) : (origen !== 'Sin Receta' ? 1 : 0);
           if (origen !== 'Sin Receta' && rQty > 0) {
@@ -2294,7 +2548,8 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       });
 
       saldoCobros.forEach(c => {
-        if (c.date === date && (c.sucursal || 'Sucursal 1') === sucursal && c.originalSaleDate !== date) {
+        const cSucursal = c.sucursal || 'Sucursal 1';
+        if (c.date === date && cSucursal === sucursal && c.originalSaleDate !== date) {
           if (c.isSplit && c.payment2) {
             distributePaymentToBuckets(c.payment1, Number(c.amt1) || 0, saldosBuckets);
             distributePaymentToBuckets(c.payment2, Number(c.amt2) || 0, saldosBuckets);
@@ -2306,27 +2561,58 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
       document.getElementById('diaTotalLentes').textContent = totalLentesDia;
       document.getElementById('diaTotalRecetas').textContent = totalRecetasDia;
-      document.getElementById('diaRecetasDesglose').innerHTML = Object.entries(recetasPorOrigen).map(([nombre, cant]) => `
-        <span class="px-3 py-1 rounded-full border ${cant > 0 ? 'bg-slate-900 text-white border-slate-900 font-semibold' : 'bg-slate-50 text-slate-500 border-slate-200'}">${nombre}: <strong>${cant}</strong></span>`).join('');
 
-      let reposicionesSum = 0, egresosSum = 0;
+      const desgloseEl = document.getElementById('diaRecetasDesglose');
+      desgloseEl.innerHTML = Object.entries(recetasPorOrigen).map(([nombre, cant]) => `
+        <span class="px-3 py-1 rounded-full border ${cant > 0 ? 'bg-slate-900 text-white border-slate-900 font-semibold' : 'bg-slate-50 text-slate-500 border-slate-200'}">
+          ${nombre}: <strong>${cant}</strong>
+        </span>
+      `).join('');
+
+      let reposicionesSum = 0;
+      let egresosSum = 0;
       const movsDelDia = cajaMovimientos.filter(m => m.date === date && (m.sucursal || 'Sucursal 1') === sucursal);
+
       const movsList = document.getElementById('cajaMovimientosList');
+      const movsWrapper = document.getElementById('cajaMovimientosListWrapper');
       movsList.innerHTML = '';
+
       movsDelDia.forEach(m => {
+        if (m.tipo === 'REPOSICION') {
+          reposicionesSum += Number(m.amount) || 0;
+        } else {
+          egresosSum += Number(m.amount) || 0;
+        }
+
         const isRepo = m.tipo === 'REPOSICION';
-        if (isRepo) reposicionesSum += Number(m.amount) || 0; else egresosSum += Number(m.amount) || 0;
         movsList.innerHTML += `
           <div class="flex justify-between items-center px-4 py-2.5">
-            <div><span class="text-xs font-bold px-2 py-0.5 rounded mr-2 ${isRepo ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">${isRepo ? 'Reposición' : 'Egreso'}</span><span class="font-medium text-slate-800">${m.motivo}</span></div>
-            <div class="flex items-center gap-3"><span class="font-bold ${isRepo ? 'text-emerald-700' : 'text-red-700'}">${isRepo ? '+' : '-'}${formatCLP(m.amount)}</span><button onclick="deleteCajaMovimiento('${m.id}')" class="text-xs text-slate-400 hover:text-red-600">Eliminar</button></div>
-          </div>`;
+            <div>
+              <span class="text-xs font-bold px-2 py-0.5 rounded mr-2 ${isRepo ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                ${isRepo ? 'Reposición' : 'Egreso'}
+              </span>
+              <span class="font-medium text-slate-800">${m.motivo}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-bold ${isRepo ? 'text-emerald-700' : 'text-red-700'}">
+                ${isRepo ? '+' : '-'}${formatCLP(m.amount)}
+              </span>
+              <button onclick="deleteCajaMovimiento('${m.id}')" class="text-xs text-slate-400 hover:text-red-600">Eliminar</button>
+            </div>
+          </div>
+        `;
       });
-      document.getElementById('cajaMovimientosListWrapper').classList.toggle('hidden', movsDelDia.length === 0);
+
+      if (movsDelDia.length > 0) {
+        movsWrapper.classList.remove('hidden');
+      } else {
+        movsWrapper.classList.add('hidden');
+      }
 
       const efectivoTotalIngreso = ventasBuckets.efectivo + saldosBuckets.efectivo;
       const transferenciasTotal = ventasBuckets.transferencia + saldosBuckets.transferencia;
       const transbankTotal = ventasBuckets.transbank + saldosBuckets.transbank;
+
       const efectivoEsperado = fondoBase + reposicionesSum + efectivoTotalIngreso - egresosSum;
       const totalVentasNuevasDia = ventasBuckets.efectivo + ventasBuckets.transferencia + ventasBuckets.transbank;
       const totalSaldosViejosDia = saldosBuckets.efectivo + saldosBuckets.transferencia + saldosBuckets.transbank;
@@ -2338,19 +2624,37 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       document.getElementById('cajaTransferenciasDisplay').textContent = formatCLP(transferenciasTotal);
       document.getElementById('cajaTransbankDisplay').textContent = formatCLP(transbankTotal);
       document.getElementById('cajaTotalVentasDiaDisplay').textContent = formatCLP(totalVentasNuevasDia);
-      document.getElementById('cajaEfectivoSubLabel').textContent = saldosBuckets.efectivo > 0 ? `Ventas hoy: ${formatCLP(ventasBuckets.efectivo)} + Saldo viejo: ${formatCLP(saldosBuckets.efectivo)}` : 'Solo ventas y abonos en efectivo';
-      document.getElementById('cajaTransfSubLabel').textContent = saldosBuckets.transferencia > 0 ? `Ventas hoy: ${formatCLP(ventasBuckets.transferencia)} + Saldo viejo: ${formatCLP(saldosBuckets.transferencia)}` : 'Solo ingresos por transferencia';
-      document.getElementById('cajaTbkSubLabel').textContent = saldosBuckets.transbank > 0 ? `Ventas hoy: ${formatCLP(ventasBuckets.transbank)} + Saldo viejo: ${formatCLP(saldosBuckets.transbank)}` : 'Solo Débito y Tarjeta de Crédito';
-      document.getElementById('cajaSaldosViejosInfo').textContent = totalSaldosViejosDia > 0 ? `Excluye ${formatCLP(totalSaldosViejosDia)} de saldos viejos cobrados hoy` : 'Solo ventas de hoy (sin saldos viejos)';
+
+      document.getElementById('cajaEfectivoSubLabel').textContent = saldosBuckets.efectivo > 0
+        ? `Ventas hoy: ${formatCLP(ventasBuckets.efectivo)} + Saldo viejo: ${formatCLP(saldosBuckets.efectivo)}`
+        : 'Solo ventas y abonos en efectivo';
+
+      document.getElementById('cajaTransfSubLabel').textContent = saldosBuckets.transferencia > 0
+        ? `Ventas hoy: ${formatCLP(ventasBuckets.transferencia)} + Saldo viejo: ${formatCLP(saldosBuckets.transferencia)}`
+        : 'Solo ingresos por transferencia';
+
+      document.getElementById('cajaTbkSubLabel').textContent = saldosBuckets.transbank > 0
+        ? `Ventas hoy: ${formatCLP(ventasBuckets.transbank)} + Saldo viejo: ${formatCLP(saldosBuckets.transbank)}`
+        : 'Solo Débito y Tarjeta de Crédito';
+
+      document.getElementById('cajaSaldosViejosInfo').textContent = totalSaldosViejosDia > 0
+        ? `Excluye ${formatCLP(totalSaldosViejosDia)} de saldos viejos cobrados hoy`
+        : 'Solo ventas de hoy (sin saldos viejos)';
 
       renderCajaChica();
     };
 
+    // =========================================================================
+    // LÓGICA DE CAJA CHICA APARTE
+    // =========================================================================
     window.addCajaChicaMovimiento = async (e, tipo) => {
       e.preventDefault();
       const sucursal = document.getElementById('cajaSucursal').value;
       const date = document.getElementById('cajaDate').value || getTodayLocalISO();
-      let amount = 0, motivo = '';
+
+      let amount = 0;
+      let motivo = '';
+
       if (tipo === 'INGRESO') {
         amount = Number(document.getElementById('ccIngresoMonto').value) || 0;
         motivo = document.getElementById('ccIngresoMotivo').value.trim();
@@ -2362,11 +2666,24 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         document.getElementById('ccGastoMonto').value = '';
         document.getElementById('ccGastoMotivo').value = '';
       }
+
       if (amount <= 0) return;
-      await addDoc(collection(db, "caja_chica"), { date, sucursal, tipo, amount, motivo, createdAt: new Date().toISOString() });
+
+      await addDoc(collection(db, "caja_chica"), {
+        date,
+        sucursal,
+        tipo,
+        amount,
+        motivo,
+        createdAt: new Date().toISOString()
+      });
     };
 
-    window.deleteCajaChicaMovimiento = async (id) => { if (confirm("¿Eliminar este movimiento de Caja Chica?")) await deleteDoc(doc(db, "caja_chica", id)); };
+    window.deleteCajaChicaMovimiento = async (id) => {
+      if (confirm("¿Eliminar este movimiento de Caja Chica?")) {
+        await deleteDoc(doc(db, "caja_chica", id));
+      }
+    };
 
     window.renderCajaChica = () => {
       const sucursalEl = document.getElementById('cajaSucursal');
@@ -2374,32 +2691,75 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const vistaEl = document.getElementById('cajaChicaFiltroVista');
       if (!sucursalEl || !dateEl || !vistaEl) return;
 
-      let movs = cajaChicaMovimientos.filter(m => (m.sucursal || 'Sucursal 1') === sucursalEl.value);
-      if (vistaEl.value === 'DIA' && dateEl.value) movs = movs.filter(m => m.date === dateEl.value);
+      const sucursal = sucursalEl.value;
+      const date = dateEl.value;
+      const modoVista = vistaEl.value;
+
+      let movs = cajaChicaMovimientos.filter(m => (m.sucursal || 'Sucursal 1') === sucursal);
+      if (modoVista === 'DIA' && date) {
+        movs = movs.filter(m => m.date === date);
+      }
+
       movs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-      let totalIngreso = 0, totalGasto = 0;
+      let totalIngreso = 0;
+      let totalGasto = 0;
+
       const listEl = document.getElementById('ccMovimientosList');
+      const wrapperEl = document.getElementById('ccMovimientosListWrapper');
       listEl.innerHTML = '';
+
       movs.forEach(m => {
         const isIngreso = m.tipo === 'INGRESO';
-        if (isIngreso) totalIngreso += Number(m.amount) || 0; else totalGasto += Number(m.amount) || 0;
+        if (isIngreso) {
+          totalIngreso += Number(m.amount) || 0;
+        } else {
+          totalGasto += Number(m.amount) || 0;
+        }
+
+        const dayTag = getSpanishDayName(m.date);
         listEl.innerHTML += `
           <div class="flex justify-between items-center px-3 py-2">
-            <div><span class="text-slate-400 font-medium mr-2">${m.date} (${getSpanishDayName(m.date)})</span><span class="font-bold px-2 py-0.5 rounded mr-1.5 ${isIngreso ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">${isIngreso ? 'Ingreso Jefe' : 'Gasto'}</span><span class="font-medium text-slate-800">${m.motivo}</span></div>
-            <div class="flex items-center gap-3"><span class="font-bold ${isIngreso ? 'text-emerald-700' : 'text-red-600'}">${isIngreso ? '+' : '-'}${formatCLP(m.amount)}</span><button onclick="deleteCajaChicaMovimiento('${m.id}')" class="text-slate-400 hover:text-red-600">Borrar</button></div>
-          </div>`;
+            <div>
+              <span class="text-slate-400 font-medium mr-2">${m.date} (${dayTag})</span>
+              <span class="font-bold px-2 py-0.5 rounded mr-1.5 ${isIngreso ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                ${isIngreso ? 'Ingreso Jefe' : 'Gasto'}
+              </span>
+              <span class="font-medium text-slate-800">${m.motivo}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-bold ${isIngreso ? 'text-emerald-700' : 'text-red-600'}">
+                ${isIngreso ? '+' : '-'}${formatCLP(m.amount)}
+              </span>
+              <button onclick="deleteCajaChicaMovimiento('${m.id}')" class="text-slate-400 hover:text-red-600">Borrar</button>
+            </div>
+          </div>
+        `;
       });
-      document.getElementById('ccMovimientosListWrapper').classList.toggle('hidden', movs.length === 0);
+
+      if (movs.length > 0) {
+        wrapperEl.classList.remove('hidden');
+      } else {
+        wrapperEl.classList.add('hidden');
+      }
+
+      const saldo = totalIngreso - totalGasto;
       document.getElementById('ccTotalIngresoDisplay').textContent = formatCLP(totalIngreso);
       document.getElementById('ccTotalEgresoDisplay').textContent = formatCLP(totalGasto);
-      document.getElementById('ccSaldoDisplay').textContent = formatCLP(totalIngreso - totalGasto);
+      document.getElementById('ccSaldoDisplay').textContent = formatCLP(saldo);
     };
 
+    // =========================================================================
+    // LÓGICA CAPTADORES (COMISIONES SEPARADAS DE BONOS + META FIN DE AÑO)
+    // =========================================================================
     window.loginCaptador = (e) => {
       e.preventDefault();
-      const found = captadores.find(c => c.pin === document.getElementById('pinInput').value.trim());
-      if (!found) { document.getElementById('pinError').classList.remove('hidden'); return; }
+      const pin = document.getElementById('pinInput').value.trim();
+      const found = captadores.find(c => c.pin === pin);
+      if (!found) {
+        document.getElementById('pinError').classList.remove('hidden');
+        return;
+      }
       document.getElementById('pinError').classList.add('hidden');
       currentCaptador = found;
       document.getElementById('pinInput').value = '';
@@ -2420,60 +2780,153 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const monthFilter = document.getElementById('capMonthFilter').value;
       const dayOfWeekFilter = document.getElementById('capDayOfWeekFilter').value;
       let mySales = sales.filter(s => s.captadorId === currentCaptador.id);
-      if (monthFilter) mySales = mySales.filter(s => s.date.startsWith(monthFilter));
-      if (dayOfWeekFilter !== 'ALL') mySales = mySales.filter(s => getSpanishDayName(s.date) === dayOfWeekFilter);
+      if (monthFilter) {
+        mySales = mySales.filter(s => s.date.startsWith(monthFilter));
+      }
+      if (dayOfWeekFilter !== 'ALL') {
+        mySales = mySales.filter(s => getSpanishDayName(s.date) === dayOfWeekFilter);
+      }
 
-      let opticoSalesSum = 0, contactoSalesSum = 0, salesPendingSum = 0, salesPaidSum = 0;
+      let opticoSalesSum = 0;
+      let contactoSalesSum = 0;
+      let salesPendingSum = 0;
+      let salesPaidSum = 0;
+
       const tbody = document.getElementById('capSalesTable');
       tbody.innerHTML = '';
 
       mySales.forEach(s => {
         const calc = calculateCommission(s);
-        if (s.category === 'optico') opticoSalesSum += Number(s.total) || 0; else contactoSalesSum += Number(s.total) || 0;
-        if (calc.isPaidFull) { if (s.commissionStatus === 'PAGADA') salesPaidSum += calc.commission; else salesPendingSum += calc.commission; }
-        const payLabel = s.isSplit && s.payment2 ? `${payMethodLabel(s.payment)} + ${payMethodLabel(s.payment2)}` : payMethodLabel(s.payment);
-        const statusBadge = !calc.isPaidFull
-          ? `<span class="bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full text-xs font-medium">Abono (${formatCLP(s.abono)} / ${formatCLP(s.total)})</span>`
-          : (s.commissionStatus === 'PAGADA' ? `<span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full text-xs font-semibold">Pagada ✓</span>` : `<span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full text-xs font-semibold">Pendiente de pago</span>`);
+        const totalVenta = Number(s.total) || 0;
+
+        if (s.category === 'optico') {
+          opticoSalesSum += totalVenta;
+        } else {
+          contactoSalesSum += totalVenta;
+        }
+
+        if (calc.isPaidFull) {
+          if (s.commissionStatus === 'PAGADA') {
+            salesPaidSum += calc.commission;
+          } else {
+            salesPendingSum += calc.commission;
+          }
+        }
+
+        const catLabel = s.category === 'optico' ? 'Lentes Ópticos' : 'Lentes de Contacto';
+        const payLabel = s.isSplit && s.payment2
+          ? `${payMethodLabel(s.payment)} + ${payMethodLabel(s.payment2)}`
+          : payMethodLabel(s.payment);
+
+        const lQtyTag = (s.lentesQty && Number(s.lentesQty) > 1) ? `<span class="ml-1 text-[11px] font-bold bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded">x${s.lentesQty}</span>` : '';
+        const recetaTag = (s.recetaOrigen && s.recetaOrigen !== 'Sin Receta')
+          ? `<div class="text-[11px] text-slate-400">Receta: ${s.recetaOrigen}${(s.recetasQty && Number(s.recetasQty) > 1) ? ` (x${s.recetasQty})` : ''}</div>`
+          : '';
+        const dayName = getSpanishDayName(s.date);
+
+        let statusBadge = '';
+        if (!calc.isPaidFull) {
+          statusBadge = `<span class="bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full text-xs font-medium">Abono (${formatCLP(s.abono)} / ${formatCLP(s.total)})</span>`;
+        } else if (s.commissionStatus === 'PAGADA') {
+          statusBadge = `<span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full text-xs font-semibold">Pagada ✓</span>`;
+        } else {
+          statusBadge = `<span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full text-xs font-semibold">Pendiente de pago</span>`;
+        }
 
         tbody.innerHTML += `
           <tr class="hover:bg-slate-50">
-            <td class="py-3 px-4 whitespace-nowrap"><div class="font-medium">${s.date}</div><div class="text-[11px] text-indigo-600 font-medium">${getSpanishDayName(s.date)}</div></td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="font-medium">${s.date}</div>
+              <div class="text-[11px] text-indigo-600 font-medium">${dayName}</div>
+            </td>
             <td class="py-3 px-4 text-slate-600">${s.client || '-'}</td>
-            <td class="py-3 px-4">${s.category === 'optico' ? 'Lentes Ópticos' : 'Lentes de Contacto'} <span class="text-xs text-slate-400">(${payLabel})</span></td>
-            <td class="py-3 px-4 text-slate-600"><div>${s.cristalType || 'N/A'}${(s.lentesQty && Number(s.lentesQty) > 1) ? `<span class="ml-1 text-[11px] font-bold bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded">x${s.lentesQty}</span>` : ''}</div>${(s.recetaOrigen && s.recetaOrigen !== 'Sin Receta') ? `<div class="text-[11px] text-slate-400">Receta: ${s.recetaOrigen}${(s.recetasQty && Number(s.recetasQty) > 1) ? ` (x${s.recetasQty})` : ''}</div>` : ''}</td>
+            <td class="py-3 px-4">${catLabel} <span class="text-xs text-slate-400">(${payLabel})</span></td>
+            <td class="py-3 px-4 text-slate-600">
+              <div>${s.cristalType || 'N/A'}${lQtyTag}</div>
+              ${recetaTag}
+            </td>
             <td class="py-3 px-4 font-medium">${formatCLP(s.total)}</td>
             <td class="py-3 px-4 text-slate-500">${s.cristal > 0 ? '-' + formatCLP(s.cristal) : '$0'}</td>
-            <td class="py-3 px-4 font-bold ${calc.isPaidFull ? 'text-slate-900' : 'text-slate-400'}">${calc.isPaidFull ? formatCLP(calc.commission) + ` <span class="text-xs font-normal text-slate-400">(${calc.detailText})</span>` : '$0 (En espera)'}</td>
+            <td class="py-3 px-4 font-bold ${calc.isPaidFull ? 'text-slate-900' : 'text-slate-400'}">
+              ${calc.isPaidFull ? formatCLP(calc.commission) + ` <span class="text-xs font-normal text-slate-400">(${calc.detailText})</span>` : '$0 (En espera)'}
+            </td>
             <td class="py-3 px-4">${statusBadge}</td>
-          </tr>`;
+          </tr>
+        `;
       });
 
-      const colEvents = getQualifyingColacionEvents({ capId: currentCaptador.id, monthFilter, dayOfWeekFilter });
-      const capManualBonos = bonosManuales.filter(b => b.captadorId === currentCaptador.id && (!monthFilter || (b.date || '').startsWith(monthFilter)) && (dayOfWeekFilter === 'ALL' || getSpanishDayName(b.date) === dayOfWeekFilter));
-      let bonosPendingSum = 0, bonosPaidSum = 0;
-      const allBonoRows = [];
-      colEvents.forEach(ev => {
-        if (ev.status === 'PAGADA') bonosPaidSum += ev.amount; else bonosPendingSum += ev.amount;
-        allBonoRows.push({ date: ev.date, concepto: 'Colación diaria (1 por día ≥ $100k)', detalle: `Venta del día: ${formatCLP(ev.dayTotal)}`, amount: ev.amount, status: ev.status });
+      // Bonos y Colación APARTE (sin mezclarse con comisiones)
+      const colEvents = getQualifyingColacionEvents({
+        capId: currentCaptador.id,
+        monthFilter,
+        dayOfWeekFilter
       });
-      capManualBonos.forEach(b => {
-        const amt = Number(b.amount) || 0;
-        if (b.status === 'PAGADA') bonosPaidSum += amt; else bonosPendingSum += amt;
-        allBonoRows.push({ date: b.date, concepto: b.tipo, detalle: 'Bono asignado por administración', amount: amt, status: b.status || 'PENDIENTE' });
+
+      const capManualBonos = bonosManuales.filter(b => {
+        if (b.captadorId !== currentCaptador.id) return false;
+        if (monthFilter && !(b.date || '').startsWith(monthFilter)) return false;
+        if (dayOfWeekFilter !== 'ALL' && getSpanishDayName(b.date) !== dayOfWeekFilter) return false;
+        return true;
       });
-      allBonoRows.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      let bonosPendingSum = 0;
+      let bonosPaidSum = 0;
 
       const bonosBody = document.getElementById('capBonosTable');
-      bonosBody.innerHTML = allBonoRows.length === 0 ? `<tr><td colspan="5" class="py-4 text-center text-slate-400 text-xs">No tienes bonos o colaciones registradas en este período.</td></tr>` : allBonoRows.map(row => `
-        <tr class="hover:bg-purple-50/30">
-          <td class="py-2.5 px-4 font-medium">${row.date} <span class="text-xs text-indigo-600">(${getSpanishDayName(row.date)})</span></td>
-          <td class="py-2.5 px-4 font-semibold text-slate-800">${row.concepto}</td>
-          <td class="py-2.5 px-4 text-xs text-slate-500">${row.detalle}</td>
-          <td class="py-2.5 px-4 font-bold text-purple-800">${formatCLP(row.amount)}</td>
-          <td class="py-2.5 px-4">${row.status === 'PAGADA' ? `<span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full text-xs font-semibold">Ya se pagó ✓</span>` : `<span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full text-xs font-semibold">Pendiente de pago</span>`}</td>
-        </tr>`).join('');
+      bonosBody.innerHTML = '';
 
+      const allBonoRows = [];
+
+      colEvents.forEach(ev => {
+        if (ev.status === 'PAGADA') bonosPaidSum += ev.amount;
+        else bonosPendingSum += ev.amount;
+
+        allBonoRows.push({
+          date: ev.date,
+          concepto: 'Colación diaria (1 por día ≥ $100k)',
+          detalle: `Venta del día: ${formatCLP(ev.dayTotal)}`,
+          amount: ev.amount,
+          status: ev.status
+        });
+      });
+
+      capManualBonos.forEach(b => {
+        const amt = Number(b.amount) || 0;
+        if (b.status === 'PAGADA') bonosPaidSum += amt;
+        else bonosPendingSum += amt;
+
+        allBonoRows.push({
+          date: b.date,
+          concepto: b.tipo,
+          detalle: 'Bono asignado por administración',
+          amount: amt,
+          status: b.status || 'PENDIENTE'
+        });
+      });
+
+      allBonoRows.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      if (allBonoRows.length === 0) {
+        bonosBody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-400 text-xs">No tienes bonos o colaciones registradas en este período.</td></tr>`;
+      } else {
+        allBonoRows.forEach(row => {
+          const statusBadge = row.status === 'PAGADA'
+            ? `<span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full text-xs font-semibold">Ya se pagó ✓</span>`
+            : `<span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full text-xs font-semibold">Pendiente de pago</span>`;
+
+          bonosBody.innerHTML += `
+            <tr class="hover:bg-purple-50/30">
+              <td class="py-2.5 px-4 font-medium">${row.date} <span class="text-xs text-indigo-600">(${getSpanishDayName(row.date)})</span></td>
+              <td class="py-2.5 px-4 font-semibold text-slate-800">${row.concepto}</td>
+              <td class="py-2.5 px-4 text-xs text-slate-500">${row.detalle}</td>
+              <td class="py-2.5 px-4 font-bold text-purple-800">${formatCLP(row.amount)}</td>
+              <td class="py-2.5 px-4">${statusBadge}</td>
+            </tr>
+          `;
+        });
+      }
+
+      // Apartado Especial Fin de Año (Dalia, Priscila, Adriana, Michelle - EXCLUYE ADRIANA PERU)
       const finAnoCard = document.getElementById('capFinAnoCard');
       if (finAnoCard) {
         if (isEligibleFinAno(currentCaptador.name)) {
@@ -2483,9 +2936,15 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
           document.getElementById('capFinAnoRemaining').textContent = st.qualified ? '¡Meta cumplida!' : formatCLP(st.remaining);
           document.getElementById('capFinAnoBonusAmt').textContent = formatCLP(st.bonusAmount);
           document.getElementById('capFinAnoProgressBar').style.width = `${st.pct}%`;
-          document.getElementById('capFinAnoStatusBadge').innerHTML = !st.qualified
-            ? `<span class="bg-white border border-amber-300 text-amber-900 px-3 py-1.5 rounded-full text-xs font-bold">Avance: ${st.pct}% de $1.000.000</span>`
-            : (st.status === 'PAGADA' ? `<span class="bg-emerald-600 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">Bono $100.000 Ya Pagado ✓</span>` : `<span class="bg-amber-500 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">🎉 ¡Bono $100.000 Ganado! (Pendiente pago)</span>`);
+
+          const badgeContainer = document.getElementById('capFinAnoStatusBadge');
+          if (!st.qualified) {
+            badgeContainer.innerHTML = `<span class="bg-white border border-amber-300 text-amber-900 px-3 py-1.5 rounded-full text-xs font-bold">Avance: ${st.pct}% de $1.000.000</span>`;
+          } else if (st.status === 'PAGADA') {
+            badgeContainer.innerHTML = `<span class="bg-emerald-600 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">Bono $100.000 Ya Pagado ✓</span>`;
+          } else {
+            badgeContainer.innerHTML = `<span class="bg-amber-500 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">🎉 ¡Bono $100.000 Ganado! (Pendiente pago)</span>`;
+          }
         } else {
           finAnoCard.classList.add('hidden');
         }
@@ -2493,36 +2952,57 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
 
       const bonoMonth = monthFilter || getCurrentMonthISO();
       const bonoStats = computeCaptadorBonosForMonth(currentCaptador.id, bonoMonth, 'ALL');
+
       document.getElementById('capOpticoSalesTotal').textContent = formatCLP(opticoSalesSum);
       document.getElementById('capContactoSalesTotal').textContent = formatCLP(contactoSalesSum);
+
+      // Comisiones puras (SIN sumar colaciones ni bonos)
       document.getElementById('capPendingTotal').textContent = formatCLP(salesPendingSum);
       document.getElementById('capPaidTotal').textContent = formatCLP(salesPaidSum);
+
+      // Tarjeta exclusiva de Bonos Pendientes
       document.getElementById('capBonosPendingTotal').textContent = formatCLP(bonosPendingSum);
       document.getElementById('capBonosDetail').textContent = `Ya pagados: ${formatCLP(bonosPaidSum)} · ${colEvents.length} día(s) colación`;
       document.getElementById('capMeta500kBadge').textContent = `Tramos meta $500k (${bonoMonth}): ${bonoStats.tramos500k} (${formatCLP(bonoStats.meta500kAutoAmount)})`;
     };
 
-    window.openCaptadoresModal = () => { document.getElementById('captadoresModal').classList.remove('hidden'); document.getElementById('captadoresModal').classList.add('flex'); };
-    window.closeCaptadoresModal = () => { document.getElementById('captadoresModal').classList.add('hidden'); document.getElementById('captadoresModal').classList.remove('flex'); };
+    window.openCaptadoresModal = () => {
+      document.getElementById('captadoresModal').classList.remove('hidden');
+      document.getElementById('captadoresModal').classList.add('flex');
+    };
+    window.closeCaptadoresModal = () => {
+      document.getElementById('captadoresModal').classList.add('hidden');
+      document.getElementById('captadoresModal').classList.remove('flex');
+    };
 
     window.addCaptador = async (e) => {
       e.preventDefault();
       const name = document.getElementById('newCapName').value.trim();
       const pin = document.getElementById('newCapPin').value.trim();
-      if (captadores.some(c => c.pin === pin)) { alert("Ese PIN ya está en uso por otro captador. Elige otro."); return; }
+      if (captadores.some(c => c.pin === pin)) {
+        alert("Ese PIN ya está en uso por otro captador. Elige otro.");
+        return;
+      }
       await addDoc(collection(db, "captadores"), { name, pin });
       document.getElementById('newCapName').value = '';
       document.getElementById('newCapPin').value = '';
     };
 
-    window.deleteCaptador = async (id) => { if (confirm("¿Seguro que deseas eliminar este captador?")) await deleteDoc(doc(db, "captadores", id)); };
+    window.deleteCaptador = async (id) => {
+      if (confirm("¿Seguro que deseas eliminar este captador?")) {
+        await deleteDoc(doc(db, "captadores", id));
+      }
+    };
 
     function updateCaptadoresUI() {
       const select = document.getElementById('saleCaptador');
       const filter = document.getElementById('adminFilterCaptador');
       const bonoSelect = document.getElementById('bonoCapSelect');
       const list = document.getElementById('captadoresList');
-      const currentSelect = select.value, currentFilter = filter.value, currentBonoSel = bonoSelect ? bonoSelect.value : '';
+
+      const currentSelect = select.value;
+      const currentFilter = filter.value;
+      const currentBonoSel = bonoSelect ? bonoSelect.value : '';
 
       select.innerHTML = '<option value="">Selecciona captador...</option>';
       filter.innerHTML = '<option value="ALL">Todos los captadores</option>';
@@ -2533,7 +3013,15 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         select.innerHTML += `<option value="${c.id}">${c.name}</option>`;
         filter.innerHTML += `<option value="${c.id}">${c.name}</option>`;
         if (bonoSelect) bonoSelect.innerHTML += `<option value="${c.id}">${c.name}</option>`;
-        list.innerHTML += `<div class="flex justify-between items-center px-3 py-2 text-sm"><div><span class="font-semibold">${c.name}</span><span class="ml-2 text-xs bg-slate-100 px-2 py-0.5 rounded font-mono">PIN: ${c.pin}</span></div><button onclick="deleteCaptador('${c.id}')" class="text-red-500 hover:text-red-700 text-xs">Eliminar</button></div>`;
+        list.innerHTML += `
+          <div class="flex justify-between items-center px-3 py-2 text-sm">
+            <div>
+              <span class="font-semibold">${c.name}</span>
+              <span class="ml-2 text-xs bg-slate-100 px-2 py-0.5 rounded font-mono">PIN: ${c.pin}</span>
+            </div>
+            <button onclick="deleteCaptador('${c.id}')" class="text-red-500 hover:text-red-700 text-xs">Eliminar</button>
+          </div>
+        `;
       });
 
       select.value = currentSelect;
@@ -2542,8 +3030,15 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
     }
 
     window.syncAbonoAndPreview = () => {
-      if (!manualAbonoEdited) document.getElementById('saleAbono').value = document.getElementById('saleTotal').value;
-      if (document.getElementById('saleIsSplit').checked) onSplitAmount1Change(); else updateLivePreview();
+      const total = document.getElementById('saleTotal').value;
+      if (!manualAbonoEdited) {
+        document.getElementById('saleAbono').value = total;
+      }
+      if (document.getElementById('saleIsSplit').checked) {
+        onSplitAmount1Change();
+      } else {
+        updateLivePreview();
+      }
     };
 
     window.updateLivePreview = () => {
@@ -2558,31 +3053,56 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         document.getElementById('splitAmount1Label').textContent = `Monto en ${payMethodLabel(payment1)} (CLP)`;
         const diff = abonoVal - (splitAmount1 + splitAmount2);
         const hintEl = document.getElementById('splitBalanceHint');
-        hintEl.textContent = diff === 0 ? '✓ Suma cuadrada correctamente' : `Diferencia por asignar: ${formatCLP(diff)}`;
-        hintEl.className = diff === 0 ? 'text-xs font-semibold text-emerald-700' : 'text-xs font-semibold text-amber-700';
+        if (diff === 0) {
+          hintEl.textContent = '✓ Suma cuadrada correctamente';
+          hintEl.className = 'text-xs font-semibold text-emerald-700';
+        } else {
+          hintEl.textContent = `Diferencia por asignar: ${formatCLP(diff)}`;
+          hintEl.className = 'text-xs font-semibold text-amber-700';
+        }
       }
 
-      const calc = calculateCommission({ category: document.getElementById('saleCategory').value, payment: payment1, isSplit, payment2, splitAmount1, splitAmount2, total: document.getElementById('saleTotal').value, abono: abonoVal, cristal: document.getElementById('saleCristal').value });
-      document.getElementById('liveCalcText').innerHTML = !calc.isPaidFull ? `<span class="text-amber-600">$0 (Abono parcial: se liberará al completar el pago del cliente)</span>` : `<span class="text-emerald-700">${formatCLP(calc.commission)}</span> <span class="text-xs text-slate-500">(Base neta ${formatCLP(calc.netBase)} · ${calc.detailText})</span>`;
+      const sample = {
+        category: document.getElementById('saleCategory').value,
+        payment: payment1,
+        isSplit,
+        payment2,
+        splitAmount1,
+        splitAmount2,
+        total: document.getElementById('saleTotal').value,
+        abono: abonoVal,
+        cristal: document.getElementById('saleCristal').value
+      };
+      const calc = calculateCommission(sample);
+      const label = document.getElementById('liveCalcText');
+      if (!calc.isPaidFull) {
+        label.innerHTML = `<span class="text-amber-600">$0 (Abono parcial: se liberará al completar el pago del cliente)</span>`;
+      } else {
+        label.innerHTML = `<span class="text-emerald-700">${formatCLP(calc.commission)}</span> <span class="text-xs text-slate-500">(Base neta ${formatCLP(calc.netBase)} · ${calc.detailText})</span>`;
+      }
     };
 
     window.saveSale = async (e) => {
       e.preventDefault();
       const editId = document.getElementById('editSaleId').value;
+      const cleanPhone = document.getElementById('salePhone').value.replace(/\D/g, '');
       const isSplit = document.getElementById('saleIsSplit').checked;
       const abonoVal = Number(document.getElementById('saleAbono').value);
+      const splitAmount1 = isSplit ? (Number(document.getElementById('saleSplitAmount1').value) || 0) : abonoVal;
+      const splitAmount2 = isSplit ? (Number(document.getElementById('saleSplitAmount2').value) || 0) : 0;
+
       const payload = {
         sucursal: document.getElementById('saleSucursal').value,
         date: document.getElementById('saleDate').value,
         captadorId: document.getElementById('saleCaptador').value,
         client: document.getElementById('saleClient').value.trim(),
-        phone: document.getElementById('salePhone').value.replace(/\D/g, ''),
+        phone: cleanPhone,
         category: document.getElementById('saleCategory').value,
         payment: document.getElementById('salePayment').value,
         isSplit,
         payment2: isSplit ? document.getElementById('salePayment2').value : '',
-        splitAmount1: isSplit ? (Number(document.getElementById('saleSplitAmount1').value) || 0) : 0,
-        splitAmount2: isSplit ? (Number(document.getElementById('saleSplitAmount2').value) || 0) : 0,
+        splitAmount1: isSplit ? splitAmount1 : 0,
+        splitAmount2: isSplit ? splitAmount2 : 0,
         cristalType: document.getElementById('saleCristalType').value,
         lentesQty: Math.max(1, Number(document.getElementById('saleLentesQty').value) || 1),
         recetaOrigen: document.getElementById('saleRecetaOrigen').value,
@@ -2591,8 +3111,13 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         total: Number(document.getElementById('saleTotal').value),
         abono: abonoVal
       };
-      if (editId) await updateDoc(doc(db, "ventas", editId), payload);
-      else { payload.commissionStatus = 'PENDIENTE'; await addDoc(collection(db, "ventas"), payload); }
+
+      if (editId) {
+        await updateDoc(doc(db, "ventas", editId), payload);
+      } else {
+        payload.commissionStatus = 'PENDIENTE';
+        await addDoc(collection(db, "ventas"), payload);
+      }
       resetSaleForm();
     };
 
@@ -2629,15 +3154,20 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       document.getElementById('salePhone').value = s.phone || '';
       document.getElementById('saleCategory').value = s.category;
       document.getElementById('salePayment').value = s.payment;
+
       const isSplit = Boolean(s.isSplit);
       document.getElementById('saleIsSplit').checked = isSplit;
-      document.getElementById('splitPaymentBox').classList.toggle('hidden', !isSplit);
-      document.getElementById('salePaymentLabel1').textContent = isSplit ? 'Medio de Pago 1 *' : 'Medio de Pago *';
       if (isSplit) {
+        document.getElementById('splitPaymentBox').classList.remove('hidden');
+        document.getElementById('salePaymentLabel1').textContent = 'Medio de Pago 1 *';
         document.getElementById('salePayment2').value = s.payment2 || 'debito';
         document.getElementById('saleSplitAmount1').value = s.splitAmount1 || 0;
         document.getElementById('saleSplitAmount2').value = s.splitAmount2 || 0;
+      } else {
+        document.getElementById('splitPaymentBox').classList.add('hidden');
+        document.getElementById('salePaymentLabel1').textContent = 'Medio de Pago *';
       }
+
       document.getElementById('saleCristalType').value = s.cristalType || 'N/A';
       document.getElementById('saleLentesQty').value = s.lentesQty || 1;
       document.getElementById('saleRecetaOrigen').value = s.recetaOrigen || 'Sin Receta';
@@ -2652,8 +3182,16 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       document.getElementById('formTitle').scrollIntoView({ behavior: 'smooth' });
     };
 
-    window.toggleCommissionPaid = async (id, currentStatus) => { await updateDoc(doc(db, "ventas", id), { commissionStatus: currentStatus === 'PAGADA' ? 'PENDIENTE' : 'PAGADA' }); };
-    window.deleteSale = async (id) => { if (confirm("¿Eliminar este registro de venta?")) await deleteDoc(doc(db, "ventas", id)); };
+    window.toggleCommissionPaid = async (id, currentStatus) => {
+      const nextStatus = currentStatus === 'PAGADA' ? 'PENDIENTE' : 'PAGADA';
+      await updateDoc(doc(db, "ventas", id), { commissionStatus: nextStatus });
+    };
+
+    window.deleteSale = async (id) => {
+      if (confirm("¿Eliminar este registro de venta?")) {
+        await deleteDoc(doc(db, "ventas", id));
+      }
+    };
 
     window.onMonthFilterChange = () => {
       if (document.getElementById('adminFilterMonth').value) {
@@ -2687,6 +3225,9 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       renderAdminTable();
     };
 
+    // =========================================================================
+    // RENDER TABLA ADMIN (COMISIONES PURAS, SIN SUMAR BONOS)
+    // =========================================================================
     window.renderAdminTable = () => {
       const sucFilter = document.getElementById('adminFilterSucursal').value;
       const capFilter = document.getElementById('adminFilterCaptador').value;
@@ -2696,24 +3237,35 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const paymentFilter = document.getElementById('adminFilterPayment').value;
       const statusFilter = document.getElementById('adminFilterStatus').value;
 
-      const filtered = sales.filter(s => {
+      let filtered = sales.filter(s => {
         const calc = calculateCommission(s);
-        if (sucFilter !== 'ALL' && (s.sucursal || 'Sucursal 1') !== sucFilter) return false;
+        const sSucursal = s.sucursal || 'Sucursal 1';
+        if (sucFilter !== 'ALL' && sSucursal !== sucFilter) return false;
         if (capFilter !== 'ALL' && s.captadorId !== capFilter) return false;
         if (exactDateFilter && s.date !== exactDateFilter) return false;
         if (!exactDateFilter && monthFilter && !s.date.startsWith(monthFilter)) return false;
         if (dayOfWeekFilter !== 'ALL' && getSpanishDayName(s.date) !== dayOfWeekFilter) return false;
+
         if (paymentFilter !== 'ALL') {
-          if (paymentFilter === 'MIXTO') { if (!s.isSplit) return false; }
-          else { if (s.payment !== paymentFilter && s.payment2 !== paymentFilter) return false; }
+          if (paymentFilter === 'MIXTO') {
+            if (!s.isSplit) return false;
+          } else {
+            if (s.payment !== paymentFilter && s.payment2 !== paymentFilter) return false;
+          }
         }
+
         if (statusFilter === 'ABONO' && calc.isPaidFull) return false;
         if (statusFilter === 'PENDIENTE' && (!calc.isPaidFull || s.commissionStatus === 'PAGADA')) return false;
         if (statusFilter === 'PAGADA' && (!calc.isPaidFull || s.commissionStatus !== 'PAGADA')) return false;
         return true;
       });
 
-      let grandTotalSum = 0, opticoTotalSum = 0, contactoTotalSum = 0, salesPendingCommSum = 0, salesPaidCommSum = 0;
+      let grandTotalSum = 0;
+      let opticoTotalSum = 0;
+      let contactoTotalSum = 0;
+      let salesPendingCommSum = 0;
+      let salesPaidCommSum = 0;
+
       const tbody = document.getElementById('adminSalesTable');
       tbody.innerHTML = '';
 
@@ -2721,32 +3273,79 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         const cap = captadores.find(c => c.id === s.captadorId);
         const calc = calculateCommission(s);
         const totalVenta = Number(s.total) || 0;
-        grandTotalSum += totalVenta;
-        if (s.category === 'optico') opticoTotalSum += totalVenta; else contactoTotalSum += totalVenta;
-        if (calc.isPaidFull) { if (s.commissionStatus === 'PAGADA') salesPaidCommSum += calc.commission; else salesPendingCommSum += calc.commission; }
+        const sSucursal = s.sucursal || 'Sucursal 1';
+        const dayName = getSpanishDayName(s.date);
 
-        const payLabel = s.isSplit && s.payment2 ? `<span class="text-indigo-700 font-semibold">${payMethodLabel(s.payment)} (${formatCLP(s.splitAmount1)}) + ${payMethodLabel(s.payment2)} (${formatCLP(s.splitAmount2)})</span>` : `<span class="text-xs font-medium text-slate-600">${payMethodLabel(s.payment)}</span>`;
-        const payActionBtn = !calc.isPaidFull
-          ? `<button type="button" onclick="openSettleModal('${s.id}')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-2 py-1 rounded">Falta saldo (Saldar)</button>`
-          : (s.commissionStatus === 'PAGADA' ? `<button type="button" onclick="toggleCommissionPaid('${s.id}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-2.5 py-1 rounded-full">Pagada ✓</button>` : `<button type="button" onclick="toggleCommissionPaid('${s.id}', 'PENDIENTE')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-2.5 py-1 rounded-full">Pendiente (Marcar Pagada)</button>`);
+        grandTotalSum += totalVenta;
+        if (s.category === 'optico') {
+          opticoTotalSum += totalVenta;
+        } else {
+          contactoTotalSum += totalVenta;
+        }
+
+        if (calc.isPaidFull) {
+          if (s.commissionStatus === 'PAGADA') {
+            salesPaidCommSum += calc.commission;
+          } else {
+            salesPendingCommSum += calc.commission;
+          }
+        }
+
+        const catLabel = s.category === 'optico' ? 'Óptico' : 'Contacto';
+        const payLabel = s.isSplit && s.payment2
+          ? `<span class="text-indigo-700 font-semibold">${payMethodLabel(s.payment)} (${formatCLP(s.splitAmount1)}) + ${payMethodLabel(s.payment2)} (${formatCLP(s.splitAmount2)})</span>`
+          : `<span class="text-xs font-medium text-slate-600">${payMethodLabel(s.payment)}</span>`;
+
+        const lQtyTag = (s.lentesQty && Number(s.lentesQty) > 1)
+          ? `<span class="ml-1 text-[11px] font-bold bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded">x${s.lentesQty}</span>`
+          : '';
+        const recetaTag = (s.recetaOrigen && s.recetaOrigen !== 'Sin Receta')
+          ? `<div class="text-[11px] text-emerald-700 font-medium">Receta: ${s.recetaOrigen}${(s.recetasQty && Number(s.recetasQty) > 1) ? ` (x${s.recetasQty})` : ''}</div>`
+          : '';
+        const phoneSub = s.phone ? `<div class="text-[11px] text-emerald-700 font-medium">+56 ${s.phone}</div>` : '';
+
+        let payActionBtn = '';
+        if (!calc.isPaidFull) {
+          payActionBtn = `<button type="button" onclick="openSettleModal('${s.id}')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-2 py-1 rounded">Falta saldo (Saldar)</button>`;
+        } else if (s.commissionStatus === 'PAGADA') {
+          payActionBtn = `<button type="button" onclick="toggleCommissionPaid('${s.id}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-2.5 py-1 rounded-full">Pagada ✓</button>`;
+        } else {
+          payActionBtn = `<button type="button" onclick="toggleCommissionPaid('${s.id}', 'PENDIENTE')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-2.5 py-1 rounded-full">Pendiente (Marcar Pagada)</button>`;
+        }
 
         tbody.innerHTML += `
           <tr class="hover:bg-slate-50">
-            <td class="py-3 px-4 whitespace-nowrap"><div class="font-medium">${s.date} <span class="text-xs font-semibold text-indigo-600">(${getSpanishDayName(s.date)})</span></div><div class="text-[11px] text-slate-400">${s.sucursal || 'Sucursal 1'}</div></td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="font-medium">${s.date} <span class="text-xs font-semibold text-indigo-600">(${dayName})</span></div>
+              <div class="text-[11px] text-slate-400">${sSucursal}</div>
+            </td>
             <td class="py-3 px-4 font-semibold text-slate-800">${cap ? cap.name : 'Eliminado'}</td>
-            <td class="py-3 px-4 text-slate-600"><div>${s.client || '-'}</div>${s.phone ? `<div class="text-[11px] text-emerald-700 font-medium">+56 ${s.phone}</div>` : ''}</td>
-            <td class="py-3 px-4">${s.category === 'optico' ? 'Óptico' : 'Contacto'} · ${payLabel}</td>
-            <td class="py-3 px-4 text-slate-600"><div>${s.cristalType || 'N/A'}${(s.lentesQty && Number(s.lentesQty) > 1) ? `<span class="ml-1 text-[11px] font-bold bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded">x${s.lentesQty}</span>` : ''}</div>${(s.recetaOrigen && s.recetaOrigen !== 'Sin Receta') ? `<div class="text-[11px] text-emerald-700 font-medium">Receta: ${s.recetaOrigen}${(s.recetasQty && Number(s.recetasQty) > 1) ? ` (x${s.recetasQty})` : ''}</div>` : ''}</td>
+            <td class="py-3 px-4 text-slate-600">
+              <div>${s.client || '-'}</div>
+              ${phoneSub}
+            </td>
+            <td class="py-3 px-4">${catLabel} · ${payLabel}</td>
+            <td class="py-3 px-4 text-slate-600">
+              <div>${s.cristalType || 'N/A'}${lQtyTag}</div>
+              ${recetaTag}
+            </td>
             <td class="py-3 px-4 text-slate-500">${s.cristal > 0 ? '-' + formatCLP(s.cristal) : '$0'}</td>
-            <td class="py-3 px-4"><div class="font-medium">${formatCLP(s.total)}</div>${!calc.isPaidFull ? `<div class="text-xs text-amber-600 font-medium">Abonó: ${formatCLP(s.abono)}</div>` : ''}</td>
-            <td class="py-3 px-4 font-bold ${calc.isPaidFull ? 'text-emerald-700' : 'text-slate-400'}"><div>${calc.isPaidFull ? formatCLP(calc.commission) : '$0'}</div>${calc.isSplit && calc.isPaidFull ? `<div class="text-[10px] font-normal text-slate-500">${calc.detailText}</div>` : ''}</td>
+            <td class="py-3 px-4">
+              <div class="font-medium">${formatCLP(s.total)}</div>
+              ${!calc.isPaidFull ? `<div class="text-xs text-amber-600 font-medium">Abonó: ${formatCLP(s.abono)}</div>` : ''}
+            </td>
+            <td class="py-3 px-4 font-bold ${calc.isPaidFull ? 'text-emerald-700' : 'text-slate-400'}">
+              <div>${calc.isPaidFull ? formatCLP(calc.commission) : '$0'}</div>
+              ${calc.isSplit && calc.isPaidFull ? `<div class="text-[10px] font-normal text-slate-500">${calc.detailText}</div>` : ''}
+            </td>
             <td class="py-3 px-4">${payActionBtn}</td>
             <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
               <button type="button" onclick="openWaForSale('${s.id}')" title="Enviar WhatsApp al cliente" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded text-xs font-bold">WA</button>
               <button type="button" onclick="editSale('${s.id}')" class="text-indigo-600 hover:underline text-xs font-medium">Editar</button>
               <button type="button" onclick="deleteSale('${s.id}')" class="text-red-500 hover:underline text-xs font-medium">Borrar</button>
             </td>
-          </tr>`;
+          </tr>
+        `;
       });
 
       document.getElementById('adminGrandTotal').textContent = formatCLP(grandTotalSum);
