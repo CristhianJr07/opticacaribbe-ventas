@@ -125,11 +125,11 @@
           <span class="text-base">🎁</span>
         </div>
         <p id="capBonosPendingTotal" class="text-2xl font-bold text-purple-800 mt-1">$0</p>
-        <p id="capBonosDetail" class="text-[11px] text-purple-600 mt-1">Pagados: $0 · 0 días colación</p>
+        <p id="capBonosDetail" class="text-[11px] text-purple-600 mt-1">Colación y manuales</p>
       </div>
     </div>
 
-    <!-- APARTADO ESPECIAL FIN DE AÑO (SOLO VISIBLE PARA DALIA, PRISCILA, ADRIANA Y MICHELLE - EXCLUYE ADRIANA PERU) -->
+    <!-- APARTADO ESPECIAL FIN DE AÑO -->
     <div id="capFinAnoCard" class="bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 rounded-2xl shadow-sm border-2 border-amber-300 p-5 mb-8 hidden">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-3">
         <div>
@@ -189,15 +189,39 @@
       </div>
     </div>
 
-    <!-- Sección Aparte: Estado de Bonos y Colación del Captador -->
+    <!-- Sección Aparte 1: Bonos Meta $500.000 ($60.000 c/u) - SEPARADOS INDIVIDUALMENTE -->
+    <div class="bg-white rounded-xl shadow-sm border border-emerald-300 overflow-hidden mb-6">
+      <div class="px-4 py-3 bg-emerald-50 border-b border-emerald-200 flex flex-wrap justify-between items-center gap-2">
+        <div>
+          <h3 class="text-xs font-bold uppercase text-emerald-900">🎯 Tus Bonos Meta $500.000 ($60.000 cada uno · Individuales)</h3>
+          <p class="text-[11px] text-emerald-700">Cada vez que llegas a $500.000 acumulados en el mes se genera <strong>1 bono separado de $60.000</strong> con su fecha y estado propio.</p>
+        </div>
+        <div class="text-xs font-bold text-emerald-900 bg-white px-3 py-1 rounded-full border border-emerald-200" id="capMeta500kBadge">
+          0 bono(s) de $60.000
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+              <th class="py-2.5 px-4">Tramo</th>
+              <th class="py-2.5 px-4">Fecha en que se alcanzó</th>
+              <th class="py-2.5 px-4">Meta</th>
+              <th class="py-2.5 px-4">Monto Bono</th>
+              <th class="py-2.5 px-4">Estado del Pago</th>
+            </tr>
+          </thead>
+          <tbody id="capMeta500kTable" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sección Aparte 2: Estado de Bonos Colación y Manuales del Captador -->
     <div class="bg-white rounded-xl shadow-sm border border-purple-200 overflow-hidden">
       <div class="px-4 py-3 bg-purple-50 border-b border-purple-200 flex flex-wrap justify-between items-center gap-2">
         <div>
-          <h3 class="text-xs font-bold uppercase text-purple-900">🏆 Tus Bonos y Colaciones (Cuenta Aparte a tus Comisiones)</h3>
-          <p class="text-[11px] text-purple-700">Colación de $5.000 por día al llegar a $100.000 en ventas (máx. 1 bono de $5.000 por día) + bonos de meta.</p>
-        </div>
-        <div class="text-xs font-bold text-purple-900 bg-white px-3 py-1 rounded-full border border-purple-200" id="capMeta500kBadge">
-          Tramos meta $500k: 0 ($0)
+          <h3 class="text-xs font-bold uppercase text-purple-900">🏆 Tus Bonos Colación y Manuales (Cuenta Aparte)</h3>
+          <p class="text-[11px] text-purple-700">Colación de $5.000 por día al llegar a $100.000 en ventas (máx. 1 bono de $5.000 por día).</p>
         </div>
       </div>
       <div class="overflow-x-auto">
@@ -357,10 +381,10 @@
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 mb-6 border-b border-slate-100">
           <div>
             <span class="text-xs font-bold uppercase text-purple-600">Incentivos y Colación (Cuenta Aparte)</span>
-            <h3 class="text-xl font-bold text-slate-900">Bonos de Captadores (Colación y Metas)</h3>
+            <h3 class="text-xl font-bold text-slate-900">Bonos de Captadores (Colación y Metas $500k)</h3>
             <p class="text-xs text-slate-500 mt-0.5">
-              • <strong>Regla única de Colación ($5.000):</strong> Si el captador llega a <strong>$100.000 o más en un día</strong>, gana <strong>1 sola colación de $5.000 ese día</strong> (aunque venda $200.000 o $300.000 en el día, sigue siendo solo $5.000).<br/>
-              • <strong>Separado de Comisiones:</strong> Estos bonos nunca se suman ni alteran el cuadro de <em>Comisiones Pendientes</em>.
+              • <strong>Bono Meta $500.000 ($60.000):</strong> Aparece <strong>separado</strong> abajo de forma individual por cada $500.000 alcanzados (sin sumarse a $120.000 ni mezclarse con colación), con la fecha exacta y botón de pago.<br/>
+              • <strong>Colación ($5.000):</strong> Si el captador llega a <strong>$100.000 o más en un día</strong>, gana <strong>1 sola colación de $5.000 ese día</strong>.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -381,14 +405,39 @@
                 <th class="py-3 px-4">Captador</th>
                 <th class="py-3 px-4">Venta Total Mes</th>
                 <th class="py-3 px-4">Días ≥ $100k</th>
-                <th class="py-3 px-4">Bonos Pendientes (Colación + Manual)</th>
-                <th class="py-3 px-4">Bonos Ya Pagados</th>
-                <th class="py-3 px-4">Tramos $500k (Auto)</th>
-                <th class="py-3 px-4">Bono $60k Auto</th>
+                <th class="py-3 px-4">Colación + Manuales Pend.</th>
+                <th class="py-3 px-4">Colación + Manuales Pag.</th>
+                <th class="py-3 px-4">Bonos $60k (Separados)</th>
               </tr>
             </thead>
             <tbody id="bonosSummaryTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
           </table>
+        </div>
+
+        <!-- NUEVA SECCIÓN: REGISTRO INDIVIDUAL DE BONOS META $500.000 ($60.000 C/U) -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-bold uppercase text-emerald-900">🎯 Registro Individual de Bonos Meta $500.000 ($60.000 cada uno)</h4>
+              <p class="text-xs text-slate-500">Cada tramo alcanzado aparece <strong>en su propia fila de $60.000</strong> con la fecha exacta en que se cumplió y su propio botón para saldar (no se acumulan ni se mezclan con colación).</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border-2 border-emerald-200 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-emerald-50 border-b border-emerald-200 text-xs uppercase text-emerald-900">
+                    <th class="py-2.5 px-4">Fecha Alcanzada</th>
+                    <th class="py-2.5 px-4">Captador</th>
+                    <th class="py-2.5 px-4">Tramo</th>
+                    <th class="py-2.5 px-4">Bono Individual</th>
+                    <th class="py-2.5 px-4">Estado Pago Bono</th>
+                  </tr>
+                </thead>
+                <tbody id="meta500kIndividualTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         <div class="mb-8">
@@ -417,7 +466,7 @@
         </div>
 
         <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 mb-4">
-          <h4 class="text-xs font-bold uppercase text-purple-900 mb-3">+ Agregar Bono Manual / Meta $500.000 a Captador</h4>
+          <h4 class="text-xs font-bold uppercase text-purple-900 mb-3">+ Agregar Bono Manual / Meta Especial a Captador</h4>
           <form onsubmit="addManualBono(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Captador *</label>
@@ -430,13 +479,13 @@
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Bono</label>
               <select id="bonoTipoSelect" onchange="onBonoTipoChange()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-                <option value="Meta $500.000 ($60.000)">Meta $500.000 ($60.000)</option>
                 <option value="Bono Especial">Bono Especial (Monto libre)</option>
+                <option value="Meta $500.000 ($60.000)">Meta $500.000 ($60.000)</option>
               </select>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Monto (CLP) *</label>
-              <input type="number" id="bonoMontoInput" min="1" required value="60000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+              <input type="number" id="bonoMontoInput" min="1" required placeholder="Ej. 15000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
             </div>
             <div class="flex items-end">
               <button type="submit" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-2 px-4 rounded-lg text-sm shadow-sm transition">
@@ -447,7 +496,7 @@
         </div>
 
         <div>
-          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Bonos Manuales / Metas Registrados en este Mes</h4>
+          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Bonos Manuales Registrados en este Mes</h4>
           <div id="bonosManualList" class="bg-slate-50 rounded-xl border border-slate-200 divide-y divide-slate-200 text-sm"></div>
         </div>
       </div>
@@ -945,7 +994,7 @@
         </form>
       </div>
 
-      <!-- AVISO AUTOMÁTICO PARA RECUPERAR VENTAS "ELIMINADO" (SE MUESTRA SOLO SI HAY VENTAS HUÉRFANAS) -->
+      <!-- AVISO AUTOMÁTICO PARA RECUPERAR VENTAS "ELIMINADO" -->
       <div id="orphanSalesBanner" class="bg-amber-50 border-2 border-amber-400 rounded-xl p-4 mb-6 hidden">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
@@ -1222,6 +1271,7 @@
     let saldoCobros = [];
     let bonosManuales = [];
     let colacionPagos = {};
+    let meta500kPagos = {};
     let finAnoPagos = {};
     let currentCaptador = null;
     let manualAbonoEdited = false;
@@ -1267,6 +1317,53 @@
       const nextStatus = currentStatus === 'PAGADA' ? 'PENDIENTE' : 'PAGADA';
       await setDoc(doc(db, "bono_fin_ano_pagos", capId), {
         captadorId: capId,
+        status: nextStatus,
+        updatedAt: new Date().toISOString()
+      });
+    };
+
+    // ===== BONOS META $500.000 ($60.000 INDIVIDUALES Y SEPARADOS) =====
+    function getMeta500kEvents(capId, monthStr, sucFilter = 'ALL') {
+      const capSales = sales
+        .filter(s =>
+          s.captadorId === capId &&
+          (!monthStr || (s.date || '').startsWith(monthStr)) &&
+          (sucFilter === 'ALL' || (s.sucursal || 'Sucursal 1') === sucFilter)
+        )
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      let runningTotal = 0;
+      let nextMilestoneIdx = 1;
+      const events = [];
+
+      capSales.forEach(s => {
+        runningTotal += Number(s.total) || 0;
+        while (runningTotal >= nextMilestoneIdx * 500000) {
+          const milestoneAmount = nextMilestoneIdx * 500000;
+          const docKey = `${capId}_${monthStr || (s.date || '').slice(0, 7)}_t${nextMilestoneIdx}`;
+          const pagoDoc = meta500kPagos[docKey];
+          const status = (pagoDoc && pagoDoc.status === 'PAGADA') ? 'PAGADA' : 'PENDIENTE';
+          events.push({
+            docKey,
+            captadorId: capId,
+            month: monthStr || (s.date || '').slice(0, 7),
+            tramo: nextMilestoneIdx,
+            milestoneAmount,
+            dateReached: s.date,
+            amount: 60000,
+            status
+          });
+          nextMilestoneIdx++;
+        }
+      });
+
+      return events;
+    }
+
+    window.toggleMeta500kPaid = async (docKey, currentStatus) => {
+      const nextStatus = currentStatus === 'PAGADA' ? 'PENDIENTE' : 'PAGADA';
+      await setDoc(doc(db, "meta500k_pagos", docKey), {
+        docKey,
         status: nextStatus,
         updatedAt: new Date().toISOString()
       });
@@ -1658,6 +1755,13 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       renderBonosTab();
     });
 
+    onSnapshot(collection(db, "meta500k_pagos"), (snapshot) => {
+      meta500kPagos = {};
+      snapshot.docs.forEach(d => { meta500kPagos[d.id] = d.data(); });
+      if (currentCaptador) renderCaptadorData();
+      renderBonosTab();
+    });
+
     onSnapshot(collection(db, "bono_fin_ano_pagos"), (snapshot) => {
       finAnoPagos = {};
       snapshot.docs.forEach(d => { finAnoPagos[d.id] = d.data(); });
@@ -1841,15 +1945,25 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const colEvents = getQualifyingColacionEvents({ capId, sucFilter, monthFilter: monthStr });
       let colacionPendingAmt = 0, colacionPaidAmt = 0;
       colEvents.forEach(ev => { if (ev.status === 'PAGADA') colacionPaidAmt += ev.amount; else colacionPendingAmt += ev.amount; });
-      const tramos500k = Math.floor(monthSalesTotal / 500000);
+
+      const meta500kEvents = getMeta500kEvents(capId, monthStr, sucFilter);
+
       const capManualBonos = bonosManuales.filter(b => b.captadorId === capId && (!monthStr || (b.date || '').startsWith(monthStr)));
       let manualPendingAmt = 0, manualPaidAmt = 0;
       capManualBonos.forEach(b => { const amt = Number(b.amount) || 0; if (b.status === 'PAGADA') manualPaidAmt += amt; else manualPendingAmt += amt; });
 
-      return { monthSalesTotal, colacionDays: colEvents.length, tramos500k, meta500kAutoAmount: tramos500k * 60000, totalPendingBonos: colacionPendingAmt + manualPendingAmt, totalPaidBonos: colacionPaidAmt + manualPaidAmt };
+      return {
+        monthSalesTotal,
+        colacionDays: colEvents.length,
+        meta500kEvents,
+        totalPendingBonos: colacionPendingAmt + manualPendingAmt,
+        totalPaidBonos: colacionPaidAmt + manualPaidAmt
+      };
     }
 
-    window.onBonoTipoChange = () => { document.getElementById('bonoMontoInput').value = document.getElementById('bonoTipoSelect').value.includes('60.000') ? 60000 : ''; };
+    window.onBonoTipoChange = () => {
+      document.getElementById('bonoMontoInput').value = document.getElementById('bonoTipoSelect').value.includes('60.000') ? 60000 : '';
+    };
     window.addManualBono = async (e) => {
       e.preventDefault();
       const captadorId = document.getElementById('bonoCapSelect').value;
@@ -1865,6 +1979,7 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       const monthInput = document.getElementById('bonosMonthFilter');
       const sucInput = document.getElementById('bonosSucursalFilter');
       const tbody = document.getElementById('bonosSummaryTableBody');
+      const metaTableBody = document.getElementById('meta500kIndividualTableBody');
       const colDailyBody = document.getElementById('colacionDailyTableBody');
       const manualListEl = document.getElementById('bonosManualList');
       const finAnoBody = document.getElementById('finAnoTableBody');
@@ -1896,12 +2011,21 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
       }
 
       const allPendingCol = getQualifyingColacionEvents({}).filter(e => e.status !== 'PAGADA');
-      const badgeCol = document.getElementById('badgeColacionPendiente');
-      if (badgeCol) badgeCol.textContent = allPendingCol.length;
+      let allPendingMetaCount = 0;
+      const allMetaRows = [];
 
-      tbody.innerHTML = captadores.length === 0 ? `<tr><td colspan="7" class="py-6 text-center text-slate-400">No hay captadores registrados.</td></tr>` : '';
+      tbody.innerHTML = captadores.length === 0 ? `<tr><td colspan="6" class="py-6 text-center text-slate-400">No hay captadores registrados.</td></tr>` : '';
       captadores.forEach(cap => {
         const stats = computeCaptadorBonosForMonth(cap.id, monthStr, sucFilter);
+        stats.meta500kEvents.forEach(ev => {
+          allMetaRows.push({ ...ev, capName: cap.name });
+          if (ev.status !== 'PAGADA') allPendingMetaCount++;
+        });
+
+        const badgesHtml = stats.meta500kEvents.length === 0
+          ? `<span class="text-xs text-slate-400">Sin bonos $60k</span>`
+          : stats.meta500kEvents.map(ev => `<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${ev.status === 'PAGADA' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">$60k (${ev.status === 'PAGADA' ? 'Pag.' : 'Pend.'})</span>`).join('');
+
         tbody.innerHTML += `
           <tr class="hover:bg-purple-50/40">
             <td class="py-3 px-4 font-bold text-slate-900">${cap.name}</td>
@@ -1909,10 +2033,31 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
             <td class="py-3 px-4"><span class="bg-indigo-100 text-indigo-800 font-bold px-2.5 py-0.5 rounded-full text-xs">${stats.colacionDays} día(s)</span></td>
             <td class="py-3 px-4 font-bold text-amber-600">${formatCLP(stats.totalPendingBonos)}</td>
             <td class="py-3 px-4 font-bold text-emerald-600">${formatCLP(stats.totalPaidBonos)}</td>
-            <td class="py-3 px-4"><span class="bg-purple-100 text-purple-800 font-bold px-2.5 py-0.5 rounded-full text-xs">${stats.tramos500k} tramo(s)</span></td>
-            <td class="py-3 px-4 font-semibold text-purple-700">${formatCLP(stats.meta500kAutoAmount)}</td>
+            <td class="py-3 px-4">${badgesHtml}</td>
           </tr>`;
       });
+
+      const badgeCol = document.getElementById('badgeColacionPendiente');
+      if (badgeCol) badgeCol.textContent = allPendingCol.length + allPendingMetaCount;
+
+      if (metaTableBody) {
+        allMetaRows.sort((a, b) => (b.dateReached || '').localeCompare(a.dateReached || ''));
+        metaTableBody.innerHTML = allMetaRows.length === 0
+          ? `<tr><td colspan="5" class="py-5 text-center text-slate-400 text-xs">Ningún captador ha alcanzado $500.000 en ventas en ${monthStr}.</td></tr>`
+          : allMetaRows.map(ev => {
+              const btnHtml = ev.status === 'PAGADA'
+                ? `<button onclick="toggleMeta500kPaid('${ev.docKey}', 'PAGADA')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-3 py-1 rounded-full">Pagado ✓</button>`
+                : `<button onclick="toggleMeta500kPaid('${ev.docKey}', 'PENDIENTE')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-3 py-1 rounded-full">Pendiente (Saldar $60k)</button>`;
+              return `
+                <tr class="hover:bg-emerald-50/40">
+                  <td class="py-2.5 px-4 font-medium">${ev.dateReached} <span class="text-xs text-indigo-600">(${getSpanishDayName(ev.dateReached)})</span></td>
+                  <td class="py-2.5 px-4 font-bold text-slate-900">${ev.capName}</td>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-slate-600">Tramo #${ev.tramo} (${formatCLP(ev.milestoneAmount)})</td>
+                  <td class="py-2.5 px-4 font-bold text-emerald-700 text-base">${formatCLP(ev.amount)}</td>
+                  <td class="py-2.5 px-4">${btnHtml}</td>
+                </tr>`;
+            }).join('');
+      }
 
       if (colDailyBody) {
         const monthColEvents = getQualifyingColacionEvents({ sucFilter, monthFilter: monthStr });
@@ -2184,6 +2329,25 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
           </tr>`;
       });
 
+      // Bonos Meta $500.000 ($60.000 c/u) SEPARADOS
+      const bonoMonth = monthFilter || getCurrentMonthISO();
+      const meta500kEvents = getMeta500kEvents(currentCaptador.id, bonoMonth, 'ALL');
+      const metaBody = document.getElementById('capMeta500kTable');
+      if (metaBody) {
+        metaBody.innerHTML = meta500kEvents.length === 0
+          ? `<tr><td colspan="5" class="py-4 text-center text-slate-400 text-xs">Aún no alcanzas el primer tramo de $500.000 en ${bonoMonth}.</td></tr>`
+          : meta500kEvents.map(ev => `
+            <tr class="hover:bg-emerald-50/40">
+              <td class="py-2.5 px-4 font-bold text-slate-800">Tramo #${ev.tramo}</td>
+              <td class="py-2.5 px-4 font-medium">${ev.dateReached} <span class="text-xs text-indigo-600">(${getSpanishDayName(ev.dateReached)})</span></td>
+              <td class="py-2.5 px-4 text-xs text-slate-500">${formatCLP(ev.milestoneAmount)}</td>
+              <td class="py-2.5 px-4 font-bold text-emerald-700">${formatCLP(ev.amount)}</td>
+              <td class="py-2.5 px-4">${ev.status === 'PAGADA' ? `<span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full text-xs font-semibold">Pagado ✓</span>` : `<span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full text-xs font-semibold">Pendiente de pago</span>`}</td>
+            </tr>`).join('');
+      }
+      document.getElementById('capMeta500kBadge').textContent = `${meta500kEvents.length} bono(s) de $60.000`;
+
+      // Colación y manuales
       const colEvents = getQualifyingColacionEvents({ capId: currentCaptador.id, monthFilter, dayOfWeekFilter });
       const capManualBonos = bonosManuales.filter(b => b.captadorId === currentCaptador.id && (!monthFilter || (b.date || '').startsWith(monthFilter)) && (dayOfWeekFilter === 'ALL' || getSpanishDayName(b.date) === dayOfWeekFilter));
       let bonosPendingSum = 0, bonosPaidSum = 0;
@@ -2226,15 +2390,12 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
         }
       }
 
-      const bonoMonth = monthFilter || getCurrentMonthISO();
-      const bonoStats = computeCaptadorBonosForMonth(currentCaptador.id, bonoMonth, 'ALL');
       document.getElementById('capOpticoSalesTotal').textContent = formatCLP(opticoSalesSum);
       document.getElementById('capContactoSalesTotal').textContent = formatCLP(contactoSalesSum);
       document.getElementById('capPendingTotal').textContent = formatCLP(salesPendingSum);
       document.getElementById('capPaidTotal').textContent = formatCLP(salesPaidSum);
       document.getElementById('capBonosPendingTotal').textContent = formatCLP(bonosPendingSum);
       document.getElementById('capBonosDetail').textContent = `Ya pagados: ${formatCLP(bonosPaidSum)} · ${colEvents.length} día(s) colación`;
-      document.getElementById('capMeta500kBadge').textContent = `Tramos meta $500k (${bonoMonth}): ${bonoStats.tramos500k} (${formatCLP(bonoStats.meta500kAutoAmount)})`;
     };
 
     window.openCaptadoresModal = () => { document.getElementById('captadoresModal').classList.remove('hidden'); document.getElementById('captadoresModal').classList.add('flex'); };
@@ -2492,5 +2653,4 @@ Tiktok: https://www.tiktok.com/@optica.caribbe?_r=1&_t=ZS-9AnbKJZ47Fd`;
     };
   </script>
 </body>
-</html> 
-
+</html>
